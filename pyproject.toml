@@ -1,0 +1,15 @@
+[project]
+name = "pacman"
+version = "1.0.0"
+description = "Pacman game"
+requires-python = ">=3.10"
+authors = [
+    { name = "asmolna", email = "aleksandra.smolna@gmail.com"},
+    { name = "jwheatin", email = "jwheatin@student.42london.com"},
+    ]
+dependencies = ["pygame>=2.5"]
+
+[tool.mypy]
+namespace_packages = true
+explicit_package_bases = true
+exclude = '(^|/)(\.venv|venv|build|dist|mlx_CLXV|.*\.egg-info)/'
