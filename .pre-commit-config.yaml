@@ -1,3 +1,4 @@
+exclude: ^(mazegenerator|mazegen)/|\.dist-info/
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
@@ -7,19 +8,17 @@ repos:
       - id: check-yaml
       - id: check-json
 
-  - repo: https://github.com/PyCQA/flake8
-    rev: 7.1.1
+  - repo: local
     hooks:
       - id: flake8
+        name: flake8
+        entry: .venv/bin/flake8 .
+        language: system
+        types: [python]
 
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.13.0
-    hooks:
       - id: mypy
-        args:
-          - --warn-return-any
-          - --warn-unused-ignores
-          - --ignore-missing-imports
-          - --disallow-untyped-defs
-          - --check-untyped-defs
-        additional_dependencies: [pygame]
+        name: mypy
+        entry: .venv/bin/mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
+        language: system
+        types: [python]
+        pass_filenames: false

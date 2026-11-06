@@ -6,6 +6,8 @@ PYTHON = $(VENV_BIN)/python
 
 MAZE_ZIP = mazegenerator-00001.zip
 MAZE_WHEEL = mazegenerator-2.1.0-py3-none-any.whl
+MAZE_DIR = mazegenerator
+MAZE_SRC = $(MAZE_DIR)/__init__.py
 MAIN_SCRIPT = pacman.py
 CONFIG = config.json
 STAMP = $(VENV_NAME)/.installed
@@ -27,9 +29,13 @@ $(VENV_NAME): | ensure-uv
 $(MAZE_WHEEL): $(MAZE_ZIP)
 	unzip -o $(MAZE_ZIP)
 
-$(STAMP): $(VENV_NAME) $(MAZE_WHEEL)
-	uv pip install flake8 mypy pygame
+$(MAZE_SRC): $(MAZE_WHEEL)
+	unzip -o $(MAZE_WHEEL) 'mazegenerator/*' -d .
+
+$(STAMP): $(VENV_NAME) $(MAZE_WHEEL) $(MAZE_SRC)
+	uv pip install flake8 mypy pygame pre-commit
 	uv pip install $(MAZE_WHEEL)
+	$(VENV_BIN)/pre-commit install
 	touch $@
 
 install: $(STAMP)
@@ -51,6 +57,7 @@ lint-strict: install
 clean:
 	rm -rf $(VENV_NAME)
 	rm -rf $(MAZE_WHEEL)
+	rm -rf $(MAZE_DIR)
 	rm -rf __pycache__ */__pycache__ */*/__pycache__
 	rm -rf .mypy_cache */.mypy_cache */*/.mypy_cache
 	rm -rf .pytest_cache */.pytest_cache */*/.pytest_cache
