@@ -18,7 +18,7 @@ class MazeAdapter:
                     binary = (4 - len(binary)) * '0' + binary
                 # convert to [north, east, south, west] list of bools
                 walls_bool = [bool(int(digit)) for digit in binary[::-1]]
-                row_walls.append(Cell(walls_bool))
+                row_walls.append(Cell(walls_bool[0], walls_bool[1], walls_bool[2], walls_bool[3]))
             maze_walls.append(row_walls)
 
         return Maze(maze_walls)
@@ -37,6 +37,4 @@ if __name__ == "__main__":
         [[cell.north, cell.east, cell.south, cell.west] for cell in row]
         for row in maze.cells
     ]
-    print("Maze walls:")
-    for row in walls:
-        print(row)
+    print(maze)
