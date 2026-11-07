@@ -12,4 +12,15 @@ dependencies = ["pygame>=2.5"]
 [tool.mypy]
 namespace_packages = true
 explicit_package_bases = true
-exclude = '(^|/)(\.venv|venv|build|dist|mlx_CLXV|.*\.egg-info)/'
+exclude = '(^|/)(\.venv|venv|build|dist|mazegenerator|mazegen)/'
+
+[[tool.mypy.overrides]]
+module = "mazegenerator.*"
+ignore_errors = true
+
+[project.optional-dependencies]
+dev = [
+    "flake8",
+    "mypy",
+    "pre-commit",
+]

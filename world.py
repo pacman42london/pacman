@@ -15,6 +15,6 @@ class Maze:
     width: int = field(init=False)
     height: int = field(init=False)
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         object.__setattr__(self, "width", len(self.cells[0]))
         object.__setattr__(self, "height", len(self.cells))

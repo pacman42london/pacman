@@ -1,0 +1,2 @@
+[flake8]
+exclude = .venv,build,dist,mazegenerator,mazegen,*.dist-info
