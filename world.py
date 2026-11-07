@@ -1,15 +1,20 @@
+from dataclasses import dataclass, field
+
+
+@dataclass(frozen=True, slots=True)
 class Cell:
-
-    def __init__(self, walls: list[bool]) -> None:
-        self.north = walls[0]
-        self.east = walls[1]
-        self.south = walls[2]
-        self.west = walls[3]
+    north: bool
+    east: bool
+    south: bool
+    west: bool
 
 
+@dataclass(frozen=True, slots=True)
 class Maze:
+    cells: list[list[Cell]]
+    width: int = field(init=False)
+    height: int = field(init=False)
 
-    def __init__(self, maze_cells: list[list[Cell]]) -> None:
-        self.cells = maze_cells
-        self.width = len(maze_cells[0])
-        self.height = len(maze_cells)
+    def __post_init__(self):
+        object.__setattr__(self, "width", len(self.cells[0]))
+        object.__setattr__(self, "height", len(self.cells))
