@@ -7,7 +7,10 @@ authors = [
     { name = "asmolna", email = "aleksandra.smolna@gmail.com"},
     { name = "jwheatin", email = "jwheatin@student.42london.com"},
     ]
-dependencies = ["pygame>=2.5"]
+dependencies = [
+    "pygame>=2.5",
+    "pygame-ce>=2.5.8",
+]
 
 [tool.mypy]
 namespace_packages = true
