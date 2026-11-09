@@ -4,9 +4,10 @@ from mazegenerator import MazeGenerator
 from mazeadapter import MazeAdapter
 
 
-def find_spawn(grid: Grid) -> tuple[int, int]:
-    cx, cy = grid.width // 2, grid.height // 2
-    best_cell = (0, 0)
+def nearest_target(grid: Grid,
+                   target: tuple[int, int]) -> tuple[int, int]:
+    cx, cy = target
+    best_cell = target
     best_dist = grid.width + grid.height
     for y in range(grid.height):
         for x in range(grid.width):
@@ -19,33 +20,36 @@ def find_spawn(grid: Grid) -> tuple[int, int]:
     return best_cell
 
 
+def find_spawn(grid: Grid) -> tuple[int, int]:
+    return nearest_target(grid, (grid.width // 2, grid.height // 2))
+
+
 def find_corners(grid: Grid) -> list[tuple[int, int]]:
-    cx = grid.width - 1
-    cy = grid.height - 1
-    return [(0, 0), (cx, 0), (0, cy), (cx, cy)]
+    w, h = grid.width - 1, grid.height - 1
+    return [nearest_target(grid, c) for c in [(0, 0), (w, 0), (0, h), (w, h)]]
 
 
-def generate_pellets(grid: Grid,
-                     corners: list,
-                     spawn: tuple) -> list[tuple[int, int]]:
-    placement = []
+def pellets_placement(grid: Grid,
+                      corners: list,
+                      spawn: tuple) -> set[tuple[int, int]]:
+    placement = set()
     for y in range(grid.height):
         for x in range(grid.width):
-            if grid.is_sealed(x, y) or ((x, y) in corners) or (x, y) is spawn:
+            if grid.is_sealed(x, y) or ((x, y) in corners) or (x, y) == spawn:
                 continue
-            placement.append((x, y))
+            placement.add((x, y))
     return placement
 
 
-def build_world() -> World:
-    grid = Grid(MazeAdapter().output_maze_walls(MazeGenerator(size=(16, 12),
-                                                              seed=42).maze))
+def build_world(size: tuple[int, int], seed: int) -> World:
+    maze_gen = MazeGenerator(size=size, seed=seed)
+    grid = Grid(MazeAdapter().output_maze_walls(maze_gen.maze))
     spawn = find_spawn(grid)
     corners = find_corners(grid)
     player = Player(spawn, spawn, Direction.WEST, 0.25, 0.0)
     ghosts = [Ghost(c, c, Direction.NORTH, 0.3, 0.0, home=c) for c in corners]
     super_pellets = set(corners)
-    pellets = set(generate_pellets(grid, corners, spawn))
+    pellets = pellets_placement(grid, corners, spawn)
     return World(
             grid=grid,
             player=player,
