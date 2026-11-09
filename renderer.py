@@ -1,5 +1,6 @@
 import pygame
 from world import Maze, Cell
+import time
 
 
 class DisplayManager:
@@ -35,8 +36,6 @@ class DisplayManager:
         """
         line_width = 5
         x_screen, y_screen = self.xy_to_screen(cell_x, cell_y)
-        # print(y_screen)
-        print(x_screen, y_screen, self.cell_width, line_width)
         rects = {
             "north": pygame.Rect(x_screen, y_screen,
                                  self.cell_width, line_width),
@@ -69,19 +68,28 @@ class DisplayManager:
         for y, row in enumerate(maze.cells):
             for x, cell in enumerate(row):
                 self.draw_cell(cell, x, y)
-                self.draw_pellet(x, y)
-
+                if not (cell.north and cell.east and cell.south and cell.west):
+                    if ((x == 0 and y == 0)
+                        or (x == self.maze_width - 1 and y == 0)
+                        or (x == 0 and y == self.maze_height - 1)
+                        or (x == self.maze_width - 1
+                        and y == self.maze_height - 1)):
+                        self.draw_pellet(x, y, 8)
+                    else:
+                        self.draw_pellet(x, y, 4)
+        start = time.time()
         pygame.display.flip()
-        while True:
+        while time.time() < start + 10:
             pass
+        pygame.quit()
 
-    def draw_pellet(self, x: float, y: float) -> None:
+    def draw_pellet(self, x: float, y: float, size: int) -> None:
         """
         Draws pellet
         """
         x_screen, y_screen = self.xy_to_screen(x + 0.5, y + 0.5)
         centre = pygame.Vector2(x_screen, y_screen)
-        pygame.draw.circle(self.screen, 'yellow', centre, 2)
+        pygame.draw.circle(self.screen, 'yellow', centre, size)
 
 
 class GameRenderer:
