@@ -53,8 +53,8 @@ class World:
 
 @dataclass
 class Session:
+    world: World
     state: GameState = GameState.MENU
     score: int = 0
     lives: int = 3
     level: int = 1
-    world: World | None = None
