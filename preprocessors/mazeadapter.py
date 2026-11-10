@@ -1,4 +1,4 @@
-from world import Cell, Maze
+from .maze_types import Cell, Maze
 
 
 class MazeAdapter:
@@ -46,19 +46,3 @@ class MazeAdapter:
             maze_walls.append(row_walls)
 
         return Maze(maze_walls)
-
-
-if __name__ == "__main__":
-    from mazegenerator import MazeGenerator
-
-    maze_gen = MazeGenerator(size=(5, 5), seed=1)
-    maze_grid = maze_gen.maze
-    # print(maze_grid)
-
-    mazeadapter = MazeAdapter()
-    maze = mazeadapter.output_maze_walls(maze_grid)
-    walls = [
-        [[cell.north, cell.east, cell.south, cell.west] for cell in row]
-        for row in maze.cells
-    ]
-    print(maze)
