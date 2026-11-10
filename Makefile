@@ -30,7 +30,7 @@ $(MAZE_WHEEL): $(MAZE_ZIP)
 	unzip -o $(MAZE_ZIP)
 
 $(MAZE_SRC): $(MAZE_WHEEL)
-	unzip -o $(MAZE_WHEEL) -d $(MAZE_DIR)
+	unzip -o $(MAZE_WHEEL) -d 'preprocessors'/$(MAZE_DIR)
 
 $(STAMP): $(VENV_NAME) $(MAZE_WHEEL) $(MAZE_SRC)
 	uv pip install flake8 mypy pygame pre-commit
@@ -57,7 +57,7 @@ lint-strict: install
 clean:
 	rm -rf $(VENV_NAME)
 	rm -rf $(MAZE_WHEEL)
-	rm -rf $(MAZE_DIR)
+	rm -rf 'preprocessors'/$(MAZE_DIR)
 	rm -rf __pycache__ */__pycache__ */*/__pycache__
 	rm -rf .mypy_cache */.mypy_cache */*/.mypy_cache
 	rm -rf .pytest_cache */.pytest_cache */*/.pytest_cache

@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from enum import Enum
-from world import Maze
+from preprocessors import Maze
 
 
 class Direction(Enum):
