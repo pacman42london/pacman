@@ -69,7 +69,7 @@ class GameRenderer:
         self.draw_maze()
         start = time.time()
         pygame.display.flip()
-        while time.time() < start + 5:
+        while time.time() < start + 60:
             self.draw_chars()
         pygame.quit()
 
