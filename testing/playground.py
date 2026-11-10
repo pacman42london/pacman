@@ -1,9 +1,6 @@
-from mazegenerator import MazeGenerator
-from mazeadapter import MazeAdapter
-from session import Direction, Grid
-from state import Ghost, Player, World
-from debug_view import render
-from engine import build_world
+from preprocessors import MazeGenerator, MazeAdapter
+from engine import Direction, Grid, Ghost, Player, World, build_world
+from .debug_view import render
 
 grid = Grid(MazeAdapter().output_maze_walls(MazeGenerator(
     size=(16, 12),

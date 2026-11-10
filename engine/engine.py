@@ -1,7 +1,6 @@
-from session import Grid, Direction
-from state import Ghost, Player, World
-from mazegenerator import MazeGenerator
-from mazeadapter import MazeAdapter
+from preprocessors import MazeGenerator, MazeAdapter
+from .session import Grid, Direction
+from .state import Ghost, Player, World
 
 
 def nearest_target(grid: Grid,
@@ -38,8 +37,8 @@ def find_corners(grid: Grid) -> list[tuple[int, int]]:
 
 
 def pellets_placement(grid: Grid,
-                      corners: list,
-                      spawn: tuple) -> set[tuple[int, int]]:
+                      corners: list[tuple[int, int]],
+                      spawn: tuple[int, int]) -> set[tuple[int, int]]:
     """
     Return a set of all unsealed coordinates, excluding corners and spawn.
     """
@@ -52,7 +51,7 @@ def pellets_placement(grid: Grid,
     return placement
 
 
-def build_world(size: tuple[int, int], seed: int | None) -> World:
+def build_world(size: tuple[int, int], seed: int) -> World:
     """
     Return a World object containing grid, Player object, Ghost list,
     pellets set, super_pellets set and time left set to 90 seconds.
