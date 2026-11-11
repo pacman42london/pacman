@@ -1,5 +1,6 @@
 import json
 from dataclasses import dataclass, field, fields
+from typing import Any
 
 
 @dataclass
@@ -118,7 +119,7 @@ class Parser:
                   " Proceeding with default config.")
             return Config()
 
-    def validate_config(self, config_dict: dict) -> Config:
+    def validate_config(self, config_dict: dict[str, Any]) -> Config:
         valid_attributes = {f.name for f in fields(Config)}
         filtered_dict = {k: v for k, v in config_dict.items()
                          if k in valid_attributes}

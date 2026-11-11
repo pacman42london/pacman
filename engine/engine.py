@@ -75,17 +75,16 @@ def build_world(size: tuple[int, int], seed: int) -> World:
 
 def handle_keystroke(session: Session, keystroke: str) -> None:
     d = Direction
-    world: World = session.world
+    player = session.world.player
     state = session.state
-    player = world.player
     if state == GameState.PLAYING and keystroke == "K_LEFT":
         player.wanted_direction = d.apply(d.WEST, player.cell)
     elif state == GameState.PLAYING and keystroke == "K_RIGHT":
-        player.wanted_direction = Direction.apply(Direction.EAST, player.cell)
+        player.wanted_direction = d.apply(d.EAST, player.cell)
     elif state == GameState.PLAYING and keystroke == "K_UP":
-        player.wanted_direction = Direction.apply(Direction.NORTH, player.cell)
+        player.wanted_direction = d.apply(d.NORTH, player.cell)
     elif state == GameState.PLAYING and keystroke == "K_DOWN":
-        player.wanted_direction = Direction.apply(Direction.SOUTH, player.cell)
+        player.wanted_direction = d.apply(d.SOUTH, player.cell)
     elif state == GameState.PLAYING and keystroke == "K_SPACE":
         session.state = GameState.PAUSED
     elif state == GameState.PAUSED and keystroke == "K_SPACE":
