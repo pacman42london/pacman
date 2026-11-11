@@ -18,8 +18,10 @@ explicit_package_bases = true
 exclude = '(^|/)(\.venv|venv|build|dist|mazegenerator|mazegen)/'
 
 [[tool.mypy.overrides]]
-module = "preprocessors/mazegen/mazegenerator.*"
+module = ["preprocessors/mazegen/mazegenerator.*", "mazegenerator", "mazegenerator.*"]
+follow_untyped_imports = true
 ignore_errors = true
+
 
 [project.optional-dependencies]
 dev = [
