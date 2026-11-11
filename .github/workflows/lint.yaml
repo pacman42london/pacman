@@ -16,4 +16,4 @@ jobs:
 
       - uses: astral-sh/setup-uv@v6
       - run: make install
-      - run: make lint
+      - run: make lint-strict
