@@ -74,17 +74,24 @@ def build_world(size: tuple[int, int], seed: int) -> World:
 
 
 def handle_keystroke(session: Session, keystroke: str) -> None:
-    # world: World = session.world
+    d = Direction
+    world: World = session.world
     state = session.state
-    """
+    player = world.player
     if state == GameState.PLAYING and keystroke == "K_LEFT":
-    if state == GameState.PLAYING and keystroke == "K_RIGHT":
-    if state == GameState.PLAYING and keystroke == "K_UP":
-    if state == GameState.PLAYING and keystroke == "K_DOWN":
-    """
-    if state == GameState.PLAYING and keystroke == "K_SPACE":
+        player.wanted_direction = d.apply(d.WEST, player.cell)
+    elif state == GameState.PLAYING and keystroke == "K_RIGHT":
+        player.wanted_direction = Direction.apply(Direction.EAST, player.cell)
+    elif state == GameState.PLAYING and keystroke == "K_UP":
+        player.wanted_direction = Direction.apply(Direction.NORTH, player.cell)
+    elif state == GameState.PLAYING and keystroke == "K_DOWN":
+        player.wanted_direction = Direction.apply(Direction.SOUTH, player.cell)
+    elif state == GameState.PLAYING and keystroke == "K_SPACE":
         session.state = GameState.PAUSED
     elif state == GameState.PAUSED and keystroke == "K_SPACE":
         session.state = GameState.PLAYING
+    # Currently ESCAPE/QUIT returns to Menu view
     elif keystroke == "K_ESCAPE" or keystroke == "QUIT":
         session.state = GameState.MENU
+    print("player.cell, player.wanted_direction:\n", player.cell,
+          player.wanted_direction)
