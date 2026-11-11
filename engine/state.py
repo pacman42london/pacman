@@ -1,6 +1,17 @@
 from dataclasses import dataclass
-from enum import Enum
+from enum import Enum, auto
 from .session import Direction, Grid
+
+
+class Keystroke(Enum):
+    MOVE_NORTH = auto()
+    MOVE_WEST = auto()
+    MOVE_SOUTH = auto()
+    MOVE_EAST = auto()
+    PAUSE = None
+    START = None
+    QUIT_TO_MENU = None
+    CHEAT = None
 
 
 class GameState(Enum):

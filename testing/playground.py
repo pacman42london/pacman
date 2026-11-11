@@ -1,5 +1,8 @@
 from preprocessors import MazeGenerator, MazeAdapter
-from engine import Direction, Grid, Ghost, Player, World, build_world
+from engine import (
+        Direction, Grid, Ghost, GameState, Player, World, build_world,
+        handle_keystroke, Session
+        )
 from .debug_view import render
 
 grid = Grid(MazeAdapter().output_maze_walls(MazeGenerator(
@@ -16,7 +19,19 @@ world = World(
     super_pellets=set(corners),
     time_left=90.0,
 )
+world2 = build_world((16, 12), 42)
 print(render(world))
 print()
 print()
-print(render(build_world((16, 12), 42)))
+
+print(render(world2))
+session = Session(world2, GameState.PLAYING, 0, 3, 1)
+print()
+print("\n1. Game state before keystroke", session.state)
+handle_keystroke(session, "K_SPACE")
+print("\n2. Game state after keystroke", session.state)
+handle_keystroke(session, "K_SPACE")
+print("\n3. Game state after a second keystroke", session.state)
+
+handle_keystroke(session, "K_ESCAPE")
+print("\n3. Game state after pressing ESC", session.state)

@@ -1,6 +1,6 @@
 from preprocessors import MazeGenerator, MazeAdapter
 from .session import Grid, Direction
-from .state import Ghost, Player, World
+from .state import Ghost, Player, World, Session, GameState
 
 
 def nearest_target(grid: Grid,
@@ -71,3 +71,20 @@ def build_world(size: tuple[int, int], seed: int) -> World:
             pellets=pellets,
             super_pellets=super_pellets,
             time_left=90.0)
+
+
+def handle_keystroke(session: Session, keystroke: str) -> None:
+    # world: World = session.world
+    state = session.state
+    """
+    if state == GameState.PLAYING and keystroke == "K_LEFT":
+    if state == GameState.PLAYING and keystroke == "K_RIGHT":
+    if state == GameState.PLAYING and keystroke == "K_UP":
+    if state == GameState.PLAYING and keystroke == "K_DOWN":
+    """
+    if state == GameState.PLAYING and keystroke == "K_SPACE":
+        session.state = GameState.PAUSED
+    elif state == GameState.PAUSED and keystroke == "K_SPACE":
+        session.state = GameState.PLAYING
+    elif keystroke == "K_ESCAPE" or keystroke == "QUIT":
+        session.state = GameState.MENU
