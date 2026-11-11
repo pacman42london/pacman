@@ -32,7 +32,7 @@ class Character:
 
 @dataclass
 class Player(Character):
-    wanted_direction: Optional[tuple[int, int]] = None
+    wanted_direction: Optional[Direction] = None
 
 
 @dataclass
