@@ -1,6 +1,7 @@
 from preprocessors import MazeGenerator, MazeAdapter
 from .session import Grid, Direction
 from .state import Ghost, Player, World, Session, GameState
+import pygame
 
 
 def nearest_target(grid: Grid,
@@ -73,25 +74,28 @@ def build_world(size: tuple[int, int], seed: int) -> World:
             time_left=90.0)
 
 
-def handle_keystroke(session: Session, keystroke: str) -> None:
+def handle_keystroke(session: Session) -> None:
     d = Direction
     player = session.world.player
     state = session.state
-    if state == GameState.PLAYING and keystroke == "K_LEFT":
-        player.wanted_direction = d.WEST
-    elif state == GameState.PLAYING and keystroke == "K_RIGHT":
-        player.wanted_direction = d.EAST
-    elif state == GameState.PLAYING and keystroke == "K_UP":
-        player.wanted_direction = d.NORTH
-    elif state == GameState.PLAYING and keystroke == "K_DOWN":
-        player.wanted_direction = d.SOUTH
-    elif state == GameState.PLAYING and keystroke == "K_SPACE":
-        session.state = GameState.PAUSED
-    elif state == GameState.PAUSED and keystroke == "K_SPACE":
-        session.state = GameState.PLAYING
-    # Currently ESCAPE/QUIT returns to Menu view
-    elif keystroke == "K_ESCAPE" or keystroke == "QUIT":
-        session.state = GameState.MENU
+    events = pygame.event.get()
+    if events and events[0].type == pygame.KEYDOWN:
+        event = events[0]
+        if state == GameState.PLAYING and event.key == pygame.K_LEFT:
+            player.wanted_direction = d.WEST
+        elif state == GameState.PLAYING and event.key == pygame.K_RIGHT:
+            player.wanted_direction = d.EAST
+        elif state == GameState.PLAYING and event.key == pygame.K_UP:
+            player.wanted_direction = d.NORTH
+        elif state == GameState.PLAYING and event.key == pygame.K_DOWN:
+            player.wanted_direction = d.SOUTH
+        elif state == GameState.PLAYING and event.key == pygame.K_SPACE:
+            session.state = GameState.PAUSED
+        elif state == GameState.PAUSED and event.key == pygame.K_SPACE:
+            session.state = GameState.PLAYING
+        # Currently ESCAPE/QUIT returns to Menu view
+        elif event.key == pygame.K_ESCAPE:
+            session.state = GameState.MENU
     # print("player.cell, player.wanted_direction:\n", player.cell,
     #      player.wanted_direction)
 
@@ -101,12 +105,12 @@ def step(session: Session) -> None:
     wanted = player.wanted_direction
     x, y = player.cell
     grid = session.world.grid
+    # print(session.world.player)
     if wanted is not None and grid.can_move(x, y, wanted):
         player.direction = wanted
-        player.wanted_direction = None
-    player.prev_cell = player.cell
-    if grid.can_move(x, y, player.direction):
         player.cell = player.direction.apply(player.cell)
+    player.wanted_direction = None
+    player.prev_cell = player.cell
 
 
 def update(session: Session, dt: float) -> None:

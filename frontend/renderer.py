@@ -2,6 +2,7 @@ import pygame
 from preprocessors import Cell
 import time
 from engine import Session, GameState, World
+import sys
 
 
 class DisplayManager:
@@ -12,8 +13,14 @@ class DisplayManager:
     def __init__(self) -> None:
         self.screen_width = 1280
         self.screen_height = 720
+        pygame.init()
+        self.screen = pygame.display.set_mode(
+            (self.screen_width, self.screen_height))
+        self.clock = pygame.time.Clock()
+        self.font = pygame.font.SysFont(None, 16)
         self.menu = MenuRenderer()
-        self.game = GameRenderer()
+        self.game = GameRenderer(self.screen,
+                                 (self.screen_width, self.screen_height))
         self.hiscores = HiscoresRenderer()
 
     def render(self, session: Session,
@@ -23,9 +30,12 @@ class DisplayManager:
         Selects relevant renderer
         """
         if session.state == GameState.PLAYING:
-            self.game.setup_maze(session.world,
-                                 (self.screen_width, self.screen_height))
+            self.game.setup_maze(session.world)
             self.game.render_game()
+        time.sleep(1/24)
+        if session.state == GameState.MENU:
+            pygame.quit()
+            sys.exit()
 
 
 class GameRenderer:
@@ -33,21 +43,20 @@ class GameRenderer:
     Responsible for rendering each game level
     """
 
-    def __init__(self) -> None:
-        pass
+    def __init__(self, screen: pygame.Surface,
+                 screen_dimensions: tuple[int, int]) -> None:
+        self.screen = screen
+        self.screen_width = screen_dimensions[0]
+        self.screen_height = screen_dimensions[1]
 
-    def setup_maze(self, world: World,
-                   screen_dimensions: tuple[int, int]
-                   ) -> None:
+    def setup_maze(self, world: World) -> None:
         self.world = world
         self.grid = world.grid
         self.maze = world.grid.maze
         self.maze_width = len(self.maze.cells[0])
         self.maze_height = len(self.maze.cells)
-        self.screen_width = screen_dimensions[0]
-        self.screen_height = screen_dimensions[1]
-        self.cell_width = screen_dimensions[0] / (self.maze_width + 2)
-        self.cell_height = screen_dimensions[1] / (self.maze_height + 2)
+        self.cell_width = self.screen_width / (self.maze_width + 2)
+        self.cell_height = self.screen_height / (self.maze_height + 2)
 
     def xy_to_screen(self, x: float, y: float) -> tuple[float, float]:
         """
@@ -61,20 +70,12 @@ class GameRenderer:
         return (x_screen, y_screen)
 
     def render_game(self) -> None:
-        pygame.init()
-        self.screen = pygame.display.set_mode(
-            (self.screen_width, self.screen_height))
-        self.clock = pygame.time.Clock()
-        self.font = pygame.font.SysFont(None, 16)
+        self.screen.fill("black")
         self.draw_maze()
         self.draw_ghosts()
         self.draw_char()
         self.draw_all_pellets()
-        start = time.time()
         pygame.display.flip()
-        while time.time() < start + 3:
-            pygame.display.flip()
-        pygame.quit()
 
     def draw_cell(self, cell: Cell, cell_x: int, cell_y: int) -> None:
         """
