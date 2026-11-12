@@ -12,15 +12,15 @@ repos:
 
   - repo: local
     hooks:
-      - id: flake8
-        name: flake8
-        entry: .venv/bin/flake8 .
-        language: system
-        types: [python]
-
-      - id: mypy
-        name: mypy
-        entry: .venv/bin/mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
+      - id: lint-strict
+        name: make lint-strict
+        entry: make lint-strict
         language: system
         types: [python]
         pass_filenames: false
+
+      - id: forbid-artifacts
+        name: forbid caches and build artifacts
+        entry: These files should not be commited; add them to .gitignore
+        language: fail
+        files: (^|/)(__pycache__|\.mypy_cache|\.venv)/

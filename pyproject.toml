@@ -21,6 +21,7 @@ exclude = '(^|/)(\.venv|venv|build|dist|mazegenerator|mazegen)/'
 module = ["preprocessors/mazegen/mazegenerator.*", "mazegenerator", "mazegenerator.*"]
 follow_untyped_imports = true
 ignore_errors = true
+ignore_missing_imports = true
 
 
 [project.optional-dependencies]
