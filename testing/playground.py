@@ -1,7 +1,7 @@
-from preprocessors import MazeGenerator, MazeAdapter
-from engine import Direction, Grid, Ghost, Player, World, build_world
+# from preprocessors import MazeGenerator, MazeAdapter
+from engine import GameState, build_world, handle_keystroke, Session, update
 from .debug_view import render
-
+"""
 grid = Grid(MazeAdapter().output_maze_walls(MazeGenerator(
     size=(16, 12),
     seed=42).maze))
@@ -16,7 +16,50 @@ world = World(
     super_pellets=set(corners),
     time_left=90.0,
 )
+world2 = build_world((16, 12), 42)
 print(render(world))
+"""
+world = build_world((16, 12), 42)
+print(render(world))
+session = Session(world, GameState.PLAYING, 0, 3, 1)
 print()
+print("\n1. Game state before keystroke", session.state)
+handle_keystroke(session, "K_SPACE")
+print("\n2. Game state after keystroke", session.state)
+handle_keystroke(session, "K_SPACE")
+print("\n3. Game state after a second keystroke", session.state)
+
+handle_keystroke(session, "K_ESCAPE")
+print("\n3. Game state after pressing ESC", session.state)
 print()
-print(render(build_world((16, 12), 42)))
+"""
+session = Session(world2, GameState.PLAYING, 0, 3, 1)
+handle_keystroke(session, "K_DOWN")
+handle_keystroke(session, "K_RIGHT")
+handle_keystroke(session, "K_UP")
+print("handle_kestroke(sesh, 'K_LEFT'):")
+handle_keystroke(session, "K_LEFT")
+print()
+"""
+
+session = Session(build_world((16, 12), 42), GameState.PLAYING)
+player = session.world.player
+print("start:", player.cell, player.direction.name)
+
+handle_keystroke(session, "K_UP")
+update(session, 0.25)
+print("step 1:", player.prev_cell, "->", player.cell, player.direction.name)
+
+handle_keystroke(session, "K_UP")
+update(session, 0.25)
+print("step 2:", player.prev_cell, "->", player.cell, player.direction.name)
+
+handle_keystroke(session, "K_UP")
+update(session, 0.25)
+print("step 3:", player.prev_cell, "->", player.cell, player.direction.name)
+
+handle_keystroke(session, "K_UP")
+update(session, 0.25)
+print("step 4:", player.prev_cell, "->", player.cell, player.direction.name)
+
+print(render(session.world))

@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from enum import Enum
 from .session import Direction, Grid
+from typing import Optional
 
 
 class GameState(Enum):
@@ -31,7 +32,7 @@ class Character:
 
 @dataclass
 class Player(Character):
-    wanted_direction: Direction | None = None
+    wanted_direction: Optional[Direction] = None
 
 
 @dataclass

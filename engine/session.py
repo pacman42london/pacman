@@ -5,8 +5,8 @@ from preprocessors import Maze
 
 class Direction(Enum):
     NORTH = (0, -1)
-    EAST = (1, 0)
     SOUTH = (0, 1)
+    EAST = (1, 0)
     WEST = (-1, 0)
 
     @property
@@ -16,6 +16,10 @@ class Direction(Enum):
     @property
     def dy(self) -> int:
         return self.value[1]
+
+    def apply(self, cell: tuple[int, int]) -> tuple[int, int]:
+        dx, dy = self.value
+        return (cell[0] + dx, cell[1] + dy)
 
 
 @dataclass(frozen=True)
