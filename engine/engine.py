@@ -2,6 +2,7 @@ from preprocessors import MazeGenerator, MazeAdapter
 from .session import Grid, Direction
 from .state import Ghost, Player, World, Session, GameState
 import pygame
+from typing import Any
 
 
 def nearest_target(grid: Grid,
@@ -74,11 +75,10 @@ def build_world(size: tuple[int, int], seed: int) -> World:
             time_left=90.0)
 
 
-def handle_keystroke(session: Session) -> None:
+def handle_keystroke(session: Session, events: Any) -> None:
     d = Direction
     player = session.world.player
     state = session.state
-    events = pygame.event.get()
     if events and events[0].type == pygame.KEYDOWN:
         event = events[0]
         if state == GameState.PLAYING and event.key == pygame.K_LEFT:
