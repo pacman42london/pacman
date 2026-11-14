@@ -27,7 +27,9 @@ class Character:
 
     @property
     def progress(self) -> float:
-        return min(self.acc / self.move_interval, 1.0)
+        test = min(self.acc / self.move_interval, 1)
+        # print(self.acc, self.move_interval, "test: ", test)
+        return test
 
 
 @dataclass

@@ -110,6 +110,7 @@ def step(session: Session) -> None:
         player.direction = wanted
         player.cell = player.direction.apply(player.cell)
     player.wanted_direction = None
+    # player.acc = 0
 
 
 def update(session: Session, dt: float) -> None:
@@ -117,6 +118,6 @@ def update(session: Session, dt: float) -> None:
         return
     player = session.world.player
     player.acc += dt
-    while player.acc >= player.move_interval:
-        step(session)
-        player.acc -= player.move_interval
+    # while player.acc >= player.move_interval:
+    #     step(session)
+    #     player.acc -= player.move_interval

@@ -135,27 +135,31 @@ class GameRenderer:
             pygame.draw.circle(self.screen, 'red', centre, 14)
 
     def draw_char(self, player: Player) -> None:
-        cell = player.cell
-        x_screen, y_screen = self.xy_to_screen(cell[0] + 0.5, cell[1] + 0.5)
+        t = player.progress
+        x = player.prev_cell[0] + (player.cell[0] - player.prev_cell[0]) * t
+        y = player.prev_cell[1] + (player.cell[1] - player.prev_cell[1]) * t
+        # print(x, y)
+        x_screen, y_screen = self.xy_to_screen(x + 0.5, y + 0.5)
+        # x_screen, y_screen = self.xy_to_screen(cell[0] + 0.5, cell[1] + 0.5)
         centre = pygame.Vector2(x_screen, y_screen)
         pygame.draw.circle(self.screen, 'yellow', centre, 14)
 
         if player.direction == Direction.NORTH:
-            triangle = [[cell[0] + 0.5, cell[1] + 0.5],
-                        [cell[0] + 0.35, cell[1] + 0.2],
-                        [cell[0] + 0.65, cell[1] + 0.2]]
+            triangle = [[x + 0.5, y + 0.5],
+                        [x + 0.35, y + 0.2],
+                        [x + 0.65, y + 0.2]]
         elif player.direction == Direction.EAST:
-            triangle = [[cell[0] + 0.5, cell[1] + 0.5],
-                        [cell[0] + 0.8, cell[1] + 0.35],
-                        [cell[0] + 0.8, cell[1] + 0.65]]
+            triangle = [[x + 0.5, y + 0.5],
+                        [x + 0.8, y + 0.35],
+                        [x + 0.8, y + 0.65]]
         elif player.direction == Direction.SOUTH:
-            triangle = [[cell[0] + 0.5, cell[1] + 0.5],
-                        [cell[0] + 0.35, cell[1] + 0.8],
-                        [cell[0] + 0.65, cell[1] + 0.8]]
+            triangle = [[x + 0.5, y + 0.5],
+                        [x + 0.35, y + 0.8],
+                        [x + 0.65, y + 0.8]]
         elif player.direction == Direction.WEST:
-            triangle = [[cell[0] + 0.5, cell[1] + 0.5],
-                        [cell[0] + 0.2, cell[1] + 0.35],
-                        [cell[0] + 0.2, cell[1] + 0.65]]
+            triangle = [[x + 0.5, y + 0.5],
+                        [x + 0.2, y + 0.35],
+                        [x + 0.2, y + 0.65]]
         tc1 = self.xy_to_screen(triangle[0][0], triangle[0][1])
         tc2 = self.xy_to_screen(triangle[1][0], triangle[1][1])
         tc3 = self.xy_to_screen(triangle[2][0], triangle[2][1])
