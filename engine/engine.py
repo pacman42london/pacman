@@ -105,10 +105,13 @@ def step(session: Session) -> None:
     wanted = player.wanted_direction
     x, y = player.cell
     grid = session.world.grid
+    pellets = session.world.pellets
     player.prev_cell = player.cell
     if wanted is not None and grid.can_move(x, y, wanted):
         player.direction = wanted
         player.cell = player.direction.apply(player.cell)
+        if player.cell in pellets:
+            pellets.remove(player.cell)
     player.wanted_direction = None
     # player.acc = 0
 
