@@ -72,8 +72,8 @@ class GameRenderer:
         self.draw_maze()
         self.draw_ghosts(session.world.ghosts)
         self.draw_char(session.world.player)
-        self.draw_all_pellets(session.world.pellets,
-                              session.world.super_pellets)
+        self.draw_all_pacgums(session.world.pacgums,
+                              session.world.super_pacgums)
         self.draw_hud(session)
         pygame.display.flip()
 
@@ -110,12 +110,12 @@ class GameRenderer:
             for x, cell in enumerate(row):
                 self.draw_cell(cell, x, y)
 
-    def draw_all_pellets(self,
-                         pellets: set[tuple[int, int]],
-                         super_pellets: set[tuple[int, int]]) -> None:
-        for pellet in pellets:
+    def draw_all_pacgums(self,
+                         pacgums: set[tuple[int, int]],
+                         super_pacgums: set[tuple[int, int]]) -> None:
+        for pellet in pacgums:
             self.draw_pellet(pellet, 4)
-        for super_pellet in super_pellets:
+        for super_pellet in super_pacgums:
             self.draw_pellet(super_pellet, 8)
 
     def draw_pellet(self, pellet_coords: tuple[int, int], size: int) -> None:
