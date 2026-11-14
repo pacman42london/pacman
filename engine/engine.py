@@ -106,12 +106,17 @@ def step(session: Session) -> None:
     x, y = player.cell
     grid = session.world.grid
     pacgums = session.world.pacgums
+    super_pacgums = session.world.super_pacgums
     player.prev_cell = player.cell
     if wanted is not None and grid.can_move(x, y, wanted):
         player.direction = wanted
         player.cell = player.direction.apply(player.cell)
         if player.cell in pacgums:
             pacgums.remove(player.cell)
+            player.score += 1
+        elif player.cell in super_pacgums:
+            super_pacgums.remove(player.cell)
+            player.score += 5
     player.wanted_direction = None
     # player.acc = 0
 

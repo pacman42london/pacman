@@ -35,6 +35,7 @@ class Character:
 @dataclass
 class Player(Character):
     wanted_direction: Optional[Direction] = None
+    score: int = 0
 
 
 @dataclass
