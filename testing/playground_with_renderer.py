@@ -1,5 +1,5 @@
 # from preprocessors import MazeGenerator, MazeAdapter
-from engine import GameState, build_world, handle_keystroke, Session, update
+from engine import GameState, build_world, handle_keystroke, step, Session
 from frontend import DisplayManager
 import pygame
 import time
@@ -23,22 +23,28 @@ player = session.world.player
 
 dm.render(session, "menu", "hiscores")
 
-game_tick = 1/6
-render_tick = 1/24
+game_tick = session.world.player.move_interval
+render_tick = game_tick/8
 start_time = time.time()
 last_game_tick = start_time
 last_render_tick = start_time
+game_time = session.world.time_left
 
-while True:
+while session.world.time_left >= 0:
 
     if time.time() >= last_game_tick + game_tick:
         events = pygame.event.get()
         handle_keystroke(session, events)
-        update(session, 0.25)
+        step(session)
+        session.world.player.acc = 0
         last_game_tick += game_tick
 
     if time.time() >= last_render_tick + render_tick:
+        # update(session, time.time() - last_render_tick)
+        session.world.player.acc += render_tick
         dm.render(session, "menu", "hiscores")
         last_render_tick += render_tick
 
     time.sleep(min(render_tick / 2, game_tick / 2))
+
+    session.world.time_left = game_time - (time.time() - start_time)

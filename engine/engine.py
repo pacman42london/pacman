@@ -105,12 +105,12 @@ def step(session: Session) -> None:
     wanted = player.wanted_direction
     x, y = player.cell
     grid = session.world.grid
-    # print(session.world.player)
+    player.prev_cell = player.cell
     if wanted is not None and grid.can_move(x, y, wanted):
         player.direction = wanted
         player.cell = player.direction.apply(player.cell)
     player.wanted_direction = None
-    player.prev_cell = player.cell
+    # player.acc = 0
 
 
 def update(session: Session, dt: float) -> None:
@@ -118,6 +118,6 @@ def update(session: Session, dt: float) -> None:
         return
     player = session.world.player
     player.acc += dt
-    while player.acc >= player.move_interval:
-        step(session)
-        player.acc -= player.move_interval
+    # while player.acc >= player.move_interval:
+    #     step(session)
+    #     player.acc -= player.move_interval
