@@ -3,6 +3,7 @@ from .session import Grid, Direction
 from .state import Ghost, Player, World, Session, GameState
 import pygame
 from typing import Any
+from random import choice
 
 
 def nearest_target(grid: Grid,
@@ -63,7 +64,7 @@ def build_world(size: tuple[int, int], seed: int) -> World:
     spawn: tuple[int, int] = find_spawn(grid)
     corners: list[tuple[int, int]] = find_corners(grid)
     player = Player(spawn, spawn, Direction.WEST, 0.25, 0.0)
-    ghosts = [Ghost(c, c, Direction.NORTH, 0.3, 0.0, home=c) for c in corners]
+    ghosts = [Ghost(c, c, Direction.NORTH, 1, 0.0, home=c) for c in corners]
     super_pacgums = set(corners)
     pacgums = pacgums_placement(grid, corners, spawn)
     return World(
@@ -100,13 +101,14 @@ def handle_keystroke(session: Session, events: Any) -> None:
     #      player.wanted_direction)
 
 
-def step(session: Session) -> None:
+def step_player(session: Session) -> None:
     player = session.world.player
     wanted = player.wanted_direction
     x, y = player.cell
     grid = session.world.grid
     pacgums = session.world.pacgums
     super_pacgums = session.world.super_pacgums
+
     player.prev_cell = player.cell
     if wanted is not None and grid.can_move(x, y, wanted):
         player.direction = wanted
@@ -118,7 +120,19 @@ def step(session: Session) -> None:
             super_pacgums.remove(player.cell)
             player.score += 5
     player.wanted_direction = None
-    # player.acc = 0
+
+
+def step_ghost(session: Session) -> None:
+    ghosts = session.world.ghosts
+    grid = session.world.grid
+    for ghost in ghosts:
+        x, y = ghost.cell
+        ghost.prev_cell = ghost.cell
+        available_moves = [direction for direction in Direction
+                           if grid.can_move(x, y, direction)]
+        if available_moves:
+            ghost.direction = choice(available_moves)
+            ghost.cell = ghost.direction.apply(ghost.cell)
 
 
 def update(session: Session, dt: float) -> None:

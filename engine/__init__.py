@@ -1,7 +1,8 @@
-from .engine import build_world, handle_keystroke, update, step
+from .engine import (build_world, handle_keystroke,
+                     update, step_player, step_ghost)
 from .session import Direction, Grid
 from .state import GameState, GhostMode, Player, Ghost, World, Session
 
 __all__ = ["build_world", "handle_keystroke", "update", "Grid",
-           "Direction", "Ghost", "step",
+           "Direction", "Ghost", "step_player", "step_ghost",
            "Player", "World", "Session", "GameState", "GhostMode"]
