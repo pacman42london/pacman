@@ -18,9 +18,9 @@ def render(world: World) -> str:
                 ch = "G"
             elif g.is_sealed(x, y):
                 ch = "#"
-            elif (x, y) in world.super_pellets:
+            elif (x, y) in world.super_pacgums:
                 ch = "O"
-            elif (x, y) in world.pellets:
+            elif (x, y) in world.pacgums:
                 ch = "."
             else:
                 ch = " "

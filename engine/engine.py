@@ -38,7 +38,7 @@ def find_corners(grid: Grid) -> list[tuple[int, int]]:
     return [nearest_target(grid, c) for c in [(0, 0), (w, 0), (0, h), (w, h)]]
 
 
-def pellets_placement(grid: Grid,
+def pacgums_placement(grid: Grid,
                       corners: list[tuple[int, int]],
                       spawn: tuple[int, int]) -> set[tuple[int, int]]:
     """
@@ -56,7 +56,7 @@ def pellets_placement(grid: Grid,
 def build_world(size: tuple[int, int], seed: int) -> World:
     """
     Return a World object containing grid, Player object, Ghost list,
-    pellets set, super_pellets set and time left set to 90 seconds.
+    pacgums set, super_pacgums set and time left set to 90 seconds.
     """
     maze_gen = MazeGenerator(size=size, seed=seed)
     grid = Grid(MazeAdapter().output_maze_walls(maze_gen.maze))
@@ -64,14 +64,14 @@ def build_world(size: tuple[int, int], seed: int) -> World:
     corners: list[tuple[int, int]] = find_corners(grid)
     player = Player(spawn, spawn, Direction.WEST, 0.25, 0.0)
     ghosts = [Ghost(c, c, Direction.NORTH, 0.3, 0.0, home=c) for c in corners]
-    super_pellets = set(corners)
-    pellets = pellets_placement(grid, corners, spawn)
+    super_pacgums = set(corners)
+    pacgums = pacgums_placement(grid, corners, spawn)
     return World(
             grid=grid,
             player=player,
             ghosts=ghosts,
-            pellets=pellets,
-            super_pellets=super_pellets,
+            pacgums=pacgums,
+            super_pacgums=super_pacgums,
             time_left=90.0)
 
 
@@ -105,10 +105,18 @@ def step(session: Session) -> None:
     wanted = player.wanted_direction
     x, y = player.cell
     grid = session.world.grid
+    pacgums = session.world.pacgums
+    super_pacgums = session.world.super_pacgums
     player.prev_cell = player.cell
     if wanted is not None and grid.can_move(x, y, wanted):
         player.direction = wanted
         player.cell = player.direction.apply(player.cell)
+        if player.cell in pacgums:
+            pacgums.remove(player.cell)
+            player.score += 1
+        elif player.cell in super_pacgums:
+            super_pacgums.remove(player.cell)
+            player.score += 5
     player.wanted_direction = None
     # player.acc = 0
 

@@ -12,8 +12,8 @@
 #     grid=grid,
 #     player=Player(spawn, spawn, Direction.WEST, 0.25, 0.0),
 #     ghosts=[Ghost(c, c, Direction.NORTH, 0.3, 0.0, home=c) for c in corners],
-#     pellets=set(),
-#     super_pellets=set(corners),
+#     pacgums=set(),
+#     super_pacgums=set(corners),
 #     time_left=90.0,
 # )
 # world2 = build_world((16, 12), 42)

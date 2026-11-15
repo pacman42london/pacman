@@ -17,7 +17,7 @@ if __name__ == "__main__":
     ]
     maze_width = 16
     maze_height = 12
-    pellets = [(i, j) for i in range(maze_width) for j in range(maze_height)]
+    pacgums = [(i, j) for i in range(maze_width) for j in range(maze_height)]
     grid = Grid(MazeAdapter().output_maze_walls(MazeGenerator(
         size=(maze_width, maze_height),
         seed=42).maze))
@@ -29,8 +29,8 @@ if __name__ == "__main__":
         player=Player(spawn, spawn, Direction.WEST, 0.25, 0.0),
         ghosts=[Ghost(c, c, Direction.NORTH, 0.3, 0.0, home=c)
                 for c in corners],
-        pellets=set(pellets) - set(corners),
-        super_pellets=set(corners),
+        pacgums=set(pacgums) - set(corners),
+        super_pacgums=set(corners),
         time_left=90.0,
         )
     session = Session(state=GameState.PLAYING, world=world)

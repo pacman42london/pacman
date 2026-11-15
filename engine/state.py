@@ -35,6 +35,7 @@ class Character:
 @dataclass
 class Player(Character):
     wanted_direction: Optional[Direction] = None
+    score: int = 0
 
 
 @dataclass
@@ -49,8 +50,8 @@ class World:
     grid: Grid
     player: Player
     ghosts: list[Ghost]
-    pellets: set[tuple[int, int]]
-    super_pellets: set[tuple[int, int]]
+    pacgums: set[tuple[int, int]]
+    super_pacgums: set[tuple[int, int]]
     time_left: float
 
 
