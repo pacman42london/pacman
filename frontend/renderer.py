@@ -85,12 +85,13 @@ class GameRenderer:
         x_screen, y_screen = self.xy_to_screen(cell_x, cell_y)
         rects = {
             "north": pygame.Rect(x_screen, y_screen,
-                                 self.cell_width, line_width),
-            "east": pygame.Rect(x_screen + self.cell_width, y_screen,
+                                 self.cell_width + line_width, line_width),
+            "east": pygame.Rect(x_screen + self.cell_width,
+                                y_screen + line_width,
                                 line_width, self.cell_height),
             "south": pygame.Rect(x_screen, y_screen + self.cell_height,
-                                 self.cell_width, line_width),
-            "west": pygame.Rect(x_screen, y_screen,
+                                 self.cell_width + line_width, line_width),
+            "west": pygame.Rect(x_screen, y_screen + line_width,
                                 line_width, self.cell_height)
         }
         if cell.north:
@@ -129,8 +130,10 @@ class GameRenderer:
 
     def draw_ghosts(self, ghosts: list[Ghost]) -> None:
         for ghost in ghosts:
-            x_screen, y_screen = self.xy_to_screen(
-                ghost.cell[0] + 0.5, ghost.cell[1] + 0.5)
+            t = ghost.progress
+            x = ghost.prev_cell[0] + (ghost.cell[0] - ghost.prev_cell[0]) * t
+            y = ghost.prev_cell[1] + (ghost.cell[1] - ghost.prev_cell[1]) * t
+            x_screen, y_screen = self.xy_to_screen(x + 0.5, y + 0.5)
             centre = pygame.Vector2(x_screen, y_screen)
             pygame.draw.circle(self.screen, 'red', centre, 14)
 
