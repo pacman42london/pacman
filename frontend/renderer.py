@@ -70,10 +70,10 @@ class GameRenderer:
     def render_game(self, session: Session) -> None:
         self.screen.fill("black")
         self.draw_maze()
-        self.draw_ghosts(session.world.ghosts)
         self.draw_char(session.world.player)
         self.draw_all_pacgums(session.world.pacgums,
                               session.world.super_pacgums)
+        self.draw_ghosts(session.world.ghosts)
         self.draw_hud(session)
         pygame.display.flip()
 
@@ -129,13 +129,31 @@ class GameRenderer:
         pygame.draw.circle(self.screen, 'white', centre, size)
 
     def draw_ghosts(self, ghosts: list[Ghost]) -> None:
-        for ghost in ghosts:
+        for ghost, colour in zip(ghosts, ["red", "cyan", "orange", "pink"]):
             t = ghost.progress
             x = ghost.prev_cell[0] + (ghost.cell[0] - ghost.prev_cell[0]) * t
             y = ghost.prev_cell[1] + (ghost.cell[1] - ghost.prev_cell[1]) * t
+
             x_screen, y_screen = self.xy_to_screen(x + 0.5, y + 0.5)
             centre = pygame.Vector2(x_screen, y_screen)
-            pygame.draw.circle(self.screen, 'red', centre, 14)
+            pygame.draw.circle(self.screen, colour, centre, 14)
+
+            ghost_rect = pygame.Rect(x_screen - 14, y_screen,
+                                     28, 14)
+            pygame.draw.rect(self.screen, colour, ghost_rect)
+
+            # draw circles at bottom of ghost
+            for offset in [3, 10.66, 18.33, 25]:
+                centre = pygame.Vector2(x_screen - 14 + offset, y_screen + 14)
+                pygame.draw.circle(self.screen, colour, centre, 3)
+
+            # draw eyes
+            for offset in [-7, 7]:
+                centre = pygame.Vector2(x_screen + offset, y_screen - 2)
+                pygame.draw.circle(self.screen, 'white', centre, 5)
+            for offset in [-9, 5]:
+                centre = pygame.Vector2(x_screen + offset, y_screen - 2)
+                pygame.draw.circle(self.screen, 'blue', centre, 3)
 
     def draw_char(self, player: Player) -> None:
         t = player.progress
