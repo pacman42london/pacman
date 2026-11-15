@@ -113,14 +113,14 @@ class GameRenderer:
     def draw_all_pacgums(self,
                          pacgums: set[tuple[int, int]],
                          super_pacgums: set[tuple[int, int]]) -> None:
-        for pellet in pacgums:
-            self.draw_pellet(pellet, 4)
-        for super_pellet in super_pacgums:
-            self.draw_pellet(super_pellet, 8)
+        for pacgum in pacgums:
+            self.draw_pacgum(pacgum, 4)
+        for super_pacgum in super_pacgums:
+            self.draw_pacgum(super_pacgum, 8)
 
-    def draw_pellet(self, pellet_coords: tuple[int, int], size: int) -> None:
+    def draw_pacgum(self, pellet_coords: tuple[int, int], size: int) -> None:
         """
-        Draws pellet
+        Draws single pacgum
         """
         x_screen, y_screen = self.xy_to_screen(
             pellet_coords[0] + 0.5, pellet_coords[1] + 0.5)
