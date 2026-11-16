@@ -26,37 +26,45 @@ player = session.world.player
 
 dm.render(session, "menu", "hiscores")
 
-game_tick = session.world.player.move_interval
-ghost_tick = session.world.ghosts[0].move_interval
-render_tick = game_tick/8
+player_move_interval = session.world.player.move_interval
+ghost_move_interval = session.world.ghosts[0].move_interval
+render_interval = player_move_interval/8
 start_time = time.time()
-last_game_tick = start_time
-last_ghost_tick = start_time
-last_render_tick = start_time
+last_player_move = start_time
+last_ghost_move = start_time
+last_render = start_time
 game_time = session.world.time_left
+events = []
 
 while session.world.time_left >= 0:
 
-    if time.time() >= last_game_tick + game_tick:
-        events = pygame.event.get()
-        handle_keystroke(session, events)
+    events += pygame.event.get()
+    handle_keystroke(session, events)
+    events = []
+
+    if time.time() - last_player_move >= player_move_interval:
+        current_time = time.time()
         step_player(session)
         session.world.player.acc = 0
-        if time.time() >= last_ghost_tick + ghost_tick:
-            step_ghost(session)
-            for ghost in session.world.ghosts:
-                ghost.acc = 0
-            last_ghost_tick += ghost_tick
-        last_game_tick += game_tick
+        last_player_move = current_time
 
-    if time.time() >= last_render_tick + render_tick:
-        # update(session, time.time() - last_render_tick)
-        session.world.player.acc += render_tick
+    if time.time() >= last_ghost_move + ghost_move_interval:
+        current_time = time.time()
+        step_ghost(session)
         for ghost in session.world.ghosts:
-            ghost.acc += render_tick
-        dm.render(session, "menu", "hiscores")
-        last_render_tick += render_tick
+            ghost.acc = 0
+        last_ghost_move = current_time
 
-    time.sleep(min(render_tick / 2, game_tick / 2))
+    if time.time() >= last_render + render_interval:
+        # update(session, time.time() - last_render_tick)
+        current_time = time.time()
+        dt = current_time - last_render
+        session.world.player.acc += dt
+        for ghost in session.world.ghosts:
+            ghost.acc += dt
+        dm.render(session, "menu", "hiscores")
+        last_render = current_time
+
+    # time.sleep(min(render_tick / 2, game_tick / 2))
 
     session.world.time_left = game_time - (time.time() - start_time)
