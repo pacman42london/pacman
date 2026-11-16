@@ -8,24 +8,24 @@ class StrictModel(BaseModel):
 
 
 class Ghost(StrictModel):
-    ghost_type: str
-    points_per_ghost: int = Field(gt=0)
-    respawn_time: float = Field(ge=0)
+    ghost_type: str = Field(default="basic")
+    points_per_ghost: int = Field(default=200, gt=0)
+    respawn_time: float = Field(default=15.0, ge=0)
 
 
 class Level(StrictModel):
-    level: int = Field(gt=0)
-    width: int = Field(gt=5)
-    height: int = Field(gt=5)
-    points_per_pacgum: int = Field(gt=0)
-    points_per_super_pacgum: int = Field(gt=0)
+    level: int = Field(default=1, gt=0)
+    width: int = Field(default=16, gt=5)
+    height: int = Field(default=16, gt=5)
+    points_per_pacgum: int = Field(default=1, gt=0)
+    points_per_super_pacgum: int = Field(default=5, gt=0)
     ghosts: list[Ghost]
 
 
 class Config(StrictModel):
     levels: list[Level]
     lives: int = Field(default=3, gt=0)
-    seed: int = 42
+    seed: int = Field(default=42)
     level_max_time: int = Field(default=90, gt=0)
 
     @classmethod
