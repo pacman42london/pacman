@@ -1,8 +1,0 @@
-{
-    "levels": ["la_chupacabra", {"width": 16, "height": 16}],
-    "lives": true,
-    "pacgum": "banana",
-    "points_per_pacgum": true,
-    "live": 99,
-    "level_max_time": 999999999999
-}
