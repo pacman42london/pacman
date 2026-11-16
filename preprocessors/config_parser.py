@@ -19,7 +19,9 @@ class Level(StrictModel):
     height: int = Field(default=16, gt=5)
     points_per_pacgum: int = Field(default=1, gt=0)
     points_per_super_pacgum: int = Field(default=5, gt=0)
-    ghosts: list[Ghost]
+    ghosts: list[Ghost] = Field(default=[Ghost(ghost_type="basic",
+                                               points_per_ghost=200,
+                                               respawn_time=20.0)] * 4)
 
 
 class Config(StrictModel):
