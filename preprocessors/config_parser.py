@@ -22,9 +22,28 @@ class Level(StrictModel):
     height: int = Field(default=16, gt=5)
     points_per_pacgum: int = Field(default=1, gt=0)
     points_per_super_pacgum: int = Field(default=5, gt=0)
-    ghosts: list[Ghost] = Field(default=[Ghost(ghost_type="basic",
-                                               points_per_ghost=150,
-                                               respawn_time=20.0)] * 4)
+    ghosts: list[Ghost] = Field(
+            default_factory=lambda: [
+                Ghost(ghost_type="basic", points_per_ghost=150,
+                      respawn_time=20.0)
+                for _ in range(4)])
+
+    @staticmethod
+    def default_ghost() -> Ghost:
+        return Ghost(ghost_type="basic", points_per_ghost=150,
+                     respawn_time=20.0)
+
+    @field_validator("ghosts", mode="before")
+    def fix_invalid_ghosts(cls, v: Any) -> Any:
+        if not isinstance(v, list):
+            return v
+        fixed = []
+        for i, ghost in enumerate(v):
+            try:
+                fixed.append(Ghost.model_validate(ghost))
+            except ValidationError:
+                fixed.append(cls.default_ghost())
+        return fixed
 
     @field_validator("*", mode='wrap')
     def default_if_invalid(cls,
