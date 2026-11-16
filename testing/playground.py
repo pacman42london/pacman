@@ -1,7 +1,10 @@
-# # from preprocessors import MazeGenerator, MazeAdapter
+from preprocessors import Parser
+from engine import build_world
+from .debug_view import render
+# """
+# from preprocessors import MazeGenerator, MazeAdapter, Parser
 # from engine import GameState, build_world, handle_keystroke, Session, update
 # from .debug_view import render
-# """
 # grid = Grid(MazeAdapter().output_maze_walls(MazeGenerator(
 #     size=(16, 12),
 #     seed=42).maze))
@@ -16,8 +19,12 @@
 #     super_pacgums=set(corners),
 #     time_left=90.0,
 # )
-# world2 = build_world((16, 12), 42)
-# print(render(world))
+config = Parser().parse_config("config.json")
+print(f"Config:\n{config}\n")
+world2 = build_world(config, 1)
+print(render(world2))
+print()
+print(world2)
 # """
 # world = build_world((16, 12), 42)
 # print(render(world))

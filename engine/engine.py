@@ -1,4 +1,4 @@
-from preprocessors import MazeGenerator, MazeAdapter
+from preprocessors import MazeGenerator, MazeAdapter, Config
 from .session import Grid, Direction
 from .state import Ghost, Player, World, Session, GameState
 import pygame
@@ -54,12 +54,19 @@ def pacgums_placement(grid: Grid,
     return placement
 
 
-def build_world(size: tuple[int, int], seed: int) -> World:
+def build_world(conf: "Config", level: int = 1) -> World:
     """
     Return a World object containing grid, Player object, Ghost list,
     pacgums set, super_pacgums set and time left set to 90 seconds.
     """
-    maze_gen = MazeGenerator(size=size, seed=seed)
+    by_lvl = {ele.level: ele for ele in conf.levels}
+    lvl = by_lvl[level]
+    pt_ghosts = [ele.points_per_ghost
+                 for ele in lvl.ghosts]
+
+    maze_gen = MazeGenerator(size=(lvl.width,
+                                   lvl.height),
+                             seed=conf.seed)
     grid = Grid(MazeAdapter().output_maze_walls(maze_gen.maze))
     spawn: tuple[int, int] = find_spawn(grid)
     corners: list[tuple[int, int]] = find_corners(grid)
@@ -73,7 +80,10 @@ def build_world(size: tuple[int, int], seed: int) -> World:
             ghosts=ghosts,
             pacgums=pacgums,
             super_pacgums=super_pacgums,
-            time_left=90.0)
+            time_left=conf.level_max_time,
+            pt_per_pacgum=lvl.points_per_pacgum,
+            pt_per_s_pacgum=lvl.points_per_super_pacgum,
+            pt_per_ghost=pt_ghosts)
 
 
 def handle_keystroke(session: Session, events: Any) -> None:
