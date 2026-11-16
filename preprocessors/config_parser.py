@@ -1,6 +1,9 @@
 import json
 from typing import Any
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import (BaseModel, Field, ConfigDict,
+                      field_validator, ValidatorFunctionWrapHandler,
+                      ValidationError)
+from pydantic_core import PydanticUseDefault
 
 
 class StrictModel(BaseModel):
@@ -9,7 +12,7 @@ class StrictModel(BaseModel):
 
 class Ghost(StrictModel):
     ghost_type: str = Field(default="basic")
-    points_per_ghost: int = Field(default=200, gt=0)
+    points_per_ghost: int = Field(default=150, gt=0)
     respawn_time: float = Field(default=15.0, ge=0)
 
 
@@ -20,8 +23,18 @@ class Level(StrictModel):
     points_per_pacgum: int = Field(default=1, gt=0)
     points_per_super_pacgum: int = Field(default=5, gt=0)
     ghosts: list[Ghost] = Field(default=[Ghost(ghost_type="basic",
-                                               points_per_ghost=200,
+                                               points_per_ghost=150,
                                                respawn_time=20.0)] * 4)
+
+    @field_validator("*", mode='wrap')
+    def default_if_invalid(cls,
+                           v: int | list[Ghost],
+                           handler: ValidatorFunctionWrapHandler
+                           ) -> Any:
+        try:
+            return handler(v)
+        except ValidationError:
+            raise PydanticUseDefault() from None
 
 
 class Config(StrictModel):
@@ -29,7 +42,22 @@ class Config(StrictModel):
     lives: int = Field(default=3, gt=0)
     seed: int = Field(default=42)
     level_max_time: int = Field(default=90, gt=0)
-
+    """
+    @model_validator
+    def validation_rules(self) -> BaseModel:
+        if not self.contact_id.startswith("AC"):
+            raise ValueError("contact_id must have prefix 'AC'")
+        if self.contact_type == ContactType.physical and not self.is_verified:
+            raise ValueError("Physical must be verified")
+        if (self.contact_type == ContactType.telepathic
+           and self.witness_count < 3):
+            raise ValueError("Telepathic contact requires at least"
+                             " 3 witnesses")
+        if self.signal_strength > 7.0 and self.message_received is None:
+            raise ValueError("Strong signals (> 7.0) should be backed up "
+                             "with a received message")
+        return self
+    """
     @classmethod
     def default(cls) -> "Config":
         return cls(levels=[Level(
