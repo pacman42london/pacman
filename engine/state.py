@@ -35,14 +35,14 @@ class Character:
 @dataclass
 class Player(Character):
     wanted_direction: Optional[Direction] = None
-    score: int = 0
 
 
 @dataclass
 class Ghost(Character):
     home: tuple[int, int] = (0, 0)
     mode: GhostMode = GhostMode.CHASE
-    respawn_timer: float = 0.0
+    respawn_time: float = 0.0
+    points_per_ghost: int = 50
 
 
 @dataclass
@@ -55,7 +55,6 @@ class World:
     time_left: float
     pt_per_pacgum: int
     pt_per_s_pacgum: int
-    pt_per_ghost: list[int]
 
 
 @dataclass
