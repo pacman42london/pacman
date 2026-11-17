@@ -8,7 +8,7 @@ MAZE_ZIP = mazegenerator-00001.zip
 MAZE_WHEEL = mazegenerator-2.1.0-py3-none-any.whl
 MAZE_DIR = mazegen
 MAZE_SRC = $(MAZE_DIR)/mazegenerator/__init__.py
-MAIN_SCRIPT = src/pacman.py
+MAIN_SCRIPT = pacman.py
 CONFIG = config.json
 STAMP = $(VENV_NAME)/.installed
 

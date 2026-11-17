@@ -33,13 +33,4 @@ class ProgramController:
             elif state == ProgramState.HIGH_SCORES:
                 # run high scores controller
                 pass
-
-
-def main() -> None:
-    pc = ProgramController()
-    pc.program_loop()
-    pygame.quit()
-
-
-if __name__ == "__main__":
-    main()
+        pygame.quit()
