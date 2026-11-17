@@ -61,9 +61,6 @@ def build_world(conf: "Config", level: int = 1) -> World:
     """
     by_lvl = {ele.level: ele for ele in conf.levels}
     lvl = by_lvl[level]
-    pt_ghosts = [ele.points_per_ghost
-                 for ele in lvl.ghosts]
-
     maze_gen = MazeGenerator(size=(lvl.width,
                                    lvl.height),
                              seed=conf.seed)
@@ -71,7 +68,12 @@ def build_world(conf: "Config", level: int = 1) -> World:
     spawn: tuple[int, int] = find_spawn(grid)
     corners: list[tuple[int, int]] = find_corners(grid)
     player = Player(spawn, spawn, Direction.WEST, 0.25, 0.0)
-    ghosts = [Ghost(c, c, Direction.NORTH, 1, 0.0, home=c) for c in corners]
+    g_meta_d = [dict(ghost) for ghost in lvl.ghosts]
+    ghosts = [Ghost(c, c, Direction.NORTH, 1, 0.0, home=c)
+              for c in corners]
+    for ghost, meta in zip(ghosts, g_meta_d):
+        for k, v in meta.items():
+            setattr(ghost, k, v)
     super_pacgums = set(corners)
     pacgums = pacgums_placement(grid, corners, spawn)
     return World(
@@ -83,7 +85,7 @@ def build_world(conf: "Config", level: int = 1) -> World:
             time_left=conf.level_max_time,
             pt_per_pacgum=lvl.points_per_pacgum,
             pt_per_s_pacgum=lvl.points_per_super_pacgum,
-            pt_per_ghost=pt_ghosts)
+            )
 
 
 def handle_keystroke(session: Session, events: Any) -> None:
@@ -125,10 +127,10 @@ def step_player(session: Session) -> None:
         player.cell = player.direction.apply(player.cell)
         if player.cell in pacgums:
             pacgums.remove(player.cell)
-            player.score += 1
+            session.score += session.world.pt_per_pacgum
         elif player.cell in super_pacgums:
             super_pacgums.remove(player.cell)
-            player.score += 5
+            session.score += session.world.pt_per_s_pacgum
     player.wanted_direction = None
 
 

@@ -191,7 +191,7 @@ class GameRenderer:
                              [tc3[0], tc3[1]]])
 
     def draw_hud(self, session: Session) -> None:
-        self.draw_score(session.world.player.score)
+        self.draw_score(session.score)
         self.draw_level(session.level)
         self.draw_lives(session.lives)
 

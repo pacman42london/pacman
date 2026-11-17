@@ -24,7 +24,7 @@ print(f"Config:\n{config}\n")
 world2 = build_world(config, 1)
 print(render(world2))
 print()
-print(world2)
+# print(world2)
 # """
 # world = build_world((16, 12), 42)
 # print(render(world))

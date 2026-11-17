@@ -3,12 +3,17 @@
         "level": 1,
         "width": 16,
         "height": 16,
-        "points_per_pacgum": 10,
+        "points_per_pacgum": 1,
         "points_per_super_pacgum": 50,
         "ghosts": [
             {
             "ghost_type": "basic",
-            "points_per_ghost": 200,
+            "points_per_ghost": 120,
+            "respawn_time": 20.0
+            },
+            {
+            "ghost_type": "basic",
+            "points_per_ghost": "bla",
             "respawn_time": 20.0
             },
             {
@@ -18,12 +23,7 @@
             },
             {
             "ghost_type": "basic",
-            "points_per_ghost": 200,
-            "respawn_time": 20.0
-            },
-            {
-            "ghost_type": "basic",
-            "points_per_ghost": 200,
+            "points_per_ghost": 500,
             "respawn_time": 20.0
             }
         ]
