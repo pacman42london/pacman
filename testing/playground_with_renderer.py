@@ -1,8 +1,7 @@
 # from preprocessors import MazeGenerator, MazeAdapter
 from preprocessors import Parser
-from engine import (GameState, build_world, handle_keystroke,
-                    step_player, step_ghost, Session)
-from frontend import DisplayManager
+from game import (GameState, build_world, handle_keystroke,
+                  step_player, step_ghost, Session, GameDisplayManager)
 import pygame
 import time
 
@@ -18,7 +17,7 @@ print("handle_kestroke(sesh, 'K_LEFT'):")
 handle_keystroke(session, "K_LEFT")
 print()
 """
-dm = DisplayManager()
+dm = GameDisplayManager()
 config = Parser().parse_config("config.json")
 
 session = Session(build_world(config, 1), GameState.PLAYING)

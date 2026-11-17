@@ -1,10 +1,11 @@
 import pygame
 from preprocessors import Cell
-from engine import Session, GameState, World, Ghost, Player, Direction
+from .state import GameState, Player, Ghost, World, Session
+from .session import Direction
 import sys
 
 
-class DisplayManager:
+class GameDisplayManager:
     """
     Responsible for overall display management and selecting relevant renderer
     """

@@ -13,8 +13,15 @@ dependencies = [
     "pygame-ce>=2.5.8",
 ]
 
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
 [tool.mypy]
 namespace_packages = true
+mypy_path = "$MYPY_CONFIG_FILE_DIR/src"
 explicit_package_bases = true
 exclude = '(^|/)(\.venv|venv|build|dist|mazegenerator|mazegen)/'
 
