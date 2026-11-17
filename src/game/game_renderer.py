@@ -1,39 +1,7 @@
 import pygame
 from preprocessors import Cell
-from .state import GameState, Player, Ghost, World, Session
+from .state import Player, Ghost, World, Session
 from .session import Direction
-import sys
-
-
-class GameDisplayManager:
-    """
-    Responsible for overall display management and selecting relevant renderer
-    """
-
-    def __init__(self) -> None:
-        self.screen_width = 1280
-        self.screen_height = 720
-        pygame.init()
-        self.screen = pygame.display.set_mode(
-            (self.screen_width, self.screen_height))
-        self.clock = pygame.time.Clock()
-        self.menu = MenuRenderer()
-        self.game = GameRenderer(self.screen,
-                                 (self.screen_width, self.screen_height))
-        self.hiscores = HiscoresRenderer()
-
-    def render(self, session: Session,
-               menu: str, hiscores: str) -> None:
-        #  Change grid to world
-        """
-        Selects relevant renderer
-        """
-        if session.state == GameState.PLAYING:
-            self.game.setup_maze(session.world)
-            self.game.render_game(session)
-        if session.state == GameState.MENU:
-            pygame.quit()
-            sys.exit()
 
 
 class GameRenderer:
@@ -215,15 +183,3 @@ class GameRenderer:
         text_rect = score_text.get_rect(center=(x_screen, y_screen))
         pygame.draw.rect(self.screen, 'black', text_rect)
         self.screen.blit(score_text, text_rect)
-
-
-class MenuRenderer:
-    """
-    Responsible for rendering main menu, pause menu etc
-    """
-
-
-class HiscoresRenderer:
-    """
-    Responsible for rendering high scores, leaderboard etc
-    """
