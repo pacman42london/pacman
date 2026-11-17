@@ -2,7 +2,7 @@ from enum import Enum
 
 
 class ProgramState(Enum):
-    MAIN_MENU = "main menu"
+    MAIN_MENU = "main_menu"
     GAME = "game"
-    HIGH_SCORES = "high scores"
+    HIGH_SCORES = "high_scores"
     QUIT = "quit"
