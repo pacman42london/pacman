@@ -2,33 +2,6 @@ import pygame
 from preprocessors import Cell
 from controller import Session, World, Ghost, Player, Direction
 
-"""
-class DisplayManager:
-
-    def __init__(self) -> None:
-        self.screen_width = 1280
-        self.screen_height = 720
-        pygame.init()
-        self.screen = pygame.display.set_mode(
-            (self.screen_width, self.screen_height))
-        self.clock = pygame.time.Clock()
-        self.menu = MenuRenderer()
-        self.game = GameRenderer(self.screen,
-                                 (self.screen_width, self.screen_height))
-        self.hiscores = HiscoresRenderer()
-
-    def render(self, session: Session,
-               menu: str, hiscores: str) -> None:
-        #  Change grid to world
-        Selects relevant renderer
-        if session.state == GameState.PLAYING:
-            self.game.setup_maze(session.world)
-            self.game.render_game(session)
-        if session.state == GameState.MENU:
-            pygame.quit()
-            sys.exit()
-"""
-
 
 class GameRenderer:
     """Responsible for rendering each game level"""
