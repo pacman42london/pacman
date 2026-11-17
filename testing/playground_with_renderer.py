@@ -1,4 +1,5 @@
 # from preprocessors import MazeGenerator, MazeAdapter
+"""
 from preprocessors import Parser
 from controller import GameState, Session, DisplayManager
 from game import build_world, handle_keystroke, step_player, step_ghost
@@ -7,7 +8,7 @@ import time
 from main_menu import MenuRenderer
 from game import GameRenderer
 from highscores import HighscoresRenderer
-
+"""
 """
 Run with uv run python -m testing.playground_with_renderer
 """
@@ -19,6 +20,7 @@ handle_keystroke(session, "K_UP")
 print("handle_kestroke(sesh, 'K_LEFT'):")
 handle_keystroke(session, "K_LEFT")
 print()
+"""
 """
 screen_w, screen_h = 1280, 720
 screen = pygame.display.set_mode((screen_w, screen_h))
@@ -77,3 +79,4 @@ while session.world.time_left >= 0:
     # time.sleep(min(render_tick / 2, game_tick / 2))
 
     session.world.time_left = game_time - (time.time() - start_time)
+"""
