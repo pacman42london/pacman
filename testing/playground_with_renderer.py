@@ -1,10 +1,12 @@
 # from preprocessors import MazeGenerator, MazeAdapter
 from preprocessors import Parser
-from engine import (GameState, build_world, handle_keystroke,
-                    step_player, step_ghost, Session)
-from frontend import DisplayManager
+from controller import GameState, Session, DisplayManager
+from game import build_world, handle_keystroke, step_player, step_ghost
 import pygame
 import time
+from main_menu import MenuRenderer
+from game import GameRenderer
+from highscores import HighscoresRenderer
 
 """
 Run with uv run python -m testing.playground_with_renderer
@@ -18,7 +20,14 @@ print("handle_kestroke(sesh, 'K_LEFT'):")
 handle_keystroke(session, "K_LEFT")
 print()
 """
-dm = DisplayManager()
+screen_w, screen_h = 1280, 720
+screen = pygame.display.set_mode((screen_w, screen_h))
+dm = DisplayManager((1280, 720),
+                    MenuRenderer(),
+                    GameRenderer(screen,
+                                 (screen_w, screen_h)),
+                    HighscoresRenderer()
+                    )
 config = Parser().parse_config("config.json")
 
 session = Session(build_world(config, 1), GameState.PLAYING)

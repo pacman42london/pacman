@@ -1,6 +1,6 @@
 from preprocessors import Parser
-from engine import build_world
-from .debug_view import render
+from game import build_world
+# from .debug_view import render
 # """
 # from preprocessors import MazeGenerator, MazeAdapter, Parser
 # from engine import GameState, build_world, handle_keystroke, Session, update
@@ -22,7 +22,7 @@ from .debug_view import render
 config = Parser().parse_config("config.json")
 print(f"Config:\n{config}\n")
 world2 = build_world(config, 1)
-print(render(world2))
+# print(render(world2))
 print()
 # print(world2)
 # """
