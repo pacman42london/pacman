@@ -1,4 +1,5 @@
 # from preprocessors import MazeGenerator, MazeAdapter
+from preprocessors import Parser
 from engine import (GameState, build_world, handle_keystroke,
                     step_player, step_ghost, Session)
 from frontend import DisplayManager
@@ -18,8 +19,9 @@ handle_keystroke(session, "K_LEFT")
 print()
 """
 dm = DisplayManager()
+config = Parser().parse_config("config.json")
 
-session = Session(build_world((16, 12), 42), GameState.PLAYING)
+session = Session(build_world(config, 1), GameState.PLAYING)
 player = session.world.player
 
 dm.render(session, "menu", "hiscores")

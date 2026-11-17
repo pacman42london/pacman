@@ -53,6 +53,9 @@ class World:
     pacgums: set[tuple[int, int]]
     super_pacgums: set[tuple[int, int]]
     time_left: float
+    pt_per_pacgum: int
+    pt_per_s_pacgum: int
+    pt_per_ghost: list[int]
 
 
 @dataclass

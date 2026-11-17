@@ -32,6 +32,9 @@ if __name__ == "__main__":
         pacgums=set(pacgums) - set(corners),
         super_pacgums=set(corners),
         time_left=90.0,
+        pt_per_pacgum=10,
+        pt_per_s_pacgum=50,
+        pt_per_ghost=[200, 200, 200, 200]
         )
     session = Session(state=GameState.PLAYING, world=world)
     dm = DisplayManager()

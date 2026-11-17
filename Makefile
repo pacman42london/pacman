@@ -33,7 +33,7 @@ $(MAZE_SRC): $(MAZE_WHEEL)
 	unzip -o $(MAZE_WHEEL) -d 'preprocessors'/$(MAZE_DIR)
 
 $(STAMP): $(VENV_NAME) $(MAZE_WHEEL) $(MAZE_SRC)
-	uv pip install flake8 mypy pygame pre-commit
+	uv pip install flake8 mypy pygame pre-commit pydantic
 	uv pip install $(MAZE_WHEEL)
 	$(VENV_BIN)/pre-commit install
 	touch $@
