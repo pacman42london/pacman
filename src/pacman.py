@@ -20,9 +20,17 @@ class ProgramController:
 
     # def create_controllers(self):
     def program_loop(self) -> None:
-        if self.program_state == ProgramState.GAME:
-            game_loop("config.json", self.screen,
-                      (self.screen_width, self.screen_height))
+        state = self.program_state
+        while state != ProgramState.QUIT:
+            if state == ProgramState.MAIN_MENU:
+                # run main menu controller
+                pass
+            elif self.program_state == ProgramState.GAME:
+                game_loop("config.json", self.screen,
+                          (self.screen_width, self.screen_height))
+            elif state == ProgramState.HIGH_SCORES:
+                # run high scores controller
+                pass
 
 
 def main() -> None:
