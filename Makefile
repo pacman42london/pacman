@@ -8,7 +8,7 @@ MAZE_ZIP = mazegenerator-00001.zip
 MAZE_WHEEL = mazegenerator-2.1.0-py3-none-any.whl
 MAZE_DIR = mazegen
 MAZE_SRC = $(MAZE_DIR)/mazegenerator/__init__.py
-MAIN_SCRIPT = pacman.py
+MAIN_SCRIPT = src/pacman.py
 CONFIG = config.json
 STAMP = $(VENV_NAME)/.installed
 
@@ -35,6 +35,7 @@ $(MAZE_SRC): $(MAZE_WHEEL)
 $(STAMP): $(VENV_NAME) $(MAZE_WHEEL) $(MAZE_SRC)
 	uv pip install flake8 mypy pygame pre-commit pydantic
 	uv pip install $(MAZE_WHEEL)
+	uv pip install -e .
 	$(VENV_BIN)/pre-commit install
 	touch $@
 

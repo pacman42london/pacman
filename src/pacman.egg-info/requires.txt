@@ -1,8 +1,0 @@
-pydantic>=2.14.3
-pygame>=2.5
-pygame-ce>=2.5.8
-
-[dev]
-flake8
-mypy
-pre-commit

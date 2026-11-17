@@ -1,4 +1,0 @@
-game
-high_scores
-main_menu
-preprocessors
