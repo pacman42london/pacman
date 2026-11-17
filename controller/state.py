@@ -9,6 +9,7 @@ class GameState(Enum):
     PLAYING = "playing"
     PAUSED = "paused"
     GAME_OVER = "game_over"
+    QUIT = "quit"
 
 
 class GhostMode(Enum):
