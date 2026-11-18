@@ -54,12 +54,13 @@ def pacgums_placement(grid: Grid,
     return placement
 
 
-def build_world(conf: "Config", level: int = 1) -> World:
+def build_world(conf: "Config", level: int) -> World:
     """
     Return a World object containing grid, Player object, Ghost list,
     pacgums set, super_pacgums set and time left set to 90 seconds.
     """
     by_lvl = {ele.level: ele for ele in conf.levels}
+
     lvl = by_lvl[level]
     maze_gen = MazeGenerator(size=(lvl.width,
                                    lvl.height),
@@ -85,6 +86,8 @@ def build_world(conf: "Config", level: int = 1) -> World:
             time_left=conf.level_max_time,
             pt_per_pacgum=lvl.points_per_pacgum,
             pt_per_s_pacgum=lvl.points_per_super_pacgum,
+            level=lvl.level,
+            level_score=0
             )
 
 
@@ -127,10 +130,10 @@ def step_player(session: Session) -> None:
         player.cell = player.direction.apply(player.cell)
         if player.cell in pacgums:
             pacgums.remove(player.cell)
-            session.score += session.world.pt_per_pacgum
+            session.world.level_score += session.world.pt_per_pacgum
         elif player.cell in super_pacgums:
             super_pacgums.remove(player.cell)
-            session.score += session.world.pt_per_s_pacgum
+            session.world.level_score += session.world.pt_per_s_pacgum
     player.wanted_direction = None
 
 
@@ -155,3 +158,10 @@ def update(session: Session, dt: float) -> None:
     # while player.acc >= player.move_interval:
     #     step(session)
     #     player.acc -= player.move_interval
+
+
+"""
+if __name__ == "__main__":
+    config = Parser().parse_config("config.json")
+    build_world(config, 2)
+"""
