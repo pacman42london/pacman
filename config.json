@@ -1,34 +1,65 @@
 {
-    "levels": [{
-        "level": 1,
-        "width": 16,
-        "height": 16,
-        "points_per_pacgum": 1,
-        "points_per_super_pacgum": 50,
-        "ghosts": [
-            {
-            "ghost_type": "basic",
-            "points_per_ghost": 120,
-            "respawn_time": 20.0
-            },
-            {
-            "ghost_type": "basic",
-            "points_per_ghost": "bla",
-            "respawn_time": 20.0
-            },
-            {
-            "ghost_type": "basic",
-            "points_per_ghost": 200,
-            "respawn_time": 20.0
-            },
-            {
-            "ghost_type": "basic",
-            "points_per_ghost": 500,
-            "respawn_time": 20.0
-            }
-        ]
-    }],
+    "levels": [
+        {
+            "level": 1,
+            "width": 16,
+            "height": 16,
+            "points_per_pacgum": 1,
+            "points_per_super_pacgum": 50,
+            "ghosts": [
+                {
+                "ghost_type": "basic",
+                "points_per_ghost": 120,
+                "respawn_time": 20.0
+                },
+                {
+                "ghost_type": "basic",
+                "points_per_ghost": "bla",
+                "respawn_time": 20.0
+                },
+                {
+                "ghost_type": "basic",
+                "points_per_ghost": 200,
+                "respawn_time": 20.0
+                },
+                {
+                "ghost_type": "basic",
+                "points_per_ghost": 500,
+                "respawn_time": 20.0
+                }
+            ]
+        },
+        {
+            "level": 2,
+            "width": 25,
+            "height": 25,
+            "points_per_pacgum": 5,
+            "points_per_super_pacgum": 30,
+            "ghosts": [
+                {
+                "ghost_type": "basic",
+                "points_per_ghost": 120,
+                "respawn_time": 20.0
+                },
+                {
+                "ghost_type": "basic",
+                "points_per_ghost": "bla",
+                "respawn_time": 20.0
+                },
+                {
+                "ghost_type": "basic",
+                "points_per_ghost": 200,
+                "respawn_time": 20.0
+                },
+                {
+                "ghost_type": "basic",
+                "points_per_ghost": 200,
+                "respawn_time": 20.0
+                }
+            ]
+        }
+    ],
     "lives": 3,
     "seed": 42,
-    "level_max_time": 90
+    "level_max_time": 10
 }
