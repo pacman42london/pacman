@@ -10,6 +10,7 @@ class GameState(Enum):
     PAUSED = "paused"
     GAME_OVER = "game_over"
     QUIT = "quit"
+    LEVEL_COMPLETE = "level_complete"
 
 
 class GhostMode(Enum):
@@ -56,6 +57,8 @@ class World:
     time_left: float
     pt_per_pacgum: int
     pt_per_s_pacgum: int
+    level: int
+    level_score: int
 
 
 @dataclass
@@ -64,4 +67,4 @@ class Session:
     state: GameState = GameState.MENU
     score: int = 0
     lives: int = 3
-    level: int = 1
+    levels_completed: int = 0

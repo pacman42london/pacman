@@ -1,9 +1,10 @@
 from preprocessors import Parser
-from game import (GameState, build_world, handle_keystroke,
-                  step_player, step_ghost, Session, GameRenderer)
+from .game_loop import GameLoop
+from .game_renderer import GameRenderer
+from .state import GameState, Session
+from .game_engine import build_world
 from shared_utils import ProgramState
 import pygame
-import time
 
 
 class GameController:
@@ -17,69 +18,49 @@ class GameController:
                  screen: pygame.Surface,
                  screen_dimensions: tuple[int, int]) -> None:
         self.config = Parser().parse_config(config_file)
+        self.num_lvl = len(self.config.levels)
         self.session = Session(build_world(self.config, 1),
                                GameState.PLAYING)
 
-        gr = GameRenderer(screen, screen_dimensions)
+        self.gr = GameRenderer(screen, screen_dimensions)
+        self.loop = GameLoop(self.session, self.gr)
+        self.level = 1
+        self.gr.setup_maze(self.session.world)
+        """
         gr.setup_maze(self.session.world)
         gr.render_game(self.session)
         self.gr = gr
+        """
+
+    def load_level(self, level: int) -> None:
+        self.level = level
+        self.session.world = build_world(self.config, level)
+        self.session.state = GameState.PLAYING
+        self.gr.setup_maze(self.session.world)
 
     def game_loop(self) -> ProgramState:
-
-        gr = self.gr
-        session = self.session
-        player_move_interval = session.world.player.move_interval
-        ghost_move_interval = session.world.ghosts[0].move_interval
-        render_interval = player_move_interval/8
-        start_time = time.time()
-        last_player_move = start_time
-        last_ghost_move = start_time
-        last_render = start_time
-        game_time = session.world.time_left
-        events = []
-
-        while session.world.time_left >= 0:
-
-            events += pygame.event.get()
-            # handle game inputs or pause
-            handle_keystroke(session, events)
-            events = []
-
-            if session.state == GameState.MENU:
-                # if pause menu, change session.state,
-                # pause with options to resume/quit
-                break
-
-            elif session.state == GameState.QUIT:
+        while True:
+            state = self.loop.run()
+            print("State: ", state)
+            if state == GameState.QUIT:
                 return ProgramState.QUIT
+            if state == GameState.MENU:
+                # pause menu goes here
+                self.session.state = GameState.PLAYING
+                continue
+            if state == GameState.LEVEL_COMPLETE:
+                if self.level == self.num_lvl:
+                    # or highscores? animation?
+                    return ProgramState.QUIT
+                self.load_level(self.level+1)
+                continue
+            return ProgramState.QUIT
 
-            if time.time() - last_player_move >= player_move_interval:
-                current_time = time.time()
-                step_player(session)
-                session.world.player.acc = 0
-                last_player_move = current_time
 
-            if time.time() >= last_ghost_move + ghost_move_interval:
-                current_time = time.time()
-                step_ghost(session)
-                for ghost in session.world.ghosts:
-                    ghost.acc = 0
-                last_ghost_move = current_time
-
-            if time.time() >= last_render + render_interval:
-                # update(session, time.time() - last_render_tick)
-                current_time = time.time()
-                dt = current_time - last_render
-                session.world.player.acc += dt
-                for ghost in session.world.ghosts:
-                    ghost.acc += dt
-                gr.render_game(session)
-                last_render = current_time
-
-            # time.sleep(min(render_tick / 2, game_tick / 2))
-
-            session.world.time_left = game_time - (time.time() - start_time)
-
-        session.state = GameState.GAME_OVER
-        return ProgramState.QUIT  # if run out of time, highscores option?
+if __name__ == "__main__":
+    pygame.init()
+    size = (1200, 750)
+    screen = pygame.display.set_mode(size)
+    gc = GameController("../config.json", screen, size)
+    print(gc.game_loop())
+    pygame.quit()
