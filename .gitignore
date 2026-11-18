@@ -4,6 +4,6 @@ __pycache__
 */*/__pycache__
 .mypy_cache
 .env
-
+*/pacman.egg*
 mazegenerator/
 *.pyc

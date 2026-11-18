@@ -1,5 +1,5 @@
 from preprocessors import Parser
-from engine import build_world
+from game import build_world
 from .debug_view import render
 # """
 # from preprocessors import MazeGenerator, MazeAdapter, Parser

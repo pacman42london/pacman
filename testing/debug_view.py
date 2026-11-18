@@ -1,4 +1,4 @@
-from engine import World
+from game import World
 
 
 def render(world: World) -> str:
