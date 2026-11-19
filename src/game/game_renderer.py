@@ -150,14 +150,19 @@ class GameRenderer:
         t = player.progress
         x = player.prev_cell[0] + (player.cell[0] - player.prev_cell[0]) * t
         y = player.prev_cell[1] + (player.cell[1] - player.prev_cell[1]) * t
+        char_r = self.char_size
+
         # print(x, y)
         x_screen, y_screen = self.xy_to_screen(x + 0.5, y + 0.5)
         # x_screen, y_screen = self.xy_to_screen(cell[0] + 0.5, cell[1] + 0.5)
         centre = pygame.Vector2(x_screen, y_screen)
-        pygame.draw.circle(self.screen, 'yellow', centre, self.char_size)
+        pygame.draw.circle(self.screen, 'yellow', centre, char_r)
 
-        char_r = self.char_size
-        angle = math.pi / 8
+        # defines pacman mouth opening and closing
+        progress = max(x % 1, y % 1)
+        progress_factor = math.sin(math.pi * progress)
+        angle = (1 - progress_factor) * math.pi / 6
+
         if player.direction == Direction.NORTH:
             theta_1 = 3 * math.pi / 2 - angle
             theta_2 = 3 * math.pi / 2 + angle
