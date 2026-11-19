@@ -4,8 +4,6 @@ from .mm_state import Menu
 WHITE = (255, 255, 255)
 DARK = (100, 100, 100)
 
-LABELS = {"resume": "Resume", "back_to_menu": "Back to menu", "quit_game": "Quit"}
-
 
 class MenuRenderer():
     """
@@ -22,7 +20,7 @@ class MenuRenderer():
         self.screen.fill(pygame.Color("black"))
         for idx, field in enumerate(menu.fields):
             colour = WHITE if idx == menu.selected else DARK
-            text = self.font.render(LABELS[field], True, colour)
+            text = self.font.render(field.value, True, colour)
             self.screen.blit(text, (335, 305 + idx * 80))
         pygame.display.flip()
 
