@@ -2,8 +2,8 @@
     "levels": [
         {
             "level": 1,
-            "width": 8,
-            "height": 8,
+            "width": 16,
+            "height": 16,
             "points_per_pacgum": 1,
             "points_per_super_pacgum": 50,
             "ghosts": [

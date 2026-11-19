@@ -135,12 +135,17 @@ class GameRenderer:
                 pygame.draw.circle(self.screen, colour, centre, circle_radius)
 
             # draw eyes
-            for offset in [-7, 7]:
-                centre = pygame.Vector2(x_screen + offset, y_screen - 2)
-                pygame.draw.circle(self.screen, 'white', centre, 5)
-            for offset in [-9, 5]:
-                centre = pygame.Vector2(x_screen + offset, y_screen - 2)
-                pygame.draw.circle(self.screen, 'blue', centre, 3)
+            x_offset = self.char_size / 2
+            y_offset = round(self.char_size / 7)
+            white_size = round(self.char_size / 3)
+            pupil_size = round(self.char_size / 5)
+            diff = white_size - pupil_size
+            for offset in [-x_offset, x_offset]:
+                centre = pygame.Vector2(x_screen + offset, y_screen - y_offset)
+                pygame.draw.circle(self.screen, 'white', centre, white_size)
+            for offset in [-x_offset - diff, x_offset - diff]:
+                centre = pygame.Vector2(x_screen + offset, y_screen - y_offset)
+                pygame.draw.circle(self.screen, 'blue', centre, pupil_size)
 
     def draw_char(self, player: Player) -> None:
         t = player.progress
