@@ -20,6 +20,8 @@ class GameLoop:
         last_p_move = last_g_move = last_render = start
         game_time = world.time_left
 
+        self.gr.countdown_game(session)
+
         while session.state == GameState.PLAYING:
             handle_keystroke(session, pygame.event.get())
             now = time.time()

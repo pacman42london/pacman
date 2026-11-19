@@ -2,6 +2,7 @@ import pygame
 from preprocessors import Cell
 from .state import Player, Ghost, World, Session
 from .session import Direction
+import time
 
 
 class GameRenderer:
@@ -159,6 +160,7 @@ class GameRenderer:
                              [tc3[0], tc3[1]]])
 
     def draw_hud(self, session: Session) -> None:
+        self.font = pygame.font.SysFont(None, 40)
         self.draw_score(session.world.level_score)
         self.draw_level(session.world.level)
         self.draw_lives(session.lives)
@@ -183,3 +185,44 @@ class GameRenderer:
         text_rect = score_text.get_rect(center=(x_screen, y_screen))
         pygame.draw.rect(self.screen, 'black', text_rect)
         self.screen.blit(score_text, text_rect)
+
+    def countdown_game(self, session: Session) -> None:
+        level = self.world.level
+
+        countdown = [f"LEVEL {level}", "3", "2", "1", "GO"]
+
+        funcs = [self.draw_char,
+                 self.draw_ghosts,
+                 self.draw_all_pacgums,
+                 self.draw_maze,
+                 self.draw_hud]
+
+        args_list = [(session.world.player,),
+                     (session.world.ghosts,),
+                     (session.world.pacgums,
+                     session.world.super_pacgums),
+                     (),
+                     (session,)]
+
+        self.font = pygame.font.SysFont(None, 80)
+        self.screen.fill("black")
+
+        funcs_c = []
+        args_c = []
+
+        for text, func, args in zip(countdown, funcs, args_list):
+            self.screen.fill("black")
+
+            funcs_c.append(func)
+            args_c.append(args)
+            for f, a in zip(funcs_c[::-1], args_c[::-1]):
+                f(*a)
+
+            text = self.font.render(text, True, "yellow")
+            text_rect = text.get_rect(
+                center=(self.screen_width / 2, self.screen_height / 2))
+            pygame.draw.rect(self.screen, 'black', text_rect)
+            self.screen.blit(text, text_rect)
+
+            pygame.display.flip()
+            time.sleep(1)
