@@ -17,22 +17,31 @@ class GameRenderer:
 
     def setup_maze(self, world: World) -> None:
         self.font = pygame.font.SysFont(None, 40)
+        self.border_size = 50
         self.world = world
         self.grid = world.grid
         self.maze = world.grid.maze
         self.maze_width = len(self.maze.cells[0])
         self.maze_height = len(self.maze.cells)
-        self.cell_width = self.screen_width / (self.maze_width + 2)
-        self.cell_height = self.screen_height / (self.maze_height + 2)
+        self.cell_width = round(((self.screen_width - 2 * self.border_size)
+                                / self.maze_width))
+        self.cell_height = round(((self.screen_height - 2 * self.border_size)
+                                 / self.maze_height))
+        print(self.cell_height)
+        self.line_width = round(min(self.screen_width / (10 * self.maze_width),
+                                self.screen_height / (10 * self.maze_height)))
+        self.char_size = round(min(self.cell_height, self.cell_width) / 2.75)
 
     def xy_to_screen(self, x: float, y: float) -> tuple[float, float]:
         """
         Converts graph x, y coordinates to screen x, y coordinates.
         """
-        x_screen = (x + 1) * (
-            self.screen_width / (self.maze_width + 2))
-        y_screen = (y + 1) * (
-            self.screen_height / (self.maze_height + 2))
+        x_screen = x * (
+            (self.screen_width - 2 * self.border_size)
+            / self.maze_width) + self.border_size
+        y_screen = y * (
+            (self.screen_height - 2 * self.border_size)
+            / self.maze_height) + self.border_size
 
         return (x_screen, y_screen)
 
@@ -50,7 +59,7 @@ class GameRenderer:
         """
         Draws a single cell
         """
-        line_width = 5
+        line_width = self.line_width
         x_screen, y_screen = self.xy_to_screen(cell_x, cell_y)
         rects = {
             "north": pygame.Rect(x_screen, y_screen,
@@ -105,16 +114,23 @@ class GameRenderer:
 
             x_screen, y_screen = self.xy_to_screen(x + 0.5, y + 0.5)
             centre = pygame.Vector2(x_screen, y_screen)
-            pygame.draw.circle(self.screen, colour, centre, 14)
+            pygame.draw.circle(self.screen, colour, centre, self.char_size)
 
-            ghost_rect = pygame.Rect(x_screen - 14, y_screen,
-                                     28, 14)
+            ghost_rect = pygame.Rect(x_screen - self.char_size, y_screen,
+                                     2 * self.char_size, self.char_size)
             pygame.draw.rect(self.screen, colour, ghost_rect)
 
             # draw circles at bottom of ghost
-            for offset in [3, 10.66, 18.33, 25]:
-                centre = pygame.Vector2(x_screen - 14 + offset, y_screen + 14)
-                pygame.draw.circle(self.screen, colour, centre, 3)
+            circle_radius = round(self.char_size / 5)
+            gap = (self.char_size * 2 - 8 * circle_radius) / 3
+            print(circle_radius)
+            for offset in [circle_radius,
+                           3 * circle_radius + gap,
+                           2 * self.char_size - 3 * circle_radius - gap,
+                           self.char_size * 2 - circle_radius]:
+                centre = pygame.Vector2(x_screen - self.char_size + offset,
+                                        y_screen + self.char_size)
+                pygame.draw.circle(self.screen, colour, centre, circle_radius)
 
             # draw eyes
             for offset in [-7, 7]:
@@ -132,7 +148,7 @@ class GameRenderer:
         x_screen, y_screen = self.xy_to_screen(x + 0.5, y + 0.5)
         # x_screen, y_screen = self.xy_to_screen(cell[0] + 0.5, cell[1] + 0.5)
         centre = pygame.Vector2(x_screen, y_screen)
-        pygame.draw.circle(self.screen, 'yellow', centre, 14)
+        pygame.draw.circle(self.screen, 'yellow', centre, self.char_size)
 
         if player.direction == Direction.NORTH:
             triangle = [[x + 0.5, y + 0.5],
@@ -164,21 +180,24 @@ class GameRenderer:
         self.draw_lives(session.lives)
 
     def draw_score(self, score: int) -> None:
-        x_screen, y_screen = self.xy_to_screen(0.5, -0.5)
+        x_screen = 1.5 * self.border_size
+        y_screen = self.border_size / 2
         score_text = self.font.render("Score: " + str(score), True, "yellow")
         text_rect = score_text.get_rect(center=(x_screen, y_screen))
         pygame.draw.rect(self.screen, 'black', text_rect)
         self.screen.blit(score_text, text_rect)
 
     def draw_level(self, level: int) -> None:
-        x_screen, y_screen = self.xy_to_screen(self.maze_width - 0.5, -0.5)
+        x_screen = self.screen_width - 1.5 * self.border_size
+        y_screen = self.border_size / 2
         score_text = self.font.render("Level: " + str(level), True, "yellow")
         text_rect = score_text.get_rect(center=(x_screen, y_screen))
         pygame.draw.rect(self.screen, 'black', text_rect)
         self.screen.blit(score_text, text_rect)
 
     def draw_lives(self, lives: int) -> None:
-        x_screen, y_screen = self.xy_to_screen(0.5, self.maze_height + 0.5)
+        x_screen = 1.5 * self.border_size
+        y_screen = self.screen_height - self.border_size / 2
         score_text = self.font.render("Lives: " + str(lives), True, "yellow")
         text_rect = score_text.get_rect(center=(x_screen, y_screen))
         pygame.draw.rect(self.screen, 'black', text_rect)
