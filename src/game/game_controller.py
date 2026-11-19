@@ -21,31 +21,19 @@ class GameController:
         self.config = Parser().parse_config(config_file)
         self.num_lvl = len(self.config.levels)
         self.session = Session(build_world(self.config, 1),
-                               GameState.MENU)
+                               GameState.PLAYING)
 
         self.gr = GameRenderer(screen, screen_dimensions)
-        self.mr = MenuRenderer(screen, size)
+        self.mr = MenuRenderer(screen, screen_dimensions)
         self.loop = GameLoop(self.session, self.gr)
         self.level = 1
         self.gr.setup_maze(self.session.world)
-        """
         self.m_options = {
-            "resume": GameState.PLAYING,
-            "back_to_menu": GameState.MENU,
-            "quit": GameState.QUIT,
-            }
-        """
-        self.m_options = {
-                GameMenu.PLAY: GameState.PLAYING,
+                GameMenu.RESUME: GameState.PLAYING,
                 # GameMenu.SETTINGS: GameState.SETTINGS,
-                GameMenu.QUIT: GameState.QUIT,
+                GameMenu.BACK_TO_MENU: ProgramState.MAIN_MENU,
                 QUIT: GameState.QUIT,
             }
-        """
-        gr.setup_maze(self.session.world)
-        gr.render_game(self.session)
-        self.gr = gr
-        """
 
     def load_level(self, level: int) -> None:
         self.level = level
@@ -59,12 +47,11 @@ class GameController:
             if state == GameState.QUIT:
                 return ProgramState.QUIT
             if state == GameState.MENU:
-                # """
                 self.session.state = MenuLoop[GameState](self.mr, self.m_options).run()
-                print("hgame_controller ----> ", self.session.state)
+                if self.session.state == GameState.BACK_TO_MAIN_MENU:
+                    return ProgramState.MAIN_MENU
                 if self.session.state == GameState.QUIT:
                     return ProgramState.QUIT
-                # """
                 self.session.state == GameState.PLAYING
                 continue
             if state == GameState.LEVEL_COMPLETE:
@@ -73,9 +60,9 @@ class GameController:
                     return ProgramState.QUIT
                 self.load_level(self.level+1)
                 continue
-            return ProgramState.QUIT
+            return ProgramState.MAIN_MENU
 
-
+"""
 if __name__ == "__main__":
     pygame.init()
     size = (1200, 750)
@@ -83,3 +70,4 @@ if __name__ == "__main__":
     gc = GameController("../config.json", screen, size)
     print(gc.game_loop())
     pygame.quit()
+"""

@@ -22,6 +22,7 @@ class GameLoop:
 
         while session.state == GameState.PLAYING:
             handle_keystroke(session, pygame.event.get())
+            print(session.state)
             now = time.time()
             if now - last_p_move >= p_interval:
                 step_player(session)

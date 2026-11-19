@@ -1,7 +1,5 @@
 import pygame
 from .mm_state import Menu
-from game import Session, GameState
-from shared_utils import ProgramState
 
 QUIT = "quit"
 
