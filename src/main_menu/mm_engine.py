@@ -1,20 +1,20 @@
 import pygame
 from .mm_state import Menu
 from game import Session, GameState
+from shared_utils import ProgramState
 
+QUIT = "quit"
 
-def move_through_menu(session: Session, menu: Menu,
-                      event: pygame.event.Event) -> None:
+def move_through_menu(menu: Menu,
+                      event: pygame.event.Event
+                      ) -> str | None:
     if event.type == pygame.QUIT:
-        session.state = GameState.QUIT
+        return QUIT
     elif event.type == pygame.KEYDOWN:
         if event.key == pygame.K_DOWN:
-            menu.selected = (menu.selected + 1) % len(menu.FIELDS)
+            menu.selected = (menu.selected + 1) % len(menu.fields)
         elif event.key == pygame.K_UP:
-            menu.selected = (menu.selected - 1) % len(menu.FIELDS)
+            menu.selected = (menu.selected - 1) % len(menu.fields)
         elif event.key == pygame.K_RETURN:
-            field = menu.FIELDS[menu.selected]
-            if field == "start_game":
-                session.state = GameState.PLAYING
-            elif field == "quit_game":
-                session.state = GameState.QUIT
+            return menu.fields[menu.selected]
+    return None

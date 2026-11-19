@@ -1,14 +1,13 @@
 import pygame
 from .mm_state import Menu
 
-
 WHITE = (255, 255, 255)
 DARK = (100, 100, 100)
 
-LABELS = {"start_game": "PLay", "quit_game": "Quit", "settings": "Settings"}
+LABELS = {"resume": "Resume", "back_to_menu": "Back to menu", "quit_game": "Quit"}
 
 
-class MenuRenderer:
+class MenuRenderer():
     """
     Responsible for rendering main menu, pause menu etc
     """
@@ -21,7 +20,7 @@ class MenuRenderer:
 
     def render(self, menu: Menu) -> None:
         self.screen.fill(pygame.Color("black"))
-        for idx, field in enumerate(menu.FIELDS):
+        for idx, field in enumerate(menu.fields):
             colour = WHITE if idx == menu.selected else DARK
             text = self.font.render(LABELS[field], True, colour)
             self.screen.blit(text, (335, 305 + idx * 80))
