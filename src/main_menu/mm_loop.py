@@ -25,7 +25,7 @@ class MenuLoop(Generic[S]):
                     return self.actions[choice]
             self.mr.render(self.menu)
 
-
+"""
 
 if __name__ == "__main__":
     pygame.init()
@@ -40,3 +40,4 @@ if __name__ == "__main__":
     result = MenuLoop[GameState](renderer, menu).run()
     print(result)
     pygame.quit()
+"""
