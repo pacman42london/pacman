@@ -48,6 +48,7 @@ class GameLoop:
             # Testing but could be used with state GAME_OVER
             if world.time_left < 0:
                 session.state = GameState.LEVEL_COMPLETE
+                self.gr.level_complete()
         return session.state
 
 
