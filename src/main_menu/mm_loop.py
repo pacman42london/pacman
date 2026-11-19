@@ -18,7 +18,7 @@ class MenuLoop:
 
     def run(self) -> None:
         while self.session.state == GameState.MENU:
-            self.mr.render()
+            self.mr.render(self.menu)
             for event in pygame.event.get():
                 move_through_menu(self.session, self.menu, event)
 

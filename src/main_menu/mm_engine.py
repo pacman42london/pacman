@@ -16,5 +16,5 @@ def move_through_menu(session: Session, menu: Menu,
             field = menu.FIELDS[menu.selected]
             if field == "start_game":
                 session.state = GameState.PLAYING
-            elif field == "quit":
+            elif field == "quit_game":
                 session.state = GameState.QUIT
