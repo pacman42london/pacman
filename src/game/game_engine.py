@@ -111,9 +111,9 @@ def handle_keystroke(session: Session, events: Any) -> None:
             session.state = GameState.PLAYING
         # Currently ESCAPE/QUIT returns to Menu view
         elif event.key == pygame.K_ESCAPE:
-            session.state = GameState.QUIT  # change to menu then quit?
-    # print("player.cell, player.wanted_direction:\n", player.cell,
-    #      player.wanted_direction)
+            session.state = GameState.QUIT
+        elif event.key == pygame.K_m:
+            session.state = GameState.MENU
 
 
 def step_player(session: Session) -> None:
