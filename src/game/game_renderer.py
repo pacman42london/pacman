@@ -31,6 +31,8 @@ class GameRenderer:
         self.line_width = round(min(self.screen_width / (10 * self.maze_width),
                                 self.screen_height / (10 * self.maze_height)))
         self.char_size = round(min(self.cell_height, self.cell_width) / 2.75)
+        self.pacgum_size = self.char_size / 4
+        self.super_pacgum_size = self.char_size / 2
 
     def xy_to_screen(self, x: float, y: float) -> tuple[float, float]:
         """
@@ -93,9 +95,9 @@ class GameRenderer:
                          pacgums: set[tuple[int, int]],
                          super_pacgums: set[tuple[int, int]]) -> None:
         for pacgum in pacgums:
-            self.draw_pacgum(pacgum, 4)
+            self.draw_pacgum(pacgum, self.pacgum_size)
         for super_pacgum in super_pacgums:
-            self.draw_pacgum(super_pacgum, 8)
+            self.draw_pacgum(super_pacgum, self.super_pacgum_size)
 
     def draw_pacgum(self, pellet_coords: tuple[int, int], size: int) -> None:
         """
