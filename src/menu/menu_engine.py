@@ -5,7 +5,7 @@ from enum import Enum
 
 def move_through_menu(menu: Menu,
                       event: pygame.event.Event
-                      ) -> Enum | str | None:
+                      ) -> Enum | None:
     if event.type == pygame.QUIT:
         return MenuSignal.WINDOW_CLOSED
     elif event.type == pygame.KEYDOWN:

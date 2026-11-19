@@ -5,6 +5,7 @@ from .state import GameState, Session
 from .game_engine import build_world
 from menu import MenuRenderer, MenuLoop, GameMenu
 from shared_utils import ProgramState
+from enum import Enum
 import pygame
 
 
@@ -28,7 +29,7 @@ class GameController:
         self.loop = GameLoop(self.session, self.gr)
         self.level = 1
         self.gr.setup_maze(self.session.world)
-        self.m_options = {
+        self.m_options: dict[Enum, GameState | ProgramState] = {
                 GameMenu.RESUME: GameState.PLAYING,
                 # GameMenu.SETTINGS: GameState.SETTINGS,
                 GameMenu.BACK_TO_MENU: ProgramState.MAIN_MENU,
