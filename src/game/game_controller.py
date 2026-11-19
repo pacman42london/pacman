@@ -3,6 +3,7 @@ from .game_loop import GameLoop
 from .game_renderer import GameRenderer
 from .state import GameState, Session
 from .game_engine import build_world
+from main_menu import MenuRenderer, Menu, MenuLoop
 from shared_utils import ProgramState
 import pygame
 
@@ -20,9 +21,10 @@ class GameController:
         self.config = Parser().parse_config(config_file)
         self.num_lvl = len(self.config.levels)
         self.session = Session(build_world(self.config, 1),
-                               GameState.PLAYING)
+                               GameState.MENU)
 
         self.gr = GameRenderer(screen, screen_dimensions)
+        self.mr = MenuRenderer(screen, size, Menu())
         self.loop = GameLoop(self.session, self.gr)
         self.level = 1
         self.gr.setup_maze(self.session.world)
@@ -46,6 +48,7 @@ class GameController:
                 return ProgramState.QUIT
             if state == GameState.MENU:
                 # pause menu goes here
+                MenuLoop(self.session, self.mr).run()
                 self.session.state = GameState.PLAYING
                 continue
             if state == GameState.LEVEL_COMPLETE:
