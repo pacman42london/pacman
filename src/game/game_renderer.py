@@ -2,6 +2,7 @@ import pygame
 from preprocessors import Cell
 from .state import Player, Ghost, World, Session
 from .session import Direction
+import math
 
 
 class GameRenderer:
@@ -27,9 +28,8 @@ class GameRenderer:
                                 / self.maze_width))
         self.cell_height = round(((self.screen_height - 2 * self.border_size)
                                  / self.maze_height))
-        print(self.cell_height)
-        self.line_width = round(min(self.screen_width / (10 * self.maze_width),
-                                self.screen_height / (10 * self.maze_height)))
+        self.line_width = round(min(self.cell_width / 10,
+                                self.cell_height / 10))
         self.char_size = round(min(self.cell_height, self.cell_width) / 2.75)
         self.pacgum_size = self.char_size / 4
         self.super_pacgum_size = self.char_size / 2
@@ -125,7 +125,6 @@ class GameRenderer:
             # draw circles at bottom of ghost
             circle_radius = round(self.char_size / 5)
             gap = (self.char_size * 2 - 8 * circle_radius) / 3
-            print(circle_radius)
             for offset in [circle_radius,
                            3 * circle_radius + gap,
                            2 * self.char_size - 3 * circle_radius - gap,
@@ -157,25 +156,31 @@ class GameRenderer:
         centre = pygame.Vector2(x_screen, y_screen)
         pygame.draw.circle(self.screen, 'yellow', centre, self.char_size)
 
+        char_r = self.char_size
+        angle = math.pi / 8
         if player.direction == Direction.NORTH:
-            triangle = [[x + 0.5, y + 0.5],
-                        [x + 0.35, y + 0.2],
-                        [x + 0.65, y + 0.2]]
+            theta_1 = 3 * math.pi / 2 - angle
+            theta_2 = 3 * math.pi / 2 + angle
+            x_offset = [char_r * math.cos(theta_1), char_r * math.cos(theta_2)]
+            y_offset = [-char_r, -char_r]
         elif player.direction == Direction.EAST:
-            triangle = [[x + 0.5, y + 0.5],
-                        [x + 0.8, y + 0.35],
-                        [x + 0.8, y + 0.65]]
+            theta_1 = -angle
+            theta_2 = angle
+            x_offset = [char_r, char_r]
+            y_offset = [char_r * math.sin(theta_1), char_r * math.sin(theta_2)]
         elif player.direction == Direction.SOUTH:
-            triangle = [[x + 0.5, y + 0.5],
-                        [x + 0.35, y + 0.8],
-                        [x + 0.65, y + 0.8]]
+            theta_1 = math.pi / 2 - angle
+            theta_2 = math.pi / 2 + angle
+            x_offset = [char_r * math.cos(theta_1), char_r * math.cos(theta_2)]
+            y_offset = [char_r, char_r]
         elif player.direction == Direction.WEST:
-            triangle = [[x + 0.5, y + 0.5],
-                        [x + 0.2, y + 0.35],
-                        [x + 0.2, y + 0.65]]
-        tc1 = self.xy_to_screen(triangle[0][0], triangle[0][1])
-        tc2 = self.xy_to_screen(triangle[1][0], triangle[1][1])
-        tc3 = self.xy_to_screen(triangle[2][0], triangle[2][1])
+            theta_1 = math.pi - angle
+            theta_2 = math.pi + angle
+            x_offset = [-char_r, -char_r]
+            y_offset = [char_r * math.sin(theta_1), char_r * math.sin(theta_2)]
+        tc1 = (x_screen, y_screen)
+        tc2 = (x_screen + x_offset[0], y_screen + y_offset[0])
+        tc3 = (x_screen + x_offset[1], y_screen + y_offset[1])
         pygame.draw.polygon(self.screen, "black",
                             [[tc1[0], tc1[1]],
                              [tc2[0], tc2[1]],
