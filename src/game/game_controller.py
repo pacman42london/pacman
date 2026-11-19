@@ -3,7 +3,7 @@ from .game_loop import GameLoop
 from .game_renderer import GameRenderer
 from .state import GameState, Session
 from .game_engine import build_world
-from main_menu import MenuRenderer, MenuLoop, QUIT, GameMenu, ProgramMenu
+from menu import MenuRenderer, MenuLoop, GameMenu
 from shared_utils import ProgramState
 import pygame
 
@@ -32,7 +32,7 @@ class GameController:
                 GameMenu.RESUME: GameState.PLAYING,
                 # GameMenu.SETTINGS: GameState.SETTINGS,
                 GameMenu.BACK_TO_MENU: ProgramState.MAIN_MENU,
-                QUIT: GameState.QUIT,
+                GameMenu.QUIT_GAME: GameState.QUIT,
             }
 
     def load_level(self, level: int) -> None:
@@ -47,7 +47,8 @@ class GameController:
             if state == GameState.QUIT:
                 return ProgramState.QUIT
             if state == GameState.MENU:
-                self.session.state = MenuLoop[GameState](self.mr, self.m_options).run()
+                self.session.state = MenuLoop[GameState](self.mr,
+                                                         self.m_options).run()
                 if self.session.state == GameState.BACK_TO_MAIN_MENU:
                     return ProgramState.MAIN_MENU
                 if self.session.state == GameState.QUIT:
@@ -61,6 +62,7 @@ class GameController:
                 self.load_level(self.level+1)
                 continue
             return ProgramState.MAIN_MENU
+
 
 """
 if __name__ == "__main__":

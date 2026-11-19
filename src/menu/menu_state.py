@@ -6,10 +6,16 @@ class ProgramMenu(Enum):
     PLAY = "Play"
     QUIT = "Quit"
 
+
 class GameMenu(Enum):
     RESUME = "Resume"
     BACK_TO_MENU = "Back to menu"
     QUIT_GAME = "Quit"
+
+
+class MenuSignal(Enum):
+    WINDOW_CLOSED = "window_closed"
+
 
 class Menu:
     def __init__(self, fields: Sequence[Enum]) -> None:
