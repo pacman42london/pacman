@@ -2,6 +2,7 @@ import pygame
 from preprocessors import Cell
 from .state import Player, Ghost, World, Session
 from .session import Direction
+import time
 
 
 class GameRenderer:
@@ -16,7 +17,10 @@ class GameRenderer:
         self.screen_height = screen_dimensions[1]
 
     def setup_maze(self, world: World) -> None:
-        self.font = pygame.font.SysFont(None, 40)
+        self.hub_font = pygame.font.SysFont(None, 40)
+        self.countdown_font = pygame.font.SysFont(None, 80)
+        self.level_complete_font = pygame.font.SysFont(None, 160)
+        self.game_over_font = pygame.font.SysFont(None, 180)
         self.world = world
         self.grid = world.grid
         self.maze = world.grid.maze
@@ -165,21 +169,84 @@ class GameRenderer:
 
     def draw_score(self, score: int) -> None:
         x_screen, y_screen = self.xy_to_screen(0.5, -0.5)
-        score_text = self.font.render("Score: " + str(score), True, "yellow")
+        score_text = self.hub_font.render("Score: " + str(score),
+                                          True, "yellow")
         text_rect = score_text.get_rect(center=(x_screen, y_screen))
         pygame.draw.rect(self.screen, 'black', text_rect)
         self.screen.blit(score_text, text_rect)
 
     def draw_level(self, level: int) -> None:
         x_screen, y_screen = self.xy_to_screen(self.maze_width - 0.5, -0.5)
-        score_text = self.font.render("Level: " + str(level), True, "yellow")
+        score_text = self.hub_font.render("Level: " + str(level),
+                                          True, "yellow")
         text_rect = score_text.get_rect(center=(x_screen, y_screen))
         pygame.draw.rect(self.screen, 'black', text_rect)
         self.screen.blit(score_text, text_rect)
 
     def draw_lives(self, lives: int) -> None:
         x_screen, y_screen = self.xy_to_screen(0.5, self.maze_height + 0.5)
-        score_text = self.font.render("Lives: " + str(lives), True, "yellow")
+        score_text = self.hub_font.render("Lives: " + str(lives),
+                                          True, "yellow")
         text_rect = score_text.get_rect(center=(x_screen, y_screen))
         pygame.draw.rect(self.screen, 'black', text_rect)
         self.screen.blit(score_text, text_rect)
+
+    def countdown_game(self, session: Session) -> None:
+        level = self.world.level
+
+        countdown = [f"LEVEL {level}", "3", "2", "1", "GO"]
+
+        funcs = [self.draw_char,
+                 self.draw_ghosts,
+                 self.draw_all_pacgums,
+                 self.draw_maze,
+                 self.draw_hud]
+
+        args_list = [(session.world.player,),
+                     (session.world.ghosts,),
+                     (session.world.pacgums,
+                     session.world.super_pacgums),
+                     (),
+                     (session,)]
+
+        self.screen.fill("black")
+
+        funcs_c = []
+        args_c = []
+
+        for text, func, args in zip(countdown, funcs, args_list):
+            self.screen.fill("black")
+
+            funcs_c.append(func)
+            args_c.append(args)
+            for f, a in zip(funcs_c[::-1], args_c[::-1]):
+                f(*a)
+
+            text = self.countdown_font.render(text, True, "yellow")
+            text_rect = text.get_rect(
+                center=(self.screen_width / 2, self.screen_height / 2))
+            pygame.draw.rect(self.screen, 'black', text_rect)
+            self.screen.blit(text, text_rect)
+
+            pygame.display.flip()
+            time.sleep(1)
+
+    def game_over(self) -> None:
+        text = self.game_over_font.render("GAME OVER", True, "yellow")
+        text_rect = text.get_rect(
+            center=(self.screen_width / 2, self.screen_height / 2))
+        pygame.draw.rect(self.screen, 'black', text_rect)
+        self.screen.blit(text, text_rect)
+        pygame.display.flip()
+        time.sleep(2)
+
+    def level_complete(self) -> None:
+        self.font = pygame.font.SysFont(None, 180)
+        text = self.font.render(f"LEVEL {self.world.level} COMPLETE",
+                                True, "yellow")
+        text_rect = text.get_rect(
+            center=(self.screen_width / 2, self.screen_height / 2))
+        pygame.draw.rect(self.screen, 'black', text_rect)
+        self.screen.blit(text, text_rect)
+        pygame.display.flip()
+        time.sleep(2)
