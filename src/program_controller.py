@@ -27,9 +27,6 @@ class ProgramController:
             # GameMenu.SETTINGS: GameState.SETTINGS,
             ProgramMenu.QUIT: ProgramState.QUIT,
             }
-        self.gc = GameController("config.json",
-                                 self.screen,
-                                 (self.screen_width, self.screen_height))
 
     def program_loop(self) -> None:
         state = self.program_state
@@ -40,9 +37,11 @@ class ProgramController:
                                                self.m_options).run()
                 continue
             elif state == ProgramState.GAME:
-                # print(" --- Program controller(b): ", state)
+                self.gc = GameController("config.json",
+                                         self.screen,
+                                         (self.screen_width,
+                                          self.screen_height))
                 state = self.gc.game_loop()
-                # print(" --- Program controller(a): ", state)
 
             elif state == ProgramState.HIGH_SCORES:
                 # run high scores controller
