@@ -21,10 +21,14 @@ class HiscoresController:
         while self.state != HiscoresState.RETURN_TO_MM:
 
             if self.state == HiscoresState.ENTER_SCORE:
-                pass
+                self.state = self.hse.handle_keystroke_enter(
+                    pygame.event.get())
+                # render
 
             elif self.state == HiscoresState.VIEW_HISCORES:
-                pass
+                self.state = self.hse.handle_keystroke_view(
+                    pygame.event.get())
+                # render
 
             elif self.state == HiscoresState.CONFIRM_RETURN:
                 pass
