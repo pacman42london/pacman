@@ -42,8 +42,8 @@ class GameController:
         self.level = level
         self.session.world = build_world(self.config, level)
         self.session.state = GameState.PLAYING
-        self.gr.countdown_game(self.session)
         self.gr.setup_maze(self.session.world)
+        self.gr.countdown_game(self.session)
 
     def game_loop(self) -> ProgramState:
         self.gr.countdown_game(self.session)
