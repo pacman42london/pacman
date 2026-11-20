@@ -2,6 +2,7 @@ import pygame
 from preprocessors import Cell
 from .state import Player, Ghost, World, Session
 from .session import Direction
+import math
 import time
 
 
@@ -11,12 +12,16 @@ class GameRenderer:
     """
 
     def __init__(self, screen: pygame.Surface,
-                 screen_dimensions: tuple[int, int]) -> None:
+                 screen_dimensions: tuple[int, int],
+                 dark_mode: bool = True) -> None:
         self.screen = screen
         self.screen_width = screen_dimensions[0]
         self.screen_height = screen_dimensions[1]
+        self.dark_mode = dark_mode
 
     def setup_maze(self, world: World) -> None:
+        self.font = pygame.font.SysFont(None, 40)
+        self.border_size = 50
         self.hub_font = pygame.font.SysFont(None, 40)
         self.countdown_font = pygame.font.SysFont(None, 80)
         self.level_complete_font = pygame.font.SysFont(None, 160)
@@ -26,22 +31,40 @@ class GameRenderer:
         self.maze = world.grid.maze
         self.maze_width = len(self.maze.cells[0])
         self.maze_height = len(self.maze.cells)
-        self.cell_width = self.screen_width / (self.maze_width + 2)
-        self.cell_height = self.screen_height / (self.maze_height + 2)
+        self.cell_width = round(((self.screen_width - 2 * self.border_size)
+                                / self.maze_width))
+        self.cell_height = round(((self.screen_height - 2 * self.border_size)
+                                 / self.maze_height))
+        self.line_width = round(min(self.cell_width / 10,
+                                self.cell_height / 10))
+        self.char_size = round(min(self.cell_height, self.cell_width) / 2.75)
+        self.pacgum_size = self.char_size / 4
+        self.super_pacgum_size = self.char_size / 2
+
+        if self.dark_mode is True:
+            self.background_colour = (24, 24, 28)
+            self.draw_colour = (235, 235, 240)
+            self.pacman_colour = (250, 250, 5)
+        else:
+            self.background_colour = (190, 190, 190)
+            self.draw_colour = (45, 50, 60)
+            self.pacman_colour = (255, 255, 10)
 
     def xy_to_screen(self, x: float, y: float) -> tuple[float, float]:
         """
         Converts graph x, y coordinates to screen x, y coordinates.
         """
-        x_screen = (x + 1) * (
-            self.screen_width / (self.maze_width + 2))
-        y_screen = (y + 1) * (
-            self.screen_height / (self.maze_height + 2))
+        x_screen = x * (
+            (self.screen_width - 2 * self.border_size)
+            / self.maze_width) + self.border_size
+        y_screen = y * (
+            (self.screen_height - 2 * self.border_size)
+            / self.maze_height) + self.border_size
 
         return (x_screen, y_screen)
 
     def render_game(self, session: Session) -> None:
-        self.screen.fill("black")
+        self.screen.fill(self.background_colour)
         self.draw_maze()
         self.draw_char(session.world.player)
         self.draw_all_pacgums(session.world.pacgums,
@@ -54,7 +77,7 @@ class GameRenderer:
         """
         Draws a single cell
         """
-        line_width = 5
+        line_width = self.line_width
         x_screen, y_screen = self.xy_to_screen(cell_x, cell_y)
         rects = {
             "north": pygame.Rect(x_screen, y_screen,
@@ -68,13 +91,13 @@ class GameRenderer:
                                 line_width, self.cell_height)
         }
         if cell.north:
-            pygame.draw.rect(self.screen, 'white', rects['north'])
+            pygame.draw.rect(self.screen, self.draw_colour, rects['north'])
         if cell.east:
-            pygame.draw.rect(self.screen, 'white', rects['east'])
+            pygame.draw.rect(self.screen, self.draw_colour, rects['east'])
         if cell.south:
-            pygame.draw.rect(self.screen, 'white', rects['south'])
+            pygame.draw.rect(self.screen, self.draw_colour, rects['south'])
         if cell.west:
-            pygame.draw.rect(self.screen, 'white', rects['west'])
+            pygame.draw.rect(self.screen, self.draw_colour, rects['west'])
 
     def draw_maze(self) -> None:
         """
@@ -88,9 +111,9 @@ class GameRenderer:
                          pacgums: set[tuple[int, int]],
                          super_pacgums: set[tuple[int, int]]) -> None:
         for pacgum in pacgums:
-            self.draw_pacgum(pacgum, 4)
+            self.draw_pacgum(pacgum, self.pacgum_size)
         for super_pacgum in super_pacgums:
-            self.draw_pacgum(super_pacgum, 8)
+            self.draw_pacgum(super_pacgum, self.super_pacgum_size)
 
     def draw_pacgum(self, pellet_coords: tuple[int, int], size: int) -> None:
         """
@@ -99,7 +122,7 @@ class GameRenderer:
         x_screen, y_screen = self.xy_to_screen(
             pellet_coords[0] + 0.5, pellet_coords[1] + 0.5)
         centre = pygame.Vector2(x_screen, y_screen)
-        pygame.draw.circle(self.screen, 'white', centre, size)
+        pygame.draw.circle(self.screen, self.draw_colour, centre, size)
 
     def draw_ghosts(self, ghosts: list[Ghost]) -> None:
         for ghost, colour in zip(ghosts, ["red", "cyan", "orange", "pink"]):
@@ -109,55 +132,77 @@ class GameRenderer:
 
             x_screen, y_screen = self.xy_to_screen(x + 0.5, y + 0.5)
             centre = pygame.Vector2(x_screen, y_screen)
-            pygame.draw.circle(self.screen, colour, centre, 14)
+            pygame.draw.circle(self.screen, colour, centre, self.char_size)
 
-            ghost_rect = pygame.Rect(x_screen - 14, y_screen,
-                                     28, 14)
+            ghost_rect = pygame.Rect(x_screen - self.char_size, y_screen,
+                                     2 * self.char_size, self.char_size)
             pygame.draw.rect(self.screen, colour, ghost_rect)
 
             # draw circles at bottom of ghost
-            for offset in [3, 10.66, 18.33, 25]:
-                centre = pygame.Vector2(x_screen - 14 + offset, y_screen + 14)
-                pygame.draw.circle(self.screen, colour, centre, 3)
+            circle_radius = round(self.char_size / 5)
+            gap = (self.char_size * 2 - 8 * circle_radius) / 3
+            for offset in [circle_radius,
+                           3 * circle_radius + gap,
+                           2 * self.char_size - 3 * circle_radius - gap,
+                           self.char_size * 2 - circle_radius]:
+                centre = pygame.Vector2(x_screen - self.char_size + offset,
+                                        y_screen + self.char_size)
+                pygame.draw.circle(self.screen, colour, centre, circle_radius)
 
             # draw eyes
-            for offset in [-7, 7]:
-                centre = pygame.Vector2(x_screen + offset, y_screen - 2)
-                pygame.draw.circle(self.screen, 'white', centre, 5)
-            for offset in [-9, 5]:
-                centre = pygame.Vector2(x_screen + offset, y_screen - 2)
-                pygame.draw.circle(self.screen, 'blue', centre, 3)
+            x_offset = self.char_size / 2
+            y_offset = round(self.char_size / 7)
+            white_size = round(self.char_size / 3)
+            pupil_size = round(self.char_size / 5)
+            diff = white_size - pupil_size
+            for offset in [-x_offset, x_offset]:
+                centre = pygame.Vector2(x_screen + offset, y_screen - y_offset)
+                pygame.draw.circle(self.screen, 'white', centre, white_size)
+            for offset in [-x_offset - diff, x_offset - diff]:
+                centre = pygame.Vector2(x_screen + offset, y_screen - y_offset)
+                pygame.draw.circle(self.screen, 'blue', centre, pupil_size)
 
     def draw_char(self, player: Player) -> None:
         t = player.progress
         x = player.prev_cell[0] + (player.cell[0] - player.prev_cell[0]) * t
         y = player.prev_cell[1] + (player.cell[1] - player.prev_cell[1]) * t
+        char_r = self.char_size
+
         # print(x, y)
         x_screen, y_screen = self.xy_to_screen(x + 0.5, y + 0.5)
         # x_screen, y_screen = self.xy_to_screen(cell[0] + 0.5, cell[1] + 0.5)
         centre = pygame.Vector2(x_screen, y_screen)
-        pygame.draw.circle(self.screen, 'yellow', centre, 14)
+        pygame.draw.circle(self.screen, self.pacman_colour, centre, char_r)
+
+        # defines pacman mouth opening and closing
+        progress = max(x % 1, y % 1)
+        progress_factor = math.sin(math.pi * progress)
+        angle = (1 - progress_factor) * math.pi / 6
 
         if player.direction == Direction.NORTH:
-            triangle = [[x + 0.5, y + 0.5],
-                        [x + 0.35, y + 0.2],
-                        [x + 0.65, y + 0.2]]
+            theta_1 = 3 * math.pi / 2 - angle
+            theta_2 = 3 * math.pi / 2 + angle
+            x_offset = [char_r * math.cos(theta_1), char_r * math.cos(theta_2)]
+            y_offset = [-char_r, -char_r]
         elif player.direction == Direction.EAST:
-            triangle = [[x + 0.5, y + 0.5],
-                        [x + 0.8, y + 0.35],
-                        [x + 0.8, y + 0.65]]
+            theta_1 = -angle
+            theta_2 = angle
+            x_offset = [char_r, char_r]
+            y_offset = [char_r * math.sin(theta_1), char_r * math.sin(theta_2)]
         elif player.direction == Direction.SOUTH:
-            triangle = [[x + 0.5, y + 0.5],
-                        [x + 0.35, y + 0.8],
-                        [x + 0.65, y + 0.8]]
+            theta_1 = math.pi / 2 - angle
+            theta_2 = math.pi / 2 + angle
+            x_offset = [char_r * math.cos(theta_1), char_r * math.cos(theta_2)]
+            y_offset = [char_r, char_r]
         elif player.direction == Direction.WEST:
-            triangle = [[x + 0.5, y + 0.5],
-                        [x + 0.2, y + 0.35],
-                        [x + 0.2, y + 0.65]]
-        tc1 = self.xy_to_screen(triangle[0][0], triangle[0][1])
-        tc2 = self.xy_to_screen(triangle[1][0], triangle[1][1])
-        tc3 = self.xy_to_screen(triangle[2][0], triangle[2][1])
-        pygame.draw.polygon(self.screen, "black",
+            theta_1 = math.pi - angle
+            theta_2 = math.pi + angle
+            x_offset = [-char_r, -char_r]
+            y_offset = [char_r * math.sin(theta_1), char_r * math.sin(theta_2)]
+        tc1 = (x_screen, y_screen)
+        tc2 = (x_screen + x_offset[0], y_screen + y_offset[0])
+        tc3 = (x_screen + x_offset[1], y_screen + y_offset[1])
+        pygame.draw.polygon(self.screen, self.background_colour,
                             [[tc1[0], tc1[1]],
                              [tc2[0], tc2[1]],
                              [tc3[0], tc3[1]]])
@@ -168,27 +213,30 @@ class GameRenderer:
         self.draw_lives(session.lives)
 
     def draw_score(self, score: int) -> None:
-        x_screen, y_screen = self.xy_to_screen(0.5, -0.5)
-        score_text = self.hub_font.render("Score: " + str(score),
-                                          True, "yellow")
+        x_screen = 1.5 * self.border_size
+        y_screen = self.border_size / 2
+        score_text = self.font.render("Score: " + str(score), True,
+                                      self.pacman_colour)
         text_rect = score_text.get_rect(center=(x_screen, y_screen))
-        pygame.draw.rect(self.screen, 'black', text_rect)
+        pygame.draw.rect(self.screen, self.background_colour, text_rect)
         self.screen.blit(score_text, text_rect)
 
     def draw_level(self, level: int) -> None:
-        x_screen, y_screen = self.xy_to_screen(self.maze_width - 0.5, -0.5)
-        score_text = self.hub_font.render("Level: " + str(level),
-                                          True, "yellow")
+        x_screen = self.screen_width - 1.5 * self.border_size
+        y_screen = self.border_size / 2
+        score_text = self.font.render("Level: " + str(level), True,
+                                      self.pacman_colour)
         text_rect = score_text.get_rect(center=(x_screen, y_screen))
-        pygame.draw.rect(self.screen, 'black', text_rect)
+        pygame.draw.rect(self.screen, self.background_colour, text_rect)
         self.screen.blit(score_text, text_rect)
 
     def draw_lives(self, lives: int) -> None:
-        x_screen, y_screen = self.xy_to_screen(0.5, self.maze_height + 0.5)
-        score_text = self.hub_font.render("Lives: " + str(lives),
-                                          True, "yellow")
+        x_screen = 1.5 * self.border_size
+        y_screen = self.screen_height - self.border_size / 2
+        score_text = self.font.render("Lives: " + str(lives), True,
+                                      self.pacman_colour)
         text_rect = score_text.get_rect(center=(x_screen, y_screen))
-        pygame.draw.rect(self.screen, 'black', text_rect)
+        pygame.draw.rect(self.screen, self.background_colour, text_rect)
         self.screen.blit(score_text, text_rect)
 
     def countdown_game(self, session: Session) -> None:
