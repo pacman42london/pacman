@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class HiscoresStates(Enum):
+class HiscoresState(Enum):
     ENTER_SCORE = "enter_score"
     VIEW_HISCORES = "view_hiscores"
     RETURN_TO_MM = "return_to_main_menu"
