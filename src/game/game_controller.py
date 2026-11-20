@@ -35,14 +35,18 @@ class GameController:
                 GameMenu.BACK_TO_MENU: ProgramState.MAIN_MENU,
                 GameMenu.QUIT_GAME: GameState.QUIT,
             }
+        # self.gr.level_complete()
+        # self.gr.countdown_game(session)
 
     def load_level(self, level: int) -> None:
         self.level = level
         self.session.world = build_world(self.config, level)
         self.session.state = GameState.PLAYING
         self.gr.setup_maze(self.session.world)
+        self.gr.countdown_game(self.session)
 
     def game_loop(self) -> ProgramState:
+        self.gr.countdown_game(self.session)
         while True:
             state = self.loop.run()
             if state == GameState.QUIT:
@@ -57,6 +61,7 @@ class GameController:
                 self.session.state == GameState.PLAYING
                 continue
             if state == GameState.LEVEL_COMPLETE:
+                self.gr.level_complete()
                 if self.level == self.num_lvl:
                     # or highscores? animation?
                     return ProgramState.QUIT

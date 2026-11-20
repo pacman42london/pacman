@@ -22,7 +22,7 @@ class GameRenderer:
     def setup_maze(self, world: World) -> None:
         self.font = pygame.font.SysFont(None, 40)
         self.border_size = 50
-        self.hub_font = pygame.font.SysFont(None, 40)
+        self.hud_font = pygame.font.SysFont(None, 40)
         self.countdown_font = pygame.font.SysFont(None, 80)
         self.level_complete_font = pygame.font.SysFont(None, 160)
         self.game_over_font = pygame.font.SysFont(None, 180)
@@ -215,8 +215,8 @@ class GameRenderer:
     def draw_score(self, score: int) -> None:
         x_screen = 1.5 * self.border_size
         y_screen = self.border_size / 2
-        score_text = self.font.render("Score: " + str(score), True,
-                                      self.pacman_colour)
+        score_text = self.hud_font.render("Score: " + str(score), True,
+                                          self.pacman_colour)
         text_rect = score_text.get_rect(center=(x_screen, y_screen))
         pygame.draw.rect(self.screen, self.background_colour, text_rect)
         self.screen.blit(score_text, text_rect)
@@ -224,23 +224,23 @@ class GameRenderer:
     def draw_level(self, level: int) -> None:
         x_screen = self.screen_width - 1.5 * self.border_size
         y_screen = self.border_size / 2
-        score_text = self.font.render("Level: " + str(level), True,
-                                      self.pacman_colour)
-        text_rect = score_text.get_rect(center=(x_screen, y_screen))
+        level_text = self.hud_font.render("Level: " + str(level), True,
+                                          self.pacman_colour)
+        text_rect = level_text.get_rect(center=(x_screen, y_screen))
         pygame.draw.rect(self.screen, self.background_colour, text_rect)
-        self.screen.blit(score_text, text_rect)
+        self.screen.blit(level_text, text_rect)
 
     def draw_lives(self, lives: int) -> None:
         x_screen = 1.5 * self.border_size
         y_screen = self.screen_height - self.border_size / 2
-        score_text = self.font.render("Lives: " + str(lives), True,
-                                      self.pacman_colour)
-        text_rect = score_text.get_rect(center=(x_screen, y_screen))
+        lives_text = self.hud_font.render("Lives: " + str(lives), True,
+                                          self.pacman_colour)
+        text_rect = lives_text.get_rect(center=(x_screen, y_screen))
         pygame.draw.rect(self.screen, self.background_colour, text_rect)
-        self.screen.blit(score_text, text_rect)
+        self.screen.blit(lives_text, text_rect)
 
     def countdown_game(self, session: Session) -> None:
-        level = self.world.level
+        level = session.world.level
 
         countdown = [f"LEVEL {level}", "3", "2", "1", "GO"]
 
