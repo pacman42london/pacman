@@ -3,6 +3,13 @@ from high_scores import HiscoresEngine, HiscoresState
 import pygame
 
 
+"""
+Run with
+uv run pytest testing/test_high_scores.py -v -s
+to show individual tests (-v) and output (-s)
+"""
+
+
 @pytest.fixture
 def engine() -> HiscoresEngine:
     hse = HiscoresEngine("hiscores.json")

@@ -2,7 +2,6 @@ from preprocessors import MazeGenerator, MazeAdapter, Config
 from .session import Grid, Direction
 from .state import Ghost, Player, World, Session, GameState, GhostMode
 import pygame
-from typing import Any
 from random import choice
 import time
 
@@ -92,7 +91,8 @@ def build_world(conf: "Config", level: int) -> World:
             )
 
 
-def handle_keystroke(session: Session, events: Any) -> None:
+def handle_keystroke(session: Session, events: list[pygame.event.Event]
+                     ) -> None:
     d = Direction
     player = session.world.player
     state = session.state
