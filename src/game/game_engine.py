@@ -4,6 +4,7 @@ from .state import Ghost, Player, World, Session, GameState, GhostMode
 import pygame
 from typing import Any
 from random import choice
+import time
 
 
 def nearest_target(grid: Grid,
@@ -116,10 +117,12 @@ def handle_keystroke(session: Session, events: Any) -> None:
             session.state = GameState.MENU
 
 
-def check_ghost_collisions(session: Session) -> None:
+def check_ghost_status(session: Session) -> None:
     player = session.world.player
     for ghost in session.world.ghosts:
         if ghost.mode == GhostMode.EATEN:
+            if ghost.respawn_time <= time.time():
+                ghost.mode = GhostMode.CHASE
             continue
         same_cell = ghost.cell == player.cell
         if same_cell:
@@ -127,6 +130,7 @@ def check_ghost_collisions(session: Session) -> None:
             ghost.cell = ghost.home
             ghost.prev_cell = ghost.home
             session.world.level_score += ghost.points_per_ghost
+            ghost.respawn_time += time.time()
 
 
 def step_player(session: Session) -> None:
@@ -149,7 +153,7 @@ def step_player(session: Session) -> None:
             session.world.level_score += session.world.pt_per_s_pacgum
 
     player.wanted_direction = None
-    check_ghost_collisions(session)
+    check_ghost_status(session)
 
 
 def step_ghost(session: Session) -> None:
