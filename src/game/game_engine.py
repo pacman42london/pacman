@@ -115,6 +115,17 @@ def handle_keystroke(session: Session, events: Any) -> None:
         elif event.key == pygame.K_m:
             session.state = GameState.MENU
 
+def check_ghost_collisions(session: Session) -> None:
+    player = session.world.player
+    for ghost in session.world.ghosts:
+        if ghost.mode == GhostMode.EATEN:
+            continue
+        same_cell = ghost.cell == player.cell
+        if same_cell:
+            ghost.mode = GhostMode.EATEN
+            ghost.cell = ghost.home
+            ghost.prev_cell = ghost.home
+            session.world.level_score += ghost.points_per_ghost
 
 def step_player(session: Session) -> None:
     player = session.world.player
@@ -123,9 +134,8 @@ def step_player(session: Session) -> None:
     grid = session.world.grid
     pacgums = session.world.pacgums
     super_pacgums = session.world.super_pacgums
-    ghosts_loc = {g.cell: idx for idx, g in enumerate(session.world.ghosts)}
-    print("Ghosts: ", ghosts_loc)
-
+    # ghosts_loc = [g.cell for g in session.world.ghosts]
+    # print("Ghosts: ", ghosts_loc)
 
     player.prev_cell = player.cell
     if wanted is not None and grid.can_move(x, y, wanted):
@@ -134,11 +144,12 @@ def step_player(session: Session) -> None:
         if player.cell in pacgums:
             pacgums.remove(player.cell)
             session.world.level_score += session.world.pt_per_pacgum
-        if player.cell in super_pacgums:
+        elif player.cell in super_pacgums:
             super_pacgums.remove(player.cell)
             session.world.level_score += session.world.pt_per_s_pacgum
-        if player.cell in ghosts_loc.keys():
-            idx = ghosts_loc.get(player.cell)
+        """
+        if player.cell in ghosts_loc:
+            idx = ghosts_loc.index(player.cell)
             eaten = session.world.ghosts[idx]
             print("player current loc: ", player.cell)
             print("Before being eaten: ", eaten)
@@ -147,9 +158,10 @@ def step_player(session: Session) -> None:
             session.world.level_score += eaten.points_per_ghost
             print("After being eaten: ", eaten)
             #session.world.ghosts.remove(session.world.ghosts[idx])
-
+        """
 
     player.wanted_direction = None
+    check_ghost_collisions(session)
 
 
 def step_ghost(session: Session) -> None:
