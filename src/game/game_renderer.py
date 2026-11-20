@@ -240,7 +240,7 @@ class GameRenderer:
         self.screen.blit(score_text, text_rect)
 
     def countdown_game(self, session: Session) -> None:
-        level = self.world.level
+        level = session.world.level
 
         countdown = [f"LEVEL {level}", "3", "2", "1", "GO"]
 
