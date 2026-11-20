@@ -1,6 +1,6 @@
 from preprocessors import MazeGenerator, MazeAdapter, Config
 from .session import Grid, Direction
-from .state import Ghost, Player, World, Session, GameState
+from .state import Ghost, Player, World, Session, GameState, GhostMode
 import pygame
 from typing import Any
 from random import choice
@@ -123,6 +123,9 @@ def step_player(session: Session) -> None:
     grid = session.world.grid
     pacgums = session.world.pacgums
     super_pacgums = session.world.super_pacgums
+    ghosts_loc = {g.cell: idx for idx, g in enumerate(session.world.ghosts)}
+    print("Ghosts: ", ghosts_loc)
+
 
     player.prev_cell = player.cell
     if wanted is not None and grid.can_move(x, y, wanted):
@@ -131,9 +134,21 @@ def step_player(session: Session) -> None:
         if player.cell in pacgums:
             pacgums.remove(player.cell)
             session.world.level_score += session.world.pt_per_pacgum
-        elif player.cell in super_pacgums:
+        if player.cell in super_pacgums:
             super_pacgums.remove(player.cell)
             session.world.level_score += session.world.pt_per_s_pacgum
+        if player.cell in ghosts_loc.keys():
+            idx = ghosts_loc.get(player.cell)
+            eaten = session.world.ghosts[idx]
+            print("player current loc: ", player.cell)
+            print("Before being eaten: ", eaten)
+            eaten.mode = GhostMode.EATEN
+            eaten.cell = eaten.home
+            session.world.level_score += eaten.points_per_ghost
+            print("After being eaten: ", eaten)
+            #session.world.ghosts.remove(session.world.ghosts[idx])
+
+
     player.wanted_direction = None
 
 
@@ -141,6 +156,8 @@ def step_ghost(session: Session) -> None:
     ghosts = session.world.ghosts
     grid = session.world.grid
     for ghost in ghosts:
+        if ghost.mode == GhostMode.EATEN:
+            continue
         x, y = ghost.cell
         ghost.prev_cell = ghost.cell
         available_moves = [direction for direction in Direction
