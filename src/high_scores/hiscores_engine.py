@@ -1,5 +1,4 @@
 from .hiscores_states import HiscoresState
-from typing import Any
 import pygame
 import json
 from math import ceil
@@ -19,7 +18,7 @@ class HiscoresEngine:
 
     def enter_new_score(self, score: int) -> None:
         self.current_name = ""
-        self.score = 0
+        self.score = score
 
     def parse_hiscores_file(self) -> None:
         """
@@ -40,7 +39,8 @@ class HiscoresEngine:
         with open(self.file, "w") as f:
             json.dump(self.hiscores, f)
 
-    def handle_keystroke_enter(self, events: Any) -> HiscoresState:
+    def handle_keystroke_enter(self, events: list[pygame.event.Event]
+                               ) -> HiscoresState:
         if events and events[0].type == pygame.KEYDOWN:
             event = events[0]
             if event.key == pygame.K_RETURN:
@@ -54,7 +54,8 @@ class HiscoresEngine:
                     self.current_name += char
         return HiscoresState.ENTER_SCORE
 
-    def handle_keystroke_view(self, events: Any) -> HiscoresState:
+    def handle_keystroke_view(self, events: list[pygame.event.Event]
+                              ) -> HiscoresState:
         if events and events[0].type == pygame.KEYDOWN:
             event = events[0]
             if event.key == pygame.K_ESCAPE:
