@@ -21,7 +21,7 @@ class ProgramController:
         self.program_state = ProgramState.MAIN_MENU
         self.mr = MenuRenderer(self.screen,
                                (self.screen_width,
-                                self.screen.height))
+                                self.screen_height))
         self.m_options: dict[Enum, ProgramState] = {
             ProgramMenu.PLAY: ProgramState.GAME,
             # GameMenu.SETTINGS: GameState.SETTINGS,
