@@ -1,5 +1,7 @@
 from game import GameController
+from menu import MenuRenderer, MenuLoop, ProgramMenu
 from shared_utils import ProgramState
+from enum import Enum
 import pygame
 
 
@@ -16,21 +18,34 @@ class ProgramController:
             (self.screen_width, self.screen_height))
         self.clock = pygame.time.Clock()
         self.font = pygame.font.SysFont(None, 40)
-        self.program_state = ProgramState.GAME
+        self.program_state = ProgramState.MAIN_MENU
+        self.mr = MenuRenderer(self.screen,
+                               (self.screen_width,
+                                self.screen.height))
+        self.m_options: dict[Enum, ProgramState] = {
+            ProgramMenu.PLAY: ProgramState.GAME,
+            # GameMenu.SETTINGS: GameState.SETTINGS,
+            ProgramMenu.QUIT: ProgramState.QUIT,
+            }
         self.gc = GameController("config.json",
                                  self.screen,
                                  (self.screen_width, self.screen_height))
 
-    # def create_controllers(self):
     def program_loop(self) -> None:
         state = self.program_state
-        while state != ProgramState.QUIT:
+        while self.program_state != ProgramState.QUIT:
+
             if state == ProgramState.MAIN_MENU:
-                # run main menu controller
-                break
-            elif self.program_state == ProgramState.GAME:
+                state = MenuLoop[ProgramState](self.mr,
+                                               self.m_options).run()
+                continue
+            elif state == ProgramState.GAME:
+                # print(" --- Program controller(b): ", state)
                 state = self.gc.game_loop()
+                # print(" --- Program controller(a): ", state)
+
             elif state == ProgramState.HIGH_SCORES:
                 # run high scores controller
                 pass
+            self.program_state = state
         pygame.quit()
