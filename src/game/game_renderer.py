@@ -257,13 +257,13 @@ class GameRenderer:
                      (),
                      (session,)]
 
-        self.screen.fill("black")
+        self.screen.fill(self.background_colour)
 
         funcs_c = []
         args_c = []
 
         for text, func, args in zip(countdown, funcs, args_list):
-            self.screen.fill("black")
+            self.screen.fill(self.background_colour)
 
             funcs_c.append(func)
             args_c.append(args)
@@ -273,7 +273,7 @@ class GameRenderer:
             text = self.countdown_font.render(text, True, "yellow")
             text_rect = text.get_rect(
                 center=(self.screen_width / 2, self.screen_height / 2))
-            pygame.draw.rect(self.screen, 'black', text_rect)
+            pygame.draw.rect(self.screen, self.background_colour, text_rect)
             self.screen.blit(text, text_rect)
 
             pygame.display.flip()
@@ -283,7 +283,7 @@ class GameRenderer:
         text = self.game_over_font.render("GAME OVER", True, "yellow")
         text_rect = text.get_rect(
             center=(self.screen_width / 2, self.screen_height / 2))
-        pygame.draw.rect(self.screen, 'black', text_rect)
+        pygame.draw.rect(self.screen, self.background_colour, text_rect)
         self.screen.blit(text, text_rect)
         pygame.display.flip()
         time.sleep(2)
@@ -294,7 +294,7 @@ class GameRenderer:
                                 True, "yellow")
         text_rect = text.get_rect(
             center=(self.screen_width / 2, self.screen_height / 2))
-        pygame.draw.rect(self.screen, 'black', text_rect)
+        pygame.draw.rect(self.screen, self.background_colour, text_rect)
         self.screen.blit(text, text_rect)
         pygame.display.flip()
         time.sleep(2)
