@@ -150,9 +150,12 @@ def step_player(session: Session) -> None:
     if wanted is not None and grid.can_move(x, y, wanted):
         player.direction = wanted
         player.cell = player.direction.apply(player.cell)
-        if player.cell in pacgums:
+        if bool(pacgums) and player.cell in pacgums:
             pacgums.remove(player.cell)
             session.world.level_score += session.world.pt_per_pacgum
+        elif not bool(pacgums):
+            # print("pacgums set empty")
+            session.state = GameState.LEVEL_COMPLETE
         elif player.cell in super_pacgums:
             super_pacgums.remove(player.cell)
             session.world.level_score += session.world.pt_per_s_pacgum
@@ -162,6 +165,7 @@ def step_player(session: Session) -> None:
 
     player.wanted_direction = None
     check_ghost_status(session)
+    # print("STEP_PLAYER session.mode: ", session.state)
 
 
 def step_ghost(session: Session) -> None:

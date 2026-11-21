@@ -2,8 +2,8 @@
     "levels": [
         {
             "level": 1,
-            "width": 15,
-            "height": 15,
+            "width": 8,
+            "height": 8,
             "points_per_pacgum": 1,
             "points_per_super_pacgum": 50,
             "ghosts": [
@@ -35,8 +35,8 @@
         },
         {
             "level": 2,
-            "width": 16,
-            "height": 16,
+            "width": 10,
+            "height": 10,
             "points_per_pacgum": 5,
             "points_per_super_pacgum": 30,
             "ghosts": [
@@ -69,5 +69,5 @@
     ],
     "lives": 3,
     "seed": 42,
-    "level_max_time": 30
+    "level_max_time": 60
 }

@@ -43,9 +43,8 @@ class GameLoop:
                 last_render = now
 
             world.time_left = game_time - (time.time() - start)
-            # Testing but could be used with state GAME_OVER
             if world.time_left < 0:
-                session.state = GameState.LEVEL_COMPLETE
+                session.state = GameState.GAME_OVER
         return session.state
 
 
