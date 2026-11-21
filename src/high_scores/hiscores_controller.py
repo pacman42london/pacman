@@ -17,20 +17,24 @@ class HiscoresController:
         self.hsr = HiscoresRenderer(screen, screen_dimensions)
         self.state = HiscoresState.ENTER_SCORE
 
-    def hiscores_loop(self) -> ProgramState:
+    def hiscores_loop(self, score: int) -> ProgramState:
         while self.state != HiscoresState.RETURN_TO_MM:
 
             if self.state == HiscoresState.ENTER_SCORE:
+                self.hse.enter_new_score(score)
+                self.hsr.render_entry_page(self.hse.current_name, score)
                 self.state = self.hse.handle_keystroke_enter(
                     pygame.event.get())
-                # render
 
             elif self.state == HiscoresState.VIEW_HISCORES:
+                self.hsr.render_leaderboard(self.hse.hiscores,
+                                            self.hse.curent_page)
                 self.state = self.hse.handle_keystroke_view(
                     pygame.event.get())
-                # render
 
             elif self.state == HiscoresState.CONFIRM_RETURN:
-                pass
+                self.hsr.render_confirm_return(self.hse.return_state)
+                self.state = self.hse.handle_keystroke_return_to_mm(
+                    pygame.event.get())
 
         return ProgramState.MAIN_MENU

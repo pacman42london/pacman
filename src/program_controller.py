@@ -1,6 +1,7 @@
 from game import GameController
 from menu import MenuRenderer, MenuLoop, ProgramMenu
 from shared_utils import ProgramState
+from high_scores import HiscoresController
 from enum import Enum
 import pygame
 
@@ -42,9 +43,15 @@ class ProgramController:
                                          (self.screen_width,
                                           self.screen_height))
                 state = self.gc.game_loop()
+                score = self.gc.session.score
 
             elif state == ProgramState.HIGH_SCORES:
                 # run high scores controller
-                pass
+                self.hsc = HiscoresController("hiscores.json",
+                                              self.screen,
+                                              (self.screen_width,
+                                               self.screen_height))
+                state = self.hsc.hiscores_loop(score)
+
             self.program_state = state
         pygame.quit()

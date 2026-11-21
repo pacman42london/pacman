@@ -17,9 +17,10 @@ class HiscoresEngine:
         self.file = hiscores_file
         self.hiscores: list[dict[str, str | int]] = []
         self.curent_page = 1
+        self.current_name = ""
 
     def enter_new_score(self, score: int) -> None:
-        self.current_name = ""
+        # self.current_name = ""
         self.score = score
 
     def parse_hiscores_file(self) -> None:
