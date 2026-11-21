@@ -30,23 +30,30 @@ class HiscoresEngine:
         self.hiscores = [{"name": "aaa", "score": 100}]
         self.pages = ceil(len(self.hiscores) / 10)
 
-    def save_score(self) -> None:
+    def save_score(self, name: str, score: int) -> None:
         """
         Write self.hiscores to self.file in json
         """
         self.hiscores.append({
-            "name": self.current_name,
-            "score": self.score})
+            "name": name,
+            "score": score})
 
         with open(self.file, "w") as f:
             json.dump(self.hiscores, f, indent=4)
+
+    def sort_scores(self) -> list[dict[str, str | int]]:
+        sorted_scores = sorted(self.hiscores,
+                               key=lambda entry: entry['score'],
+                               reverse=True)
+        self.hiscores = list(sorted_scores)
+        return self.hiscores
 
     def handle_keystroke_enter(self, events: list[pygame.event.Event]
                                ) -> HiscoresState:
         if events and events[0].type == pygame.KEYDOWN:
             event = events[0]
             if event.key == pygame.K_RETURN and len(self.current_name) > 0:
-                self.save_score()
+                self.save_score(self.current_name, self.score)
                 return HiscoresState.VIEW_HISCORES
             elif event.key == pygame.K_ESCAPE:
                 self.prev_state = HiscoresState.ENTER_SCORE
