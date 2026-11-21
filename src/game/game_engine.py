@@ -159,13 +159,26 @@ def step_player(session: Session) -> None:
         elif player.cell in super_pacgums:
             super_pacgums.remove(player.cell)
             session.world.level_score += session.world.pt_per_s_pacgum
+
             for ghost in session.world.ghosts:
-                ghost.mode = GhostMode.EXPOSED
-                ghost.exposed_time += time.time()
+                if ghost.home == player.cell:
+                    ghost.mode = GhostMode.EXPOSED
+                    ghost.exposed_time += time.time()
 
     player.wanted_direction = None
     check_ghost_status(session)
     # print("STEP_PLAYER session.mode: ", session.state)
+
+def danger_cells(g_loc, p_loc):
+    gx, gy = g_loc
+    px, py = p_loc
+    if gx == px:
+        step = 1 if py > gy else -1
+        return [(gx, y) for y in range(gy, py + step, step)]
+    elif gy == py:
+        step = 1 if px > gx else -1
+        return [(x, gy) for x in range(gx, px + step, step)]
+    return []
 
 
 def step_ghost(session: Session) -> None:
@@ -178,6 +191,34 @@ def step_ghost(session: Session) -> None:
         ghost.prev_cell = ghost.cell
         available_moves = [direction for direction in Direction
                            if grid.can_move(x, y, direction)]
+        if ghost.mode == GhostMode.EXPOSED:
+            px, py = session.world.player.prev_cell
+            # print("Avail moves: ", available_moves)
+            # print(f"Ghost loc: {x, y}, player loc: {px, py} - GhostMode: {ghost.mode}")
+            danger_zone = set(danger_cells((x, y), session.world.player.cell))
+            safe_moves = [d for d in available_moves
+                          if d.apply((x, y)) not in danger_zone]
+            # print(f"danger zone: {danger_zone}\nsafe_moves: {safe_moves}")
+            if safe_moves:
+                available_moves = safe_moves
+
+            """
+            for zone in danger_zone:
+                for danger in dangers:
+                    print("Danger?? ", danger, danger == zone)
+            """
+            #print("BEFORE available moves: ", available_moves)
+            #available_moves = list(set(available_moves) - set(danger_zone))
+            #print("AFTER available moves: ", available_moves)
+            """
+                for ele in range(val):
+                    danger_zone = [direction for direction in Direction
+                                   if grid.can_move(ele - x, y, direction)]
+                    print("danger_zone: ", danger_zone)
+                print("BEFORE available: ", available_moves)
+                print("AFTER available: ", available_moves)
+            """
+
         if available_moves:
             ghost.direction = choice(available_moves)
             ghost.cell = ghost.direction.apply(ghost.cell)
