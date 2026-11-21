@@ -4,7 +4,7 @@ from high_scores import HiscoresEngine
 
 """
 Run with
-uv run pytest testing/save_and_sort_hiscores.py -v -s
+uv run pytest testing/hiscores/save_and_sort_hiscores.py -v -s
 to show individual tests (-v) and output (-s)
 """
 

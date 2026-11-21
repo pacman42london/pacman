@@ -5,7 +5,7 @@ import pygame
 
 """
 Run with
-uv run pytest testing/view_hiscores.py -v -s
+uv run pytest testing/hiscores/test_enter_high_scores.py -v -s
 to show individual tests (-v) and output (-s)
 """
 
@@ -13,6 +13,7 @@ to show individual tests (-v) and output (-s)
 @pytest.fixture
 def engine() -> HiscoresEngine:
     hse = HiscoresEngine("hiscores_test.json")
+    hse.parse_hiscores_file()
     hse.enter_new_score(500)
     return hse
 
@@ -37,10 +38,18 @@ def engine() -> HiscoresEngine:
          [pygame.event.Event(pygame.KEYDOWN, key=pygame.K_SPACE,
                              unicode=" ")], "play",
          HiscoresState.ENTER_SCORE),
-        ("play",
+        ("play1",
          [pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN,
-                             unicode="")], "play",
+                             unicode="")], "play1",
          HiscoresState.VIEW_HISCORES),
+        ("play2",
+         [pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN,
+                             unicode="")], "play2",
+         HiscoresState.VIEW_HISCORES),
+        ("",
+         [pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN,
+                             unicode="")], "",
+         HiscoresState.ENTER_SCORE),
         ("play",
          [pygame.event.Event(pygame.KEYDOWN, key=pygame.K_ESCAPE, unicode="")],
          "play", HiscoresState.CONFIRM_RETURN),

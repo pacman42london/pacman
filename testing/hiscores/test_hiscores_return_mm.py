@@ -5,7 +5,7 @@ import pygame
 
 """
 Run with
-uv run pytest testing/test_hiscores_return_mm.py -v -s
+uv run pytest testing/hiscores/test_hiscores_return_mm.py -v -s
 to show individual tests (-v) and output (-s)
 """
 
