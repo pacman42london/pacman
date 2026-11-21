@@ -16,6 +16,9 @@ class HiscoresRenderer:
         self.y_centre = self.screen_height / 2
         self.dark_mode = dark_mode
         self.entry_font = pygame.font.SysFont(None, 100)
+        self.title_font = pygame.font.SysFont(None, 80)
+        self.subtitle_font = pygame.font.SysFont(None, 60)
+        self.score_font = pygame.font.SysFont(None, 40)
         self.border_size = 100
         self.background_colour = "black"
         self.text_colour = "yellow"
@@ -43,8 +46,41 @@ class HiscoresRenderer:
 
         pygame.display.flip()
 
-    def render_leaderboard(self, leaderboard: list[str]) -> None:
-        print(leaderboard)
+    def render_leaderboard(self, leaderboard: list[dict[str, str | int]],
+                           page: int) -> None:
+
+        self.screen.fill(self.background_colour)
+
+        x_title = self.x_centre
+        y_title = 0.5 * self.border_size
+        title_text = self.title_font.render("HISCORES", True,
+                                            self.text_colour)
+        title_rect = title_text.get_rect(center=(x_title, y_title))
+        pygame.draw.rect(self.screen, self.background_colour, title_rect)
+        self.screen.blit(title_text, title_rect)
+
+        x_subtitle = self.x_centre
+        y_subtitle = 1.5 * self.border_size
+        subtitle_text = self.subtitle_font.render("RANK   NAME   SCORE",
+                                                  True, self.text_colour)
+        subtitle_rect = subtitle_text.get_rect(center=(x_subtitle, y_subtitle))
+        pygame.draw.rect(self.screen, self.background_colour, subtitle_rect)
+        self.screen.blit(subtitle_text, subtitle_rect)
+
+        start = (page - 1) * 10 + 1
+        for i, entry in enumerate(leaderboard[(page - 1) * 10: page * 10]):
+            x_score = self.x_centre
+            y_score = 2 * self.border_size + (i * self.border_size / 2)
+            score_text = self.score_font.render(str(start + i + 1) +
+                                                10 * " " +
+                                                str(entry["name"]) + 10 * " " +
+                                                str(entry["score"]), True,
+                                                self.text_colour)
+            score_rect = score_text.get_rect(center=(x_score, y_score))
+            pygame.draw.rect(self.screen, self.background_colour, score_rect)
+            self.screen.blit(score_text, score_rect)
+
+        pygame.display.flip()
 
     def render_confirm_return(self, position: int) -> None:
         print(position)
