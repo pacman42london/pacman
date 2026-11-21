@@ -216,10 +216,11 @@ class GameRenderer:
         self.draw_lives(session.lives)
         self.draw_timeout(session.world.time_left)
 
-    def draw_timeout(self, timeout: float) -> None:
+    def draw_timeout(self, t_out: float) -> None:
         x_screen = self.screen_width - 2.2 * self.border_size
         y_screen = self.screen_height - self.border_size / 2
-        score_text = self.hud_font.render("Time out: " + str(int(timeout)), True,
+        score_text = self.hud_font.render("Time out: " + str(int(t_out)),
+                                          True,
                                           self.pacman_colour)
         text_rect = score_text.get_rect(center=(x_screen, y_screen))
         pygame.draw.rect(self.screen, self.background_colour, text_rect)
