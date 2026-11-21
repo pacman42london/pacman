@@ -45,9 +45,12 @@ class Player(Character):
 class Ghost(Character):
     home: tuple[int, int] = (0, 0)
     mode: GhostMode = GhostMode.CHASE
-    respawn_time: float = 0.0
-    points_per_ghost: int = 50
+    respawn_time: float = 2.0
     exposed_time: float = 5.0
+    points_per_ghost: int = 50
+    respawn_at: float = 0
+    exposed_until: float = 0
+
 
 
 @dataclass
