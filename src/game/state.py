@@ -18,6 +18,7 @@ class GhostMode(Enum):
     CHASE = "chase"
     FRIGHTENED = "frightened"
     EATEN = "eaten"
+    EXPOSED = "exposed"
 
 
 @dataclass
@@ -46,6 +47,7 @@ class Ghost(Character):
     mode: GhostMode = GhostMode.CHASE
     respawn_time: float = 0.0
     points_per_ghost: int = 50
+    exposed_time: float = 5.0
 
 
 @dataclass
