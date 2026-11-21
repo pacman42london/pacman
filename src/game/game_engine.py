@@ -120,12 +120,17 @@ def handle_keystroke(session: Session, events: Any) -> None:
 def check_ghost_status(session: Session) -> None:
     player = session.world.player
     for ghost in session.world.ghosts:
+        if ghost.mode == GhostMode.EXPOSED:
+            if ghost.exposed_time <= time.time():
+                ghost.mode = GhostMode.CHASE
         if ghost.mode == GhostMode.EATEN:
             if ghost.respawn_time <= time.time():
                 ghost.mode = GhostMode.CHASE
             continue
         same_cell = ghost.cell == player.cell
-        if same_cell:
+        swapped = (ghost.cell == player.prev_cell
+                   and ghost.prev_cell == player.cell)
+        if (same_cell or swapped) and ghost.mode == GhostMode.EXPOSED:
             ghost.mode = GhostMode.EATEN
             ghost.cell = ghost.home
             ghost.prev_cell = ghost.home
@@ -151,6 +156,9 @@ def step_player(session: Session) -> None:
         elif player.cell in super_pacgums:
             super_pacgums.remove(player.cell)
             session.world.level_score += session.world.pt_per_s_pacgum
+            for ghost in session.world.ghosts:
+                ghost.mode = GhostMode.EXPOSED
+                ghost.exposed_time += time.time()
 
     player.wanted_direction = None
     check_ghost_status(session)
