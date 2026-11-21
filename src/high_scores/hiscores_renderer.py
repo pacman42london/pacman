@@ -72,7 +72,7 @@ class HiscoresRenderer:
         for i, entry in enumerate(leaderboard[(page - 1) * 10: page * 10]):
             x_score = self.x_centre
             y_score = 2 * self.border_size + (i * self.border_size / 2)
-            score_text = self.score_font.render(str(start + i + 1) +
+            score_text = self.score_font.render(str(start + i) +
                                                 10 * " " +
                                                 str(entry["name"]) + 10 * " " +
                                                 str(entry["score"]), True,

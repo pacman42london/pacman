@@ -14,6 +14,7 @@ class HiscoresController:
                  screen: pygame.Surface,
                  screen_dimensions: tuple[int, int]) -> None:
         self.hse = HiscoresEngine(hiscores_file)
+        self.hse.parse_hiscores_file()
         self.hsr = HiscoresRenderer(screen, screen_dimensions)
         self.state = HiscoresState.ENTER_SCORE
 

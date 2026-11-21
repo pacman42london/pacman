@@ -44,6 +44,7 @@ class ProgramController:
                                           self.screen_height))
                 state = self.gc.game_loop()
                 score = self.gc.session.score
+                print(score)
 
             elif state == ProgramState.HIGH_SCORES:
                 # run high scores controller

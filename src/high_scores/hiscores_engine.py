@@ -2,6 +2,13 @@ from .hiscores_states import HiscoresState, HiscoresReturnState
 import pygame
 import json
 from math import ceil
+from pydantic import BaseModel, ValidationError, Field, ConfigDict
+
+
+class HiscoreEntry(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    name: str = Field(min_length=1, max_length=5)
+    score: int = Field(ge=0)
 
 
 class HiscoresEngine:
@@ -28,7 +35,30 @@ class HiscoresEngine:
         Parse, show error page if invalid json/format, no file
         OK to be empty []
         """
-        self.hiscores = [{"name": "aaa", "score": 100}]
+        try:
+            print(self.file)
+            with open(self.file, "r") as f:
+                lines = f.read().split("\n")
+            no_comm = "\n".join(
+                    line for line in lines
+                    if not line.lstrip().startswith("#"))
+
+            hiscores_list = json.loads(no_comm)
+            self.hiscores = [HiscoreEntry.model_validate(entry).model_dump()
+                             for entry in hiscores_list]
+
+        except FileNotFoundError:
+            print(f"{self.file} not found. Proceeding with empty high scores.")
+
+        except json.JSONDecodeError:
+            print("JSON file is incorrectly formatted."
+                  " Proceeding with empty high scores.")
+
+        except ValidationError as e:
+            print("JSON high scores has incorrect keys or values.\n",
+                  e,
+                  "\nProceeding with empty high scores")
+
         self.pages = ceil(len(self.hiscores) / 10)
 
     def save_score(self, name: str, score: int) -> None:
