@@ -1,9 +1,10 @@
 from preprocessors import MazeGenerator, MazeAdapter, Config
 from .session import Grid, Direction
-from .state import Ghost, Player, World, Session, GameState
+from .state import Ghost, Player, World, Session, GameState, GhostMode
 import pygame
 from typing import Any
 from random import choice
+import time
 
 
 def nearest_target(grid: Grid,
@@ -116,6 +117,27 @@ def handle_keystroke(session: Session, events: Any) -> None:
             session.state = GameState.MENU
 
 
+def check_ghost_status(session: Session) -> None:
+    player = session.world.player
+    for ghost in session.world.ghosts:
+        if ghost.mode == GhostMode.EXPOSED:
+            if ghost.exposed_time <= time.time():
+                ghost.mode = GhostMode.CHASE
+        if ghost.mode == GhostMode.EATEN:
+            if ghost.respawn_time <= time.time():
+                ghost.mode = GhostMode.CHASE
+            continue
+        same_cell = ghost.cell == player.cell
+        swapped = (ghost.cell == player.prev_cell
+                   and ghost.prev_cell == player.cell)
+        if (same_cell or swapped) and ghost.mode == GhostMode.EXPOSED:
+            ghost.mode = GhostMode.EATEN
+            ghost.cell = ghost.home
+            ghost.prev_cell = ghost.home
+            session.world.level_score += ghost.points_per_ghost
+            ghost.respawn_time += time.time()
+
+
 def step_player(session: Session) -> None:
     player = session.world.player
     wanted = player.wanted_direction
@@ -134,13 +156,20 @@ def step_player(session: Session) -> None:
         elif player.cell in super_pacgums:
             super_pacgums.remove(player.cell)
             session.world.level_score += session.world.pt_per_s_pacgum
+            for ghost in session.world.ghosts:
+                ghost.mode = GhostMode.EXPOSED
+                ghost.exposed_time += time.time()
+
     player.wanted_direction = None
+    check_ghost_status(session)
 
 
 def step_ghost(session: Session) -> None:
     ghosts = session.world.ghosts
     grid = session.world.grid
     for ghost in ghosts:
+        if ghost.mode == GhostMode.EATEN:
+            continue
         x, y = ghost.cell
         ghost.prev_cell = ghost.cell
         available_moves = [direction for direction in Direction

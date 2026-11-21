@@ -1,6 +1,6 @@
 import pygame
 from preprocessors import Cell
-from .state import Player, Ghost, World, Session
+from .state import Player, Ghost, World, Session, GhostMode
 from .session import Direction
 import math
 import time
@@ -125,7 +125,10 @@ class GameRenderer:
         pygame.draw.circle(self.screen, self.draw_colour, centre, size)
 
     def draw_ghosts(self, ghosts: list[Ghost]) -> None:
-        for ghost, colour in zip(ghosts, ["red", "cyan", "orange", "pink"]):
+        for ghost, colour in zip(ghosts,
+                                 ["red", "cyan", "orange", "pink"]):
+            if ghost.mode == GhostMode.EATEN:
+                continue
             t = ghost.progress
             x = ghost.prev_cell[0] + (ghost.cell[0] - ghost.prev_cell[0]) * t
             y = ghost.prev_cell[1] + (ghost.cell[1] - ghost.prev_cell[1]) * t
