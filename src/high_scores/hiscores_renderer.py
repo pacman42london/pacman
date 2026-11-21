@@ -1,4 +1,5 @@
 import pygame
+from .hiscores_states import HiscoresReturnState
 
 
 class HiscoresRenderer:
@@ -82,5 +83,45 @@ class HiscoresRenderer:
 
         pygame.display.flip()
 
-    def render_confirm_return(self, position: int) -> None:
-        print(position)
+    def render_confirm_return(self, return_state: HiscoresReturnState) -> None:
+        self.screen.fill(self.background_colour)
+
+        x_q = self.x_centre
+        y_q = self.y_centre - self.border_size
+        q_text = self.subtitle_font.render(
+            "Are you sure you want to return to the main menu?",
+            True, self.text_colour)
+        q_rect = q_text.get_rect(center=(x_q, y_q))
+        pygame.draw.rect(self.screen, self.background_colour, q_rect)
+        self.screen.blit(q_text, q_rect)
+
+        if return_state == HiscoresReturnState.YES:
+            yes_text_colour = self.background_colour
+            yes_back_colour = self.text_colour
+            no_text_colour = self.text_colour
+            no_back_colour = self.background_colour
+        elif return_state == HiscoresReturnState.NO:
+            no_text_colour = self.background_colour
+            no_back_colour = self.text_colour
+            yes_text_colour = self.text_colour
+            yes_back_colour = self.background_colour
+
+        x_yes = self.x_centre - 2 * self.border_size
+        y_yes = self.y_centre + self.border_size
+        yes_text = self.subtitle_font.render(
+            "YES",
+            True, yes_text_colour)
+        yes_rect = yes_text.get_rect(center=(x_yes, y_yes))
+        pygame.draw.rect(self.screen, yes_back_colour, yes_rect)
+        self.screen.blit(yes_text, yes_rect)
+
+        x_no = self.x_centre + 2 * self.border_size
+        y_no = self.y_centre + self.border_size
+        no_text = self.subtitle_font.render(
+            "NO",
+            True, no_text_colour)
+        no_rect = no_text.get_rect(center=(x_no, y_no))
+        pygame.draw.rect(self.screen, no_back_colour, no_rect)
+        self.screen.blit(no_text, no_rect)
+
+        pygame.display.flip()
