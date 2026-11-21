@@ -23,7 +23,6 @@ class MenuLoop(Generic[S]):
     def run(self) -> Any:
         while True:
             for event in pygame.event.get():
-                print(event)
                 choice = move_through_menu(self.menu, event)
                 if choice is not None:
                     return self.actions[choice]
