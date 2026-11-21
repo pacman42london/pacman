@@ -39,16 +39,17 @@ class HiscoresEngine:
             "score": self.score})
 
         with open(self.file, "w") as f:
-            json.dump(self.hiscores, f)
+            json.dump(self.hiscores, f, indent=4)
 
     def handle_keystroke_enter(self, events: list[pygame.event.Event]
                                ) -> HiscoresState:
         if events and events[0].type == pygame.KEYDOWN:
             event = events[0]
-            if event.key == pygame.K_RETURN:
+            if event.key == pygame.K_RETURN and len(self.current_name) > 0:
                 self.save_score()
                 return HiscoresState.VIEW_HISCORES
             elif event.key == pygame.K_ESCAPE:
+                self.prev_state = HiscoresState.ENTER_SCORE
                 return HiscoresState.CONFIRM_RETURN
             elif event.key == pygame.K_BACKSPACE:
                 if len(self.current_name) > 0:
@@ -65,6 +66,7 @@ class HiscoresEngine:
         if events and events[0].type == pygame.KEYDOWN:
             event = events[0]
             if event.key == pygame.K_ESCAPE:
+                self.prev_state = HiscoresState.VIEW_HISCORES
                 return HiscoresState.CONFIRM_RETURN
             elif event.key == pygame.K_DOWN:
                 if self.curent_page < self.pages:
@@ -72,6 +74,7 @@ class HiscoresEngine:
             elif event.key == pygame.K_UP:
                 if self.curent_page > 1:
                     self.curent_page -= 1
+
         return HiscoresState.VIEW_HISCORES
 
     def handle_keystroke_return_to_mm(self,
