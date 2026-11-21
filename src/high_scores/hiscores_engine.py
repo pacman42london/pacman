@@ -1,4 +1,4 @@
-from .hiscores_states import HiscoresState
+from .hiscores_states import HiscoresState, HiscoresReturnState
 import pygame
 import json
 from math import ceil
@@ -12,6 +12,8 @@ class HiscoresEngine:
     """
     def __init__(self, hiscores_file: str) -> None:
         self.state = HiscoresState.ENTER_SCORE
+        self.return_state = HiscoresReturnState.YES
+        self.prev_state = HiscoresState.ENTER_SCORE
         self.file = hiscores_file
         self.hiscores: list[dict[str, str | int]] = []
         self.curent_page = 1
@@ -48,10 +50,14 @@ class HiscoresEngine:
                 return HiscoresState.VIEW_HISCORES
             elif event.key == pygame.K_ESCAPE:
                 return HiscoresState.CONFIRM_RETURN
+            elif event.key == pygame.K_BACKSPACE:
+                if len(self.current_name) > 0:
+                    self.current_name = self.current_name[:-1]
             else:
                 char = events[0].unicode
-                if char.isalnum():
+                if char.isalnum() and len(self.current_name) < 5:
                     self.current_name += char
+
         return HiscoresState.ENTER_SCORE
 
     def handle_keystroke_view(self, events: list[pygame.event.Event]
@@ -67,3 +73,23 @@ class HiscoresEngine:
                 if self.curent_page > 1:
                     self.curent_page -= 1
         return HiscoresState.VIEW_HISCORES
+
+    def handle_keystroke_return_to_mm(self,
+                                      events: list[pygame.event.Event]
+                                      ) -> HiscoresState:
+        if events and events[0].type == pygame.KEYDOWN:
+            event = events[0]
+            if event.key == pygame.K_RETURN:
+                if self.return_state == HiscoresReturnState.YES:
+                    return HiscoresState.RETURN_TO_MM
+                elif self.return_state == HiscoresReturnState.NO:
+                    self.return_state = HiscoresReturnState.YES
+                    return self.prev_state
+            elif (event.key == pygame.K_LEFT and
+                  self.return_state == HiscoresReturnState.NO):
+                self.return_state = HiscoresReturnState.YES
+            elif (event.key == pygame.K_RIGHT and
+                  self.return_state == HiscoresReturnState.YES):
+                self.return_state = HiscoresReturnState.NO
+
+        return HiscoresState.CONFIRM_RETURN
