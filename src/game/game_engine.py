@@ -173,7 +173,7 @@ def step_player(session: Session) -> None:
             pacgums.remove(player.cell)
             session.world.level_score += session.world.pt_per_pacgum
             if not bool(pacgums):
-            # print("pacgums set empty")
+                session.score += session.world.level_score
                 session.state = GameState.LEVEL_COMPLETE
         elif player.cell in super_pacgums:
             super_pacgums.remove(player.cell)
@@ -223,7 +223,8 @@ def step_ghost(session: Session) -> None:
             ghost.cell = ghost.direction.apply(ghost.cell)
     check_ghost_status(session)
 
-
+def update(session: Session) -> None:
+    print("bla")
 
 """
 if __name__ == "__main__":
