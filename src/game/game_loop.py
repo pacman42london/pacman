@@ -1,4 +1,4 @@
-from .game_engine import handle_keystroke, step_player, step_ghost
+from .game_engine import handle_keystroke, step_player, step_ghost, update
 from .game_renderer import GameRenderer
 from .state import Session, GameState
 import pygame
@@ -11,6 +11,15 @@ class GameLoop:
         self.gr = renderer
 
     def run(self) -> GameState:
+        session = self.session
+        clock = pygame.time.Clock()
+        while session.state == GameState.PLAYING:
+            dt = clock.tick(60) / 1000
+            handle_keystroke(session, pygame.event.get())
+            update(session, dt)
+            self.gr.render_game(session)
+        return session.state
+        """
         session = self.session
         world = session.world
         p_interval = world.player.move_interval
@@ -46,6 +55,7 @@ class GameLoop:
             if world.time_left < 0:
                 session.state = GameState.GAME_OVER
         return session.state
+        """
 
 
 """
