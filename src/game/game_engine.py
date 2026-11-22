@@ -186,6 +186,7 @@ def step_player(session: Session) -> None:
             for ghost in session.world.ghosts:
                 if ghost.mode != GhostMode.EATEN:
                     ghost.mode = GhostMode.EXPOSED
+                    ghost.move_interval /= 1.5
                     ghost.exposed_left = ghost.exposed_time
 
 
@@ -207,7 +208,7 @@ def danger_cells(g_loc, p_loc):
 
 
 def step_ghost(session: Session, ghost) -> None:
-    print(f"GHOST acc: {ghost.acc}, move_int {ghost.move_interval}")
+    # print(f"GHOST acc: {ghost.acc}, move_int {ghost.move_interval}")
     ghosts = session.world.ghosts
     grid = session.world.grid
     # for ghost in ghosts:
@@ -231,13 +232,14 @@ def step_ghost(session: Session, ghost) -> None:
 MAX_DT = 0.1
 def update(session: Session, dt: float) -> None:
     dt = min(dt, MAX_DT)
-    print("UPDATE dt: ", dt)
+    # print("UPDATE dt: ", dt)
     world = session.world
     world.time_left -= dt
     for ghost in world.ghosts:
         if ghost.mode == GhostMode.EXPOSED:
             ghost.exposed_left -= dt
             if ghost.exposed_left <=0:
+                ghost.move_interval *= 1.5
                 ghost.mode = GhostMode.CHASE
         elif ghost.mode == GhostMode.EATEN:
             ghost.respawn_left -= dt
