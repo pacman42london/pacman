@@ -4,7 +4,6 @@ from .state import Ghost, Player, World, Session, GameState, GhostMode
 import pygame
 from typing import Any
 from random import choice
-import time
 
 
 def nearest_target(grid: Grid,
@@ -90,12 +89,15 @@ def build_world(conf: "Config", level: int) -> World:
             level=lvl.level,
             level_score=0
             )
+
+
 KEY_TO_D = {
         pygame.K_LEFT: Direction.WEST,
         pygame.K_RIGHT: Direction.EAST,
         pygame.K_UP: Direction.NORTH,
         pygame.K_DOWN: Direction.SOUTH,
         }
+
 
 def handle_keystroke(session: Session, events: Any) -> None:
     for event in events:
@@ -115,7 +117,6 @@ def handle_keystroke(session: Session, events: Any) -> None:
             session.state = GameState.MENU
 
 
-
 def lose_life(session: Session) -> None:
     session.lives -= 1
     if session.lives <= 0:
@@ -127,6 +128,7 @@ def lose_life(session: Session) -> None:
     player.prev_cell = spawn
     player.acc = 0.0
     player.wanted_direction = None
+
 
 def check_ghost_status(session: Session) -> None:
     player = session.world.player
@@ -188,11 +190,9 @@ def step_player(session: Session) -> None:
                     ghost.mode = GhostMode.EXPOSED
                     ghost.move_interval /= 1.5
                     ghost.exposed_left = ghost.exposed_time
-
-
     player.wanted_direction = None
     check_ghost_status(session)
-    # print("STEP_PLAYER session.mode: ", session.state)
+
 
 def danger_cells(g_loc, p_loc):
     gx, gy = g_loc
@@ -206,14 +206,9 @@ def danger_cells(g_loc, p_loc):
     return []
 
 
-
 def step_ghost(session: Session, ghost) -> None:
     # print(f"GHOST acc: {ghost.acc}, move_int {ghost.move_interval}")
-    ghosts = session.world.ghosts
     grid = session.world.grid
-    # for ghost in ghosts:
-    # if ghost.mode == GhostMode.EATEN:
-    #    continue
     x, y = ghost.cell
     ghost.prev_cell = ghost.cell
     available_moves = [direction for direction in Direction
@@ -229,7 +224,10 @@ def step_ghost(session: Session, ghost) -> None:
         ghost.cell = ghost.direction.apply(ghost.cell)
     check_ghost_status(session)
 
+
 MAX_DT = 0.1
+
+
 def update(session: Session, dt: float) -> None:
     dt = min(dt, MAX_DT)
     # print("UPDATE dt: ", dt)
@@ -238,12 +236,12 @@ def update(session: Session, dt: float) -> None:
     for ghost in world.ghosts:
         if ghost.mode == GhostMode.EXPOSED:
             ghost.exposed_left -= dt
-            if ghost.exposed_left <=0:
+            if ghost.exposed_left <= 0:
                 ghost.move_interval *= 1.5
                 ghost.mode = GhostMode.CHASE
         elif ghost.mode == GhostMode.EATEN:
             ghost.respawn_left -= dt
-            if ghost.respawn_left <=0:
+            if ghost.respawn_left <= 0:
                 ghost.mode = GhostMode.CHASE
                 ghost.acc = 0.0
 
@@ -261,13 +259,3 @@ def update(session: Session, dt: float) -> None:
                and session.state == GameState.PLAYING):
             ghost.acc -= ghost.move_interval
             step_ghost(session, ghost)
-
-
-
-
-
-"""
-if __name__ == "__main__":
-    config = Parser().parse_config("config.json")
-    build_world(config, 2)
-"""

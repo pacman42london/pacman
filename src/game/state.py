@@ -48,9 +48,8 @@ class Ghost(Character):
     respawn_time: float = 2.0
     exposed_time: float = 5.0
     points_per_ghost: int = 50
-    respawn_at: float = 0
-    exposed_until: float = 0
-
+    respawn_left: float = 0
+    exposed_left: float = 0
 
 
 @dataclass

@@ -31,12 +31,9 @@ class GameController:
         self.gr.setup_maze(self.session.world)
         self.m_options: dict[Enum, GameState | ProgramState] = {
                 GameMenu.RESUME: GameState.PLAYING,
-                # GameMenu.SETTINGS: GameState.SETTINGS,
                 GameMenu.BACK_TO_MENU: ProgramState.MAIN_MENU,
                 GameMenu.QUIT_GAME: GameState.QUIT,
             }
-        # self.gr.level_complete()
-        # self.gr.countdown_game(session)
 
     def load_level(self, level: int) -> None:
         self.level = level
@@ -68,14 +65,3 @@ class GameController:
                 self.load_level(self.level+1)
                 continue
             return ProgramState.MAIN_MENU
-
-
-"""
-if __name__ == "__main__":
-    pygame.init()
-    size = (1200, 750)
-    screen = pygame.display.set_mode(size)
-    gc = GameController("../config.json", screen, size)
-    print(gc.game_loop())
-    pygame.quit()
-"""
