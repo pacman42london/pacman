@@ -131,12 +131,16 @@ def lose_life(session: Session) -> None:
 def check_ghost_status(session: Session) -> None:
     player = session.world.player
     for ghost in session.world.ghosts:
+        """
         if ghost.mode == GhostMode.EXPOSED:
             if ghost.exposed_until <= time.time():
                 ghost.mode = GhostMode.CHASE
         if ghost.mode == GhostMode.EATEN:
             if ghost.respawn_at <= time.time():
                 ghost.mode = GhostMode.CHASE
+            continue
+        """
+        if ghost.mode == GhostMode.EATEN:
             continue
         same_cell = ghost.cell == player.cell
         swapped = (ghost.cell == player.prev_cell
@@ -149,7 +153,7 @@ def check_ghost_status(session: Session) -> None:
             ghost.cell = ghost.home
             ghost.prev_cell = ghost.home
             session.world.level_score += ghost.points_per_ghost
-            ghost.respawn_at = ghost.respawn_time + time.time()
+            ghost.respawn_left = ghost.respawn_time
         elif ghost.mode == GhostMode.CHASE:
             lose_life(session)
             return
@@ -182,7 +186,7 @@ def step_player(session: Session) -> None:
             for ghost in session.world.ghosts:
                 if ghost.mode != GhostMode.EATEN:
                     ghost.mode = GhostMode.EXPOSED
-                    ghost.exposed_until = ghost.exposed_time + time.time()
+                    ghost.exposed_left = ghost.exposed_time
 
 
     player.wanted_direction = None
@@ -202,29 +206,63 @@ def danger_cells(g_loc, p_loc):
 
 
 
-def step_ghost(session: Session) -> None:
+def step_ghost(session: Session, ghost) -> None:
+    print(f"GHOST acc: {ghost.acc}, move_int {ghost.move_interval}")
     ghosts = session.world.ghosts
     grid = session.world.grid
-    for ghost in ghosts:
-        if ghost.mode == GhostMode.EATEN:
-            continue
-        x, y = ghost.cell
-        ghost.prev_cell = ghost.cell
-        available_moves = [direction for direction in Direction
-                           if grid.can_move(x, y, direction)]
-        if ghost.mode == GhostMode.EXPOSED:
-            danger_zone = set(danger_cells((x, y), session.world.player.cell))
-            safe_moves = [d for d in available_moves
-                          if d.apply((x, y)) not in danger_zone]
-            if safe_moves:
-                available_moves = safe_moves
-        if available_moves:
-            ghost.direction = choice(available_moves)
-            ghost.cell = ghost.direction.apply(ghost.cell)
+    # for ghost in ghosts:
+    # if ghost.mode == GhostMode.EATEN:
+    #    continue
+    x, y = ghost.cell
+    ghost.prev_cell = ghost.cell
+    available_moves = [direction for direction in Direction
+                       if grid.can_move(x, y, direction)]
+    if ghost.mode == GhostMode.EXPOSED:
+        danger_zone = set(danger_cells((x, y), session.world.player.cell))
+        safe_moves = [d for d in available_moves
+                      if d.apply((x, y)) not in danger_zone]
+        if safe_moves:
+            available_moves = safe_moves
+    if available_moves:
+        ghost.direction = choice(available_moves)
+        ghost.cell = ghost.direction.apply(ghost.cell)
     check_ghost_status(session)
 
-def update(session: Session) -> None:
-    print("bla")
+MAX_DT = 0.1
+def update(session: Session, dt: float) -> None:
+    dt = min(dt, MAX_DT)
+    print("UPDATE dt: ", dt)
+    world = session.world
+    world.time_left -= dt
+    for ghost in world.ghosts:
+        if ghost.mode == GhostMode.EXPOSED:
+            ghost.exposed_left -= dt
+            if ghost.exposed_left <=0:
+                ghost.mode = GhostMode.CHASE
+        elif ghost.mode == GhostMode.EATEN:
+            ghost.respawn_left -= dt
+            if ghost.respawn_left <=0:
+                ghost.mode = GhostMode.CHASE
+                ghost.acc = 0.0
+
+    player = world.player
+    player.acc += dt
+    while (player.acc >= player.move_interval
+           and session.state == GameState.PLAYING):
+        player.acc -= player.move_interval
+        step_player(session)
+    for ghost in world.ghosts:
+        if ghost.mode == GhostMode.EATEN:
+            continue
+        ghost.acc += dt
+        while (ghost.acc >= ghost.move_interval
+               and session.state == GameState.PLAYING):
+            ghost.acc -= ghost.move_interval
+            step_ghost(session, ghost)
+
+
+
+
 
 """
 if __name__ == "__main__":
