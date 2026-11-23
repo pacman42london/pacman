@@ -54,12 +54,14 @@ class Level(StrictModel):
     @field_validator("*", mode='wrap')
     def default_if_invalid(cls,
                            v: int | list[Ghost],
-                           handler: ValidatorFunctionWrapHandler
+                           handler: ValidatorFunctionWrapHandler,
+                           info: ValidationInfo
                            ) -> Any:
         try:
             return handler(v)
-        except ValidationError as e:
-            print("LEVEL class default if invalid: ", e)
+        except ValidationError:
+            print(f"Invalid level {info.data.get("level", "?")}."
+                  "Using default level.")
             raise PydanticUseDefault() from None
 
 
@@ -72,12 +74,16 @@ class Config(StrictModel):
     @field_validator("*", mode='wrap')
     def default_if_invalid(cls,
                            v: int | list[Ghost],
-                           handler: ValidatorFunctionWrapHandler
+                           handler: ValidatorFunctionWrapHandler,
+                           info: ValidationInfo
                            ) -> Any:
         try:
             return handler(v)
         except ValidationError as e:
-            print("CONFIG class : ", e)
+            for err in e.errors():
+                print(f"Config.{info.field_name} - "
+                      f"{err['msg']} (got {err['input']})."
+                      f"\nUsing default value.")
             raise PydanticUseDefault() from None
 
     @classmethod
