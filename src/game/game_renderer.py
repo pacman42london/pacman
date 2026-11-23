@@ -1,7 +1,6 @@
 import pygame
 from preprocessors import Cell
-from .state import Player, Ghost, World, Session, GhostMode
-from .session import Direction
+from .game_utils import (Player, Ghost, World, Session, GhostMode, Direction)
 import math
 import time
 

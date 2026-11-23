@@ -1,6 +1,6 @@
 from preprocessors import MazeGenerator, MazeAdapter, Config
-from .session import Grid, Direction
-from .state import Ghost, Player, World, Session, GameState, GhostMode
+from .game_utils import (Grid, Direction, Ghost, Player, World,
+                         Session, GameState, GhostMode, KEY_TO_D, MAX_DT)
 import pygame
 from typing import Any
 from random import choice
@@ -91,14 +91,6 @@ def build_world(conf: "Config", level: int) -> World:
             )
 
 
-KEY_TO_D = {
-        pygame.K_LEFT: Direction.WEST,
-        pygame.K_RIGHT: Direction.EAST,
-        pygame.K_UP: Direction.NORTH,
-        pygame.K_DOWN: Direction.SOUTH,
-        }
-
-
 def handle_keystroke(session: Session, events: Any) -> None:
     for event in events:
         if event.type != pygame.KEYDOWN:
@@ -133,15 +125,6 @@ def lose_life(session: Session) -> None:
 def check_ghost_status(session: Session) -> None:
     player = session.world.player
     for ghost in session.world.ghosts:
-        """
-        if ghost.mode == GhostMode.EXPOSED:
-            if ghost.exposed_until <= time.time():
-                ghost.mode = GhostMode.CHASE
-        if ghost.mode == GhostMode.EATEN:
-            if ghost.respawn_at <= time.time():
-                ghost.mode = GhostMode.CHASE
-            continue
-        """
         if ghost.mode == GhostMode.EATEN:
             continue
         same_cell = ghost.cell == player.cell
@@ -188,7 +171,7 @@ def step_player(session: Session) -> None:
             for ghost in session.world.ghosts:
                 if ghost.mode != GhostMode.EATEN:
                     ghost.mode = GhostMode.EXPOSED
-                    ghost.move_interval /= 1.5
+                    ghost.move_interval *= 1.5
                     ghost.exposed_left = ghost.exposed_time
     player.wanted_direction = None
     check_ghost_status(session)
@@ -225,19 +208,16 @@ def step_ghost(session: Session, ghost) -> None:
     check_ghost_status(session)
 
 
-MAX_DT = 0.1
-
-
 def update(session: Session, dt: float) -> None:
     dt = min(dt, MAX_DT)
     # print("UPDATE dt: ", dt)
     world = session.world
     world.time_left -= dt
-    for ghost in world.ghosts:
+    for idx, ghost in enumerate(session.world.ghosts):
         if ghost.mode == GhostMode.EXPOSED:
             ghost.exposed_left -= dt
             if ghost.exposed_left <= 0:
-                ghost.move_interval *= 1.5
+                ghost.move_interval /= 1.5
                 ghost.mode = GhostMode.CHASE
         elif ghost.mode == GhostMode.EATEN:
             ghost.respawn_left -= dt

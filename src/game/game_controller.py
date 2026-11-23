@@ -1,7 +1,7 @@
 from preprocessors import Parser
 from .game_loop import GameLoop
 from .game_renderer import GameRenderer
-from .state import GameState, Session
+from .game_utils import GameState, Session
 from .game_engine import build_world
 from menu import MenuRenderer, MenuLoop, GameMenu
 from shared_utils import ProgramState

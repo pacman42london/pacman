@@ -1,6 +1,6 @@
 from .game_engine import handle_keystroke, update
 from .game_renderer import GameRenderer
-from .state import Session, GameState
+from .game_utils import Session, GameState
 import pygame
 
 

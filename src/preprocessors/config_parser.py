@@ -25,13 +25,13 @@ class Level(StrictModel):
     ghosts: list[Ghost] = Field(
             default_factory=lambda: [
                 Ghost(ghost_type="basic", points_per_ghost=150,
-                      respawn_time=20.0)
+                      respawn_time=5.0)
                 for _ in range(4)])
 
     @staticmethod
     def default_ghost() -> Ghost:
         return Ghost(ghost_type="basic", points_per_ghost=150,
-                     respawn_time=20.0)
+                     respawn_time=5.0)
 
     @field_validator("ghosts", mode="before")
     def fix_invalid_ghosts(cls, v: Any) -> Any:
