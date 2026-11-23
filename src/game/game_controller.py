@@ -1,8 +1,7 @@
 from preprocessors import Parser
-from .game_loop import GameLoop
 from .game_renderer import GameRenderer
 from .game_utils import GameState, Session
-from .game_engine import build_world
+from .game_engine import build_world, handle_keystroke, update
 from menu import MenuRenderer, MenuLoop, GameMenu
 from shared_utils import ProgramState
 from enum import Enum
@@ -26,7 +25,6 @@ class GameController:
 
         self.gr = GameRenderer(screen, screen_dimensions)
         self.mr = MenuRenderer(screen, screen_dimensions)
-        self.loop = GameLoop(self.session, self.gr)
         self.level = 1
         self.gr.setup_maze(self.session.world)
         self.m_options: dict[Enum, GameState | ProgramState] = {
@@ -42,10 +40,20 @@ class GameController:
         self.gr.setup_maze(self.session.world)
         self.gr.countdown_game(self.session)
 
+    def run(self) -> GameState:
+        session = self.session
+        clock = pygame.time.Clock()
+        while session.state == GameState.PLAYING:
+            dt = clock.tick(60) / 1000
+            handle_keystroke(session, pygame.event.get())
+            update(session, dt)
+            self.gr.render_game(session)
+        return session.state
+
     def game_loop(self) -> ProgramState:
         self.gr.countdown_game(self.session)
         while True:
-            state = self.loop.run()
+            state = self.run()
             if state == GameState.QUIT:
                 return ProgramState.QUIT
             if state == GameState.MENU:
