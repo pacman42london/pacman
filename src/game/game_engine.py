@@ -90,7 +90,7 @@ def build_world(conf: "Config", level: int) -> World:
             )
 
 
-def handle_keystroke(session: Session, events: Any) -> None:
+def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
     for event in events:
         if event.type != pygame.KEYDOWN:
             continue
