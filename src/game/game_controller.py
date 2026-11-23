@@ -55,7 +55,7 @@ class GameController:
         while True:
             state = self.run()
             if state == GameState.QUIT:
-                return ProgramState.QUIT
+                return ProgramState.HIGH_SCORES
             if state == GameState.MENU:
                 self.session.state = MenuLoop[GameState](self.mr,
                                                          self.m_options).run()

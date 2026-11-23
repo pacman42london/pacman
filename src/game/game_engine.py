@@ -2,7 +2,6 @@ from preprocessors import MazeGenerator, MazeAdapter, Config
 from .game_utils import (Grid, Direction, Ghost, Player, World,
                          Session, GameState, GhostMode, KEY_TO_D, MAX_DT)
 import pygame
-from typing import Any
 from random import choice
 
 
