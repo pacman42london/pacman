@@ -2,7 +2,7 @@ import json
 from typing import Any
 from pydantic import (BaseModel, Field, ConfigDict,
                       field_validator, ValidatorFunctionWrapHandler,
-                      ValidationError)
+                      ValidationError, ValidationInfo)
 from pydantic_core import PydanticUseDefault
 
 
@@ -34,14 +34,20 @@ class Level(StrictModel):
                      respawn_time=5.0)
 
     @field_validator("ghosts", mode="before")
-    def fix_invalid_ghosts(cls, v: Any) -> Any:
+    def fix_invalid_ghosts(cls, v: Any, info: ValidationInfo) -> Any:
         if not isinstance(v, list):
             return v
         fixed = []
         for i, ghost in enumerate(v):
             try:
                 fixed.append(Ghost.model_validate(ghost))
-            except ValidationError:
+            except ValidationError as e:
+                for err in e.errors():
+                    field = ".".join(str(p) for p in err["loc"])
+                    print(f"Level {info.data.get("level", "?")}: "
+                          f"ghosts[{i}].{field}: "
+                          f"{err['msg']} (got {err['input']})."
+                          f"\nUsing default ghost.")
                 fixed.append(cls.default_ghost())
         return fixed
 
@@ -52,7 +58,8 @@ class Level(StrictModel):
                            ) -> Any:
         try:
             return handler(v)
-        except ValidationError:
+        except ValidationError as e:
+            print("LEVEL class default if invalid: ", e)
             raise PydanticUseDefault() from None
 
 
@@ -69,7 +76,8 @@ class Config(StrictModel):
                            ) -> Any:
         try:
             return handler(v)
-        except ValidationError:
+        except ValidationError as e:
+            print("CONFIG class : ", e)
             raise PydanticUseDefault() from None
 
     @classmethod
