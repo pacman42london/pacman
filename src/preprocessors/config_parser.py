@@ -2,7 +2,7 @@ import json
 from typing import Any
 from pydantic import (BaseModel, Field, ConfigDict,
                       field_validator, ValidatorFunctionWrapHandler,
-                      ValidationError)
+                      ValidationError, ValidationInfo)
 from pydantic_core import PydanticUseDefault
 
 
@@ -25,34 +25,43 @@ class Level(StrictModel):
     ghosts: list[Ghost] = Field(
             default_factory=lambda: [
                 Ghost(ghost_type="basic", points_per_ghost=150,
-                      respawn_time=20.0)
+                      respawn_time=5.0)
                 for _ in range(4)])
 
     @staticmethod
     def default_ghost() -> Ghost:
         return Ghost(ghost_type="basic", points_per_ghost=150,
-                     respawn_time=20.0)
+                     respawn_time=5.0)
 
     @field_validator("ghosts", mode="before")
-    def fix_invalid_ghosts(cls, v: Any) -> Any:
+    def fix_invalid_ghosts(cls, v: Any, info: ValidationInfo) -> Any:
         if not isinstance(v, list):
             return v
         fixed = []
         for i, ghost in enumerate(v):
             try:
                 fixed.append(Ghost.model_validate(ghost))
-            except ValidationError:
+            except ValidationError as e:
+                for err in e.errors():
+                    field = ".".join(str(p) for p in err["loc"])
+                    print(f"Level {info.data.get("level", "?")}: "
+                          f"ghosts[{i}].{field}: "
+                          f"{err['msg']} (got {err['input']})."
+                          f"\nUsing default ghost.")
                 fixed.append(cls.default_ghost())
         return fixed
 
     @field_validator("*", mode='wrap')
     def default_if_invalid(cls,
                            v: int | list[Ghost],
-                           handler: ValidatorFunctionWrapHandler
+                           handler: ValidatorFunctionWrapHandler,
+                           info: ValidationInfo
                            ) -> Any:
         try:
             return handler(v)
         except ValidationError:
+            print(f"Invalid level {info.data.get("level", "?")}."
+                  "Using default level.")
             raise PydanticUseDefault() from None
 
 
@@ -65,11 +74,16 @@ class Config(StrictModel):
     @field_validator("*", mode='wrap')
     def default_if_invalid(cls,
                            v: int | list[Ghost],
-                           handler: ValidatorFunctionWrapHandler
+                           handler: ValidatorFunctionWrapHandler,
+                           info: ValidationInfo
                            ) -> Any:
         try:
             return handler(v)
-        except ValidationError:
+        except ValidationError as e:
+            for err in e.errors():
+                print(f"Config.{info.field_name} - "
+                      f"{err['msg']} (got {err['input']})."
+                      f"\nUsing default value.")
             raise PydanticUseDefault() from None
 
     @classmethod

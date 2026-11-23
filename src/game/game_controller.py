@@ -1,8 +1,7 @@
 from preprocessors import Parser
-from .game_loop import GameLoop
 from .game_renderer import GameRenderer
-from .state import GameState, Session
-from .game_engine import build_world
+from .game_utils import GameState, Session
+from .game_engine import build_world, handle_keystroke, update
 from menu import MenuRenderer, MenuLoop, GameMenu
 from shared_utils import ProgramState
 from enum import Enum
@@ -26,17 +25,13 @@ class GameController:
 
         self.gr = GameRenderer(screen, screen_dimensions)
         self.mr = MenuRenderer(screen, screen_dimensions)
-        self.loop = GameLoop(self.session, self.gr)
         self.level = 1
         self.gr.setup_maze(self.session.world)
         self.m_options: dict[Enum, GameState | ProgramState] = {
                 GameMenu.RESUME: GameState.PLAYING,
-                # GameMenu.SETTINGS: GameState.SETTINGS,
                 GameMenu.BACK_TO_MENU: ProgramState.MAIN_MENU,
                 GameMenu.QUIT_GAME: GameState.QUIT,
             }
-        # self.gr.level_complete()
-        # self.gr.countdown_game(session)
 
     def load_level(self, level: int) -> None:
         self.level = level
@@ -45,10 +40,20 @@ class GameController:
         self.gr.setup_maze(self.session.world)
         self.gr.countdown_game(self.session)
 
+    def run(self) -> GameState:
+        session = self.session
+        clock = pygame.time.Clock()
+        while session.state == GameState.PLAYING:
+            dt = clock.tick(60) / 1000
+            handle_keystroke(session, pygame.event.get())
+            update(session, dt)
+            self.gr.render_game(session)
+        return session.state
+
     def game_loop(self) -> ProgramState:
         self.gr.countdown_game(self.session)
         while True:
-            state = self.loop.run()
+            state = self.run()
             if state == GameState.QUIT:
                 return ProgramState.HIGH_SCORES
             if state == GameState.MENU:
@@ -68,14 +73,3 @@ class GameController:
                 self.load_level(self.level+1)
                 continue
             return ProgramState.MAIN_MENU
-
-
-"""
-if __name__ == "__main__":
-    pygame.init()
-    size = (1200, 750)
-    screen = pygame.display.set_mode(size)
-    gc = GameController("../config.json", screen, size)
-    print(gc.game_loop())
-    pygame.quit()
-"""
