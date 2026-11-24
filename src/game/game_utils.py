@@ -59,6 +59,16 @@ class Grid:
         return not {Direction.NORTH: c.north, Direction.EAST: c.east,
                     Direction.SOUTH: c.south, Direction.WEST: c.west}[d]
 
+    def can_move_cheatmode(self, x: int, y: int, d: Direction) -> bool:
+        dx, dy = {
+                Direction.NORTH: (0, -1),
+                Direction.EAST: (1, 0),
+                Direction.SOUTH: (0, 1),
+                Direction.WEST: (-1, 0),
+                }[d]
+        nx, ny = dx+x, dy+y
+        return 0 <= nx < self.width and 0 <= ny <self.height
+
     def is_sealed(self, x: int, y: int) -> bool:
         c = self.maze.cells[y][x]
         return c.north and c.east and c.south and c.west

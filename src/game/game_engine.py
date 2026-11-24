@@ -155,7 +155,29 @@ def step_player(session: Session) -> None:
     super_pacgums = session.world.super_pacgums
 
     player.prev_cell = player.cell
-    if wanted is not None and grid.can_move(x, y, wanted):
+    if session.state == GameState.CHEAT_MODE and wanted is not None and grid.can_move_cheatmode(x, y, wanted):
+        player.direction = wanted
+        player.cell = player.direction.apply(player.cell)
+        if player.cell in pacgums:
+            pacgums.remove(player.cell)
+            session.world.level_score += session.world.pt_per_pacgum
+            if not bool(pacgums):
+                session.score += session.world.level_score
+                session.prev_state = session.state
+                session.state = GameState.LEVEL_COMPLETE
+        elif player.cell in super_pacgums:
+            super_pacgums.remove(player.cell)
+            session.world.level_score += session.world.pt_per_s_pacgum
+
+            for ghost in session.world.ghosts:
+                if ghost.mode != GhostMode.EATEN:
+                    ghost.mode = GhostMode.EXPOSED
+                    ghost.move_interval *= 1.5
+                    ghost.exposed_left = ghost.exposed_time
+
+    elif (session.state == GameState.PLAYING
+          and wanted is not None
+          and grid.can_move(x, y, wanted)):
         player.direction = wanted
         player.cell = player.direction.apply(player.cell)
         if player.cell in pacgums:
