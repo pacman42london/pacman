@@ -3,7 +3,7 @@ from .game_renderer import GameRenderer
 from .game_utils import GameState, Session
 from .game_engine import build_world, handle_keystroke, update
 from menu import MenuRenderer, MenuLoop, GameMenu
-from shared_utils import ProgramState
+from shared_utils import ProgramState, DisplayOptions
 from enum import Enum
 import pygame
 
@@ -17,14 +17,14 @@ class GameController:
     """
     def __init__(self, config_file: str,
                  screen: pygame.Surface,
-                 screen_dimensions: tuple[int, int]) -> None:
+                 display_options: DisplayOptions) -> None:
         self.config = Parser().parse_config(config_file)
         self.num_lvl = len(self.config.levels)
         self.session = Session(build_world(self.config, 1),
                                GameState.PLAYING)
 
-        self.gr = GameRenderer(screen, screen_dimensions)
-        self.mr = MenuRenderer(screen, screen_dimensions)
+        self.gr = GameRenderer(screen, display_options)
+        self.mr = MenuRenderer(screen, display_options)
         self.level = 1
         self.gr.setup_maze(self.session.world)
         self.m_options: dict[Enum, GameState | ProgramState] = {

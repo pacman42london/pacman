@@ -2,6 +2,7 @@ import pytest
 from high_scores import HiscoresRenderer
 import pygame
 import time
+from shared_utils import DisplayOptions
 
 
 """
@@ -17,7 +18,7 @@ def renderer() -> HiscoresRenderer:
     print("TETSTSTTESSUBNG")
     screen_dims = (1280, 720)
     screen = pygame.display.set_mode(screen_dims)
-    hsr = HiscoresRenderer(screen, screen_dims)
+    hsr = HiscoresRenderer(screen, DisplayOptions())
     return hsr
 
 
