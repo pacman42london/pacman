@@ -224,7 +224,7 @@ class GameRenderer:
 
         x_screen = disp_opt.screen_width - 2.2 * disp_opt.border_size
         y_screen = disp_opt.screen_height - disp_opt.border_size / 2
-        score_text = self.hud_font.render("Time remaining: " + str(int(t_out)),
+        score_text = self.hud_font.render("Time left: " + str(int(t_out)),
                                           True,
                                           disp_opt.pacman_colour)
         text_rect = score_text.get_rect(center=(x_screen, y_screen))
