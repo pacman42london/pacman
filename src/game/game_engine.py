@@ -91,13 +91,15 @@ def build_world(conf: "Config", level: int) -> World:
 
 
 def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
+    state = session.state
+    last_key_pressed = pygame.K_RIGHT
     for event in events:
         if event.type != pygame.KEYDOWN:
             continue
 
-        state = session.state
         if state == GameState.PLAYING and event.key in KEY_TO_D:
             session.world.player.wanted_direction = KEY_TO_D[event.key]
+            last_key_pressed = pygame.key.name(event.key)
         elif state == GameState.PLAYING and event.key == pygame.K_SPACE:
             session.state = GameState.PAUSED
         elif state == GameState.PAUSED and event.key == pygame.K_SPACE:
@@ -106,6 +108,15 @@ def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
             session.state = GameState.QUIT
         elif event.key == pygame.K_m:
             session.state = GameState.MENU
+
+    keys = pygame.key.get_pressed()
+    n_key_held = 0
+    for key in [pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT]:
+        if keys[key]:
+            session.world.player.wanted_direction = KEY_TO_D[key]
+            n_key_held += 1
+    if n_key_held > 1:
+        session.world.player.wanted_direction = last_key_pressed
 
 
 def lose_life(session: Session) -> None:
