@@ -126,9 +126,14 @@ class GameRenderer:
                            self.display_options.pacgum_colour, centre, size)
 
     def draw_ghosts(self, ghosts: list[Ghost]) -> None:
+        disp_opt = self.display_options
         for ghost, colour in zip(ghosts, self.display_options.ghost_colours):
             if ghost.mode == GhostMode.EATEN:
                 continue
+            eye_colour = disp_opt.ghost_eyes
+            if ghost.mode == GhostMode.EXPOSED:
+                colour = disp_opt.ghost_colour_scared
+                eye_colour = disp_opt.ghost_eyes_scared
             t = ghost.progress
             x = ghost.prev_cell[0] + (ghost.cell[0] - ghost.prev_cell[0]) * t
             y = ghost.prev_cell[1] + (ghost.cell[1] - ghost.prev_cell[1]) * t
@@ -164,7 +169,7 @@ class GameRenderer:
             for offset in [-x_offset - diff, x_offset - diff]:
                 centre = pygame.Vector2(x_screen + offset, y_screen - y_offset)
                 pygame.draw.circle(self.screen,
-                                   self.display_options.ghost_eyes,
+                                   eye_colour,
                                    centre, pupil_size)
 
     def draw_char(self, player: Player) -> None:

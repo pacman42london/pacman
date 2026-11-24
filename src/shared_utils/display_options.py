@@ -24,6 +24,8 @@ class DisplayOptions:
         (255, 165, 0),
         (255, 192, 203))
     ghost_eyes: RGB = (33, 33, 255)
+    ghost_colour_scared: RGB = (15, 76, 158)
+    ghost_eyes_scared: RGB = (210, 210, 210)
 
 
 DARK_THEME = DisplayOptions()
@@ -38,7 +40,9 @@ LIGHT_THEME = DisplayOptions(background_colour=(253, 251, 247),
                                             (219, 39, 119),
                                             (2, 132, 199),
                                             (234, 88, 12)),
-                             ghost_eyes=(15, 76, 158))
+                             ghost_eyes=(15, 76, 158),
+                             ghost_colour_scared=(15, 76, 158),
+                             ghost_eyes_scared=(210, 210, 210))
 
 GREYSCALE = DisplayOptions(background_colour=(190, 190, 190),
                            draw_colour=(45, 50, 60),
@@ -49,4 +53,6 @@ GREYSCALE = DisplayOptions(background_colour=(190, 190, 190),
                                           (85, 85, 90),
                                           (115, 115, 120),
                                           (145, 145, 150)),
-                           ghost_eyes=(0, 0, 0))
+                           ghost_eyes=(0, 0, 0),
+                           ghost_colour_scared=(0, 0, 0),
+                           ghost_eyes_scared=(210, 210, 210))
