@@ -7,6 +7,7 @@ class ProgramMenu(Enum):
     QUIT = "Quit"
     SETTINGS = "Settings"
 
+
 class SettingsMenu(Enum):
     CHEAT_MODE = "Cheat Mode"
     RETURN = "Return"

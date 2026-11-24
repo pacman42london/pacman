@@ -12,7 +12,7 @@ class GameState(Enum):
     GAME_OVER = "game_over"
     QUIT = "quit"
     LEVEL_COMPLETE = "level_complete"
-    BACK_TO_MAIN_MENU = "back_to_main_menu"
+    BACK_TO_MENU = "back_to_main_menu"
     CHEAT_MODE = "cheat_mode"
 
 
@@ -66,8 +66,8 @@ class Grid:
                 Direction.SOUTH: (0, 1),
                 Direction.WEST: (-1, 0),
                 }[d]
-        nx, ny = dx+x, dy+y
-        return 0 <= nx < self.width and 0 <= ny <self.height
+        nx, ny = dx + x, dy + y
+        return 0 <= nx < self.width and 0 <= ny < self.height
 
     def is_sealed(self, x: int, y: int) -> bool:
         c = self.maze.cells[y][x]
