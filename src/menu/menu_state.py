@@ -3,8 +3,8 @@ from typing import Sequence
 
 
 class ProgramMenu(Enum):
-    PLAY = "Play"
-    QUIT = "Quit"
+    PLAY = "START GAME"
+    QUIT = "QUIT"
 
 
 class GameMenu(Enum):

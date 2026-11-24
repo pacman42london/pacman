@@ -1,7 +1,10 @@
 from dataclasses import dataclass
+from pygame import font
 
 
 RGB = tuple[int, int, int]
+FONT_PATH = "PressStart2P-Regular.ttf"
+font.init()
 
 
 @dataclass(frozen=True)
@@ -13,6 +16,9 @@ class DisplayOptions:
     screen_height: int = 720
     border_size: int = 50
     hs_border_size: int = 100
+
+    menu_font: font.Font = font.Font(FONT_PATH, 60)
+
     background_colour: RGB = (24, 24, 28)
     draw_colour: RGB = (15, 76, 158)
     pacman_colour: RGB = (250, 250, 0)
