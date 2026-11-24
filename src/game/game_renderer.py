@@ -123,7 +123,7 @@ class GameRenderer:
             pellet_coords[0] + 0.5, pellet_coords[1] + 0.5)
         centre = pygame.Vector2(x_screen, y_screen)
         pygame.draw.circle(self.screen,
-                           self.display_options.draw_colour, centre, size)
+                           self.display_options.pacgum_colour, centre, size)
 
     def draw_ghosts(self, ghosts: list[Ghost]) -> None:
         for ghost, colour in zip(ghosts, self.display_options.ghost_colours):
@@ -163,7 +163,7 @@ class GameRenderer:
                 pygame.draw.circle(self.screen, 'white', centre, white_size)
             for offset in [-x_offset - diff, x_offset - diff]:
                 centre = pygame.Vector2(x_screen + offset, y_screen - y_offset)
-                pygame.draw.circle(self.screen, (45, 50, 60), centre,
+                pygame.draw.circle(self.screen, (15, 76, 158), centre,
                                    pupil_size)
 
     def draw_char(self, player: Player) -> None:
@@ -177,9 +177,6 @@ class GameRenderer:
         pygame.draw.circle(self.screen,
                            self.display_options.pacman_colour,
                            centre, char_r)
-        pygame.draw.circle(self.screen,
-                           self.display_options.outline_colour,
-                           centre, char_r, width=1)
 
         # defines pacman mouth opening and closing
         progress = max(x % 1, y % 1)
