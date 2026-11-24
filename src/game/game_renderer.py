@@ -164,7 +164,7 @@ class GameRenderer:
             for offset in [-x_offset - diff, x_offset - diff]:
                 centre = pygame.Vector2(x_screen + offset, y_screen - y_offset)
                 pygame.draw.circle(self.screen,
-                                   self.display_options.ghost_pupil_colour,
+                                   self.display_options.ghost_eyes,
                                    centre, pupil_size)
 
     def draw_char(self, player: Player) -> None:

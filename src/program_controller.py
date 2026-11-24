@@ -4,7 +4,7 @@ from shared_utils import ProgramState
 from high_scores import HiscoresController
 from enum import Enum
 import pygame
-from shared_utils import DisplayOptions
+from shared_utils import DisplayOptions, DARK_THEME
 
 
 class ProgramController:
@@ -12,7 +12,7 @@ class ProgramController:
     This will be where the main controller loop is.
     Depending on the state, launch corresponding controller
     """
-    def __init__(self, display_options: DisplayOptions = DisplayOptions()
+    def __init__(self, display_options: DisplayOptions = DARK_THEME
                  ) -> None:
         self.display_options = display_options
         pygame.init()
