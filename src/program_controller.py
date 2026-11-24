@@ -30,6 +30,7 @@ class ProgramController:
             }
         self.set_options: dict[Enum, ProgramState] = {
             SettingsMenu.CHEAT_MODE: ProgramState.CHEAT_MODE,
+            SettingsMenu.RETURN: ProgramState.MAIN_MENU,
             }
 
     def program_loop(self) -> None:

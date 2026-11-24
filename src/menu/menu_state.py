@@ -9,6 +9,7 @@ class ProgramMenu(Enum):
 
 class SettingsMenu(Enum):
     CHEAT_MODE = "Cheat Mode"
+    RETURN = "Return"
 
 
 class GameMenu(Enum):
