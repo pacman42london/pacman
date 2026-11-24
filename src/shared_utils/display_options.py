@@ -5,7 +5,7 @@ from dataclasses import dataclass
 class DisplayOptions:
     screen_width: int = 1280
     screen_height: int = 720
-    dark_mode: bool = False
+    dark_mode: bool = True
     border_size: int = 50
     hs_border_size: int = 100
 
@@ -23,7 +23,7 @@ class DisplayOptions:
 
     @property
     def text_colour(self) -> tuple[int, int, int]:
-        return (250, 250, 0) if self.dark_mode else (245, 158, 11)
+        return (240, 240, 240) if self.dark_mode else (245, 158, 11)
 
     @property
     def outline_colour(self) -> tuple[int, int, int]:
@@ -31,7 +31,7 @@ class DisplayOptions:
 
     @property
     def pacgum_colour(self) -> tuple[int, int, int]:
-        return (250, 250, 0) if self.dark_mode else (217, 119, 6)
+        return (205, 135, 120) if self.dark_mode else (217, 119, 6)
 
     @property
     def ghost_colours(self) -> list[tuple[int, int, int]]:
