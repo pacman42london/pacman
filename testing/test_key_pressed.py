@@ -16,19 +16,19 @@ while running:
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_UP:
                 print("UP pressed")
-                last_key_pressed = event.key
+                last_key_pressed = pygame.key.name(event.key)
                 continue
             if event.key == pygame.K_DOWN:
                 print("DOWN pressed")
-                last_key_pressed = event.key
+                last_key_pressed = pygame.key.name(event.key)
                 continue
             if event.key == pygame.K_LEFT:
                 print("LEFT pressed")
-                last_key_pressed = event.key
+                last_key_pressed = pygame.key.name(event.key)
                 continue
             if event.key == pygame.K_RIGHT:
                 print("RIGHT pressed")
-                last_key_pressed = event.key
+                last_key_pressed = pygame.key.name(event.key)
                 continue
 
     keys = pygame.key.get_pressed()
@@ -47,7 +47,7 @@ while running:
         n_key_held += 1
 
     if n_key_held > 1:
-        print(last_key_pressed)
+        print("Last key pressed: ", last_key_pressed)
 
     if keys[pygame.K_ESCAPE]:
         running = False
