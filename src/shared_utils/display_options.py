@@ -31,7 +31,7 @@ class DisplayOptions:
 
     @property
     def pacgum_colour(self) -> tuple[int, int, int]:
-        return (205, 135, 120) if self.dark_mode else (217, 119, 6)
+        return (180, 145, 65) if self.dark_mode else (217, 119, 6)
 
     @property
     def ghost_colours(self) -> list[tuple[int, int, int]]:
@@ -39,3 +39,7 @@ class DisplayOptions:
                 if self.dark_mode else
                 [(225, 29, 72), (219, 39, 119),
                  (2, 132, 199), (234, 88, 12)])
+
+    @property
+    def ghost_eyes(self) -> tuple[int, int, int]:
+        return (33, 33, 255) if self.dark_mode else (15, 76, 158)
