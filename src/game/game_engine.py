@@ -99,12 +99,16 @@ def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
         if state in (GameState.PLAYING, GameState.CHEAT_MODE) and event.key in KEY_TO_D:
             session.world.player.wanted_direction = KEY_TO_D[event.key]
         elif state in (GameState.PLAYING, GameState.CHEAT_MODE) and event.key == pygame.K_SPACE:
+            session.prev_state = state
+            print("SEssion state: ", state, session.prev_state)
             session.state = GameState.PAUSED
         elif state == GameState.PAUSED and event.key == pygame.K_SPACE:
-            session.state = GameState.PLAYING
+            print("SESSION prev state: ", session.prev_state)
+            session.state = session.prev_state
         elif event.key == pygame.K_ESCAPE:
             session.state = GameState.QUIT
         elif event.key == pygame.K_m:
+            session.prev_state = state
             session.state = GameState.MENU
         elif state == GameState.CHEAT_MODE and event.key == pygame.K_s:
             session.prev_state = state
@@ -159,47 +163,33 @@ def step_player(session: Session) -> None:
     super_pacgums = session.world.super_pacgums
 
     player.prev_cell = player.cell
-    if session.state == GameState.CHEAT_MODE and wanted is not None and grid.can_move_cheatmode(x, y, wanted):
+    if (session.state == GameState.CHEAT_MODE
+        and wanted is not None
+        and grid.can_move_cheatmode(x, y, wanted)):
         player.direction = wanted
         player.cell = player.direction.apply(player.cell)
-        if player.cell in pacgums:
-            pacgums.remove(player.cell)
-            session.world.level_score += session.world.pt_per_pacgum
-            if not bool(pacgums):
-                session.score += session.world.level_score
-                session.prev_state = session.state
-                session.state = GameState.LEVEL_COMPLETE
-        elif player.cell in super_pacgums:
-            super_pacgums.remove(player.cell)
-            session.world.level_score += session.world.pt_per_s_pacgum
-
-            for ghost in session.world.ghosts:
-                if ghost.mode != GhostMode.EATEN:
-                    ghost.mode = GhostMode.EXPOSED
-                    ghost.move_interval *= 1.5
-                    ghost.exposed_left = ghost.exposed_time
-
     elif (session.state == GameState.PLAYING
           and wanted is not None
           and grid.can_move(x, y, wanted)):
         player.direction = wanted
         player.cell = player.direction.apply(player.cell)
-        if player.cell in pacgums:
-            pacgums.remove(player.cell)
-            session.world.level_score += session.world.pt_per_pacgum
-            if not bool(pacgums):
-                session.score += session.world.level_score
-                session.prev_state = session.state
-                session.state = GameState.LEVEL_COMPLETE
-        elif player.cell in super_pacgums:
-            super_pacgums.remove(player.cell)
-            session.world.level_score += session.world.pt_per_s_pacgum
+    if player.cell in pacgums:
+        pacgums.remove(player.cell)
+        session.world.level_score += session.world.pt_per_pacgum
+        if not bool(pacgums):
+            session.score += session.world.level_score
+            session.prev_state = session.state
+            session.state = GameState.LEVEL_COMPLETE
+    elif player.cell in super_pacgums:
+        super_pacgums.remove(player.cell)
+        session.world.level_score += session.world.pt_per_s_pacgum
 
-            for ghost in session.world.ghosts:
-                if ghost.mode != GhostMode.EATEN:
-                    ghost.mode = GhostMode.EXPOSED
-                    ghost.move_interval *= 1.5
-                    ghost.exposed_left = ghost.exposed_time
+        for ghost in session.world.ghosts:
+            if ghost.mode != GhostMode.EATEN:
+                ghost.mode = GhostMode.EXPOSED
+                ghost.move_interval *= 1.5
+                ghost.exposed_left = ghost.exposed_time
+
     player.wanted_direction = None
     check_ghost_status(session)
 
