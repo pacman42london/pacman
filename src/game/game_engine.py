@@ -96,16 +96,24 @@ def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
             continue
 
         state = session.state
-        if state == GameState.PLAYING and event.key in KEY_TO_D:
+        if state in (GameState.PLAYING,
+                     GameState.CHEAT_MODE) and event.key in KEY_TO_D:
             session.world.player.wanted_direction = KEY_TO_D[event.key]
-        elif state == GameState.PLAYING and event.key == pygame.K_SPACE:
+        elif state in (GameState.PLAYING,
+                       GameState.CHEAT_MODE) and event.key == pygame.K_SPACE:
+            session.prev_state = state
             session.state = GameState.PAUSED
         elif state == GameState.PAUSED and event.key == pygame.K_SPACE:
-            session.state = GameState.PLAYING
+            session.state = session.prev_state
         elif event.key == pygame.K_ESCAPE:
             session.state = GameState.QUIT
         elif event.key == pygame.K_m:
+            session.prev_state = state
             session.state = GameState.MENU
+
+        elif state == GameState.CHEAT_MODE and event.key == pygame.K_s:
+            session.prev_state = state
+            session.state = GameState.LEVEL_COMPLETE
 
 
 def lose_life(session: Session) -> None:
@@ -138,7 +146,8 @@ def check_ghost_status(session: Session) -> None:
             ghost.prev_cell = ghost.home
             session.world.level_score += ghost.points_per_ghost
             ghost.respawn_left = ghost.respawn_time
-        elif ghost.mode == GhostMode.CHASE:
+        elif (ghost.mode == GhostMode.CHASE
+              and session.state != GameState.CHEAT_MODE):
             lose_life(session)
             return
 
@@ -154,24 +163,32 @@ def step_player(session: Session) -> None:
     super_pacgums = session.world.super_pacgums
 
     player.prev_cell = player.cell
-    if wanted is not None and grid.can_move(x, y, wanted):
+    if (session.state == GameState.CHEAT_MODE and wanted is not None
+            and grid.can_move_cheatmode(x, y, wanted)):
         player.direction = wanted
         player.cell = player.direction.apply(player.cell)
-        if player.cell in pacgums:
-            pacgums.remove(player.cell)
-            session.world.level_score += session.world.pt_per_pacgum
-            if not bool(pacgums):
-                session.score += session.world.level_score
-                session.state = GameState.LEVEL_COMPLETE
-        elif player.cell in super_pacgums:
-            super_pacgums.remove(player.cell)
-            session.world.level_score += session.world.pt_per_s_pacgum
+    elif (session.state == GameState.PLAYING
+          and wanted is not None
+          and grid.can_move(x, y, wanted)):
+        player.direction = wanted
+        player.cell = player.direction.apply(player.cell)
+    if player.cell in pacgums:
+        pacgums.remove(player.cell)
+        session.world.level_score += session.world.pt_per_pacgum
+        if not bool(pacgums):
+            session.score += session.world.level_score
+            session.prev_state = session.state
+            session.state = GameState.LEVEL_COMPLETE
+    elif player.cell in super_pacgums:
+        super_pacgums.remove(player.cell)
+        session.world.level_score += session.world.pt_per_s_pacgum
 
-            for ghost in session.world.ghosts:
-                if ghost.mode != GhostMode.EATEN:
-                    ghost.mode = GhostMode.EXPOSED
-                    ghost.move_interval *= 1.5
-                    ghost.exposed_left = ghost.exposed_time
+        for ghost in session.world.ghosts:
+            if ghost.mode != GhostMode.EATEN:
+                ghost.mode = GhostMode.EXPOSED
+                ghost.move_interval *= 1.5
+                ghost.exposed_left = ghost.exposed_time
+
     player.wanted_direction = None
     check_ghost_status(session)
 
@@ -189,7 +206,6 @@ def danger_cells(g_loc, p_loc):
 
 
 def step_ghost(session: Session, ghost) -> None:
-    # print(f"GHOST acc: {ghost.acc}, move_int {ghost.move_interval}")
     grid = session.world.grid
     x, y = ghost.cell
     ghost.prev_cell = ghost.cell
@@ -209,7 +225,6 @@ def step_ghost(session: Session, ghost) -> None:
 
 def update(session: Session, dt: float) -> None:
     dt = min(dt, MAX_DT)
-    # print("UPDATE dt: ", dt)
     world = session.world
     world.time_left -= dt
     for idx, ghost in enumerate(session.world.ghosts):
@@ -227,7 +242,8 @@ def update(session: Session, dt: float) -> None:
     player = world.player
     player.acc += dt
     while (player.acc >= player.move_interval
-           and session.state == GameState.PLAYING):
+           and session.state in (GameState.PLAYING,
+                                 GameState.CHEAT_MODE)):
         player.acc -= player.move_interval
         step_player(session)
     for ghost in world.ghosts:
@@ -235,6 +251,7 @@ def update(session: Session, dt: float) -> None:
             continue
         ghost.acc += dt
         while (ghost.acc >= ghost.move_interval
-               and session.state == GameState.PLAYING):
+               and session.state in (GameState.PLAYING,
+                                     GameState.CHEAT_MODE)):
             ghost.acc -= ghost.move_interval
             step_ghost(session, ghost)

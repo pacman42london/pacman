@@ -6,3 +6,5 @@ class ProgramState(Enum):
     GAME = "game"
     HIGH_SCORES = "high_scores"
     QUIT = "quit"
+    CHEAT_MODE = "cheat_mode"
+    SETTINGS = "settings"

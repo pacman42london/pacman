@@ -15,7 +15,7 @@
                 },
                 {
                 "ghost_type": "basic",
-                "points_per_ghost": "bla",
+                "points_per_ghost": 150,
                 "respawn_time": 5.0,
                 "exposed_time": 3.0
                 },
@@ -55,7 +55,7 @@
                 {
                 "ghost_type": "basic",
                 "points_per_ghost": 200,
-                "respawn_time": "true",
+                "respawn_time": 5.0,
                 "exposed_time": 3.0
                 },
                 {
@@ -67,7 +67,7 @@
             ]
         }
     ],
-    "lives": -2,
+    "lives": 3,
     "seed": 42,
     "level_max_time": 60
 }
