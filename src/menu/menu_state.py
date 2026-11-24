@@ -5,6 +5,10 @@ from typing import Sequence
 class ProgramMenu(Enum):
     PLAY = "Play"
     QUIT = "Quit"
+    SETTINGS = "Settings"
+
+class SettingsMenu(Enum):
+    CHEAT_MODE = "Cheat Mode"
 
 
 class GameMenu(Enum):

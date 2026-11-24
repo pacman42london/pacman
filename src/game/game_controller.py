@@ -17,11 +17,13 @@ class GameController:
     """
     def __init__(self, config_file: str,
                  screen: pygame.Surface,
-                 screen_dimensions: tuple[int, int]) -> None:
+                 screen_dimensions: tuple[int, int],
+                 mode) -> None:
         self.config = Parser().parse_config(config_file)
         self.num_lvl = len(self.config.levels)
+        self.mode = GameState.CHEAT_MODE if mode == ProgramState.CHEAT_MODE else GameState.PLAYING
         self.session = Session(build_world(self.config, 1),
-                               GameState.PLAYING)
+                               self.mode)
 
         self.gr = GameRenderer(screen, screen_dimensions)
         self.mr = MenuRenderer(screen, screen_dimensions)
@@ -52,6 +54,7 @@ class GameController:
 
     def game_loop(self) -> ProgramState:
         self.gr.countdown_game(self.session)
+        print("game/game_controller - in game_loop - Program.state: ", self.session.state)
         while True:
             state = self.run()
             if state == GameState.QUIT:

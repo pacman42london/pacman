@@ -13,6 +13,7 @@ class GameState(Enum):
     QUIT = "quit"
     LEVEL_COMPLETE = "level_complete"
     BACK_TO_MAIN_MENU = "back_to_main_menu"
+    CHEAT_MODE = "cheat_mode"
 
 
 class GhostMode(Enum):
