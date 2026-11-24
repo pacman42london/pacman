@@ -106,6 +106,10 @@ def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
             session.state = GameState.QUIT
         elif event.key == pygame.K_m:
             session.state = GameState.MENU
+        elif state == GameState.CHEAT_MODE and event.key == pygame.K_s:
+            session.prev_state = state
+            session.state = GameState.LEVEL_COMPLETE
+
 
 
 def lose_life(session: Session) -> None:
