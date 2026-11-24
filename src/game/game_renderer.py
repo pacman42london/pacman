@@ -126,8 +126,7 @@ class GameRenderer:
                            self.display_options.draw_colour, centre, size)
 
     def draw_ghosts(self, ghosts: list[Ghost]) -> None:
-        for ghost, colour in zip(ghosts,
-                                 ["red", "cyan", "orange", "pink"]):
+        for ghost, colour in zip(ghosts, self.display_options.ghost_colours):
             if ghost.mode == GhostMode.EATEN:
                 continue
             t = ghost.progress
@@ -173,11 +172,13 @@ class GameRenderer:
         char_r = self.char_size
 
         x_screen, y_screen = self.xy_to_screen(x + 0.5, y + 0.5)
-        # x_screen, y_screen = self.xy_to_screen(cell[0] + 0.5, cell[1] + 0.5)
         centre = pygame.Vector2(x_screen, y_screen)
         pygame.draw.circle(self.screen,
                            self.display_options.pacman_colour,
                            centre, char_r)
+        pygame.draw.circle(self.screen,
+                           self.display_options.outline_colour,
+                           centre, char_r, width=1)
 
         # defines pacman mouth opening and closing
         progress = max(x % 1, y % 1)
@@ -226,7 +227,7 @@ class GameRenderer:
         y_screen = disp_opt.screen_height - disp_opt.border_size / 2
         score_text = self.hud_font.render("Time left: " + str(int(t_out)),
                                           True,
-                                          disp_opt.pacman_colour)
+                                          disp_opt.text_colour)
         text_rect = score_text.get_rect(center=(x_screen, y_screen))
         pygame.draw.rect(self.screen,
                          disp_opt.background_colour, text_rect)
@@ -238,7 +239,7 @@ class GameRenderer:
         x_screen = 1.5 * disp_opt.border_size
         y_screen = disp_opt.border_size / 2
         score_text = self.hud_font.render("Score: " + str(score), True,
-                                          disp_opt.pacman_colour)
+                                          disp_opt.text_colour)
         text_rect = score_text.get_rect(center=(x_screen, y_screen))
         pygame.draw.rect(self.screen,
                          disp_opt.background_colour, text_rect)
@@ -249,7 +250,7 @@ class GameRenderer:
         x_screen = disp_opt.screen_width - 1.5 * disp_opt.border_size
         y_screen = disp_opt.border_size / 2
         level_text = self.hud_font.render("Level: " + str(level), True,
-                                          disp_opt.pacman_colour)
+                                          disp_opt.text_colour)
         text_rect = level_text.get_rect(center=(x_screen, y_screen))
         pygame.draw.rect(self.screen,
                          disp_opt.background_colour, text_rect)
@@ -261,7 +262,7 @@ class GameRenderer:
         y_screen = (disp_opt.screen_height -
                     disp_opt.border_size / 2)
         lives_text = self.hud_font.render("Lives: " + str(lives), True,
-                                          disp_opt.pacman_colour)
+                                          disp_opt.text_colour)
         text_rect = lives_text.get_rect(center=(x_screen, y_screen))
         pygame.draw.rect(self.screen,
                          disp_opt.background_colour, text_rect)
@@ -299,7 +300,8 @@ class GameRenderer:
             for f, a in zip(funcs_c[::-1], args_c[::-1]):
                 f(*a)
 
-            text = self.countdown_font.render(text, True, "yellow")
+            text = self.countdown_font.render(text, True,
+                                              disp_opt.text_colour)
             text_rect = text.get_rect(
                 center=(disp_opt.screen_width / 2,
                         disp_opt.screen_height / 2))
@@ -313,7 +315,8 @@ class GameRenderer:
     def game_over(self) -> None:
         disp_opt = self.display_options
 
-        text = self.game_over_font.render("GAME OVER", True, "yellow")
+        text = self.game_over_font.render("GAME OVER", True,
+                                          disp_opt.text_colour)
         text_rect = text.get_rect(
             center=(disp_opt.screen_width / 2,
                     disp_opt.screen_height / 2))
@@ -327,7 +330,7 @@ class GameRenderer:
         disp_opt = self.display_options
         self.font = pygame.font.SysFont(None, 180)
         text = self.font.render(f"LEVEL {self.world.level} COMPLETE",
-                                True, "yellow")
+                                True, disp_opt.text_colour)
         text_rect = text.get_rect(
             center=(disp_opt.screen_width / 2,
                     disp_opt.screen_height / 2))

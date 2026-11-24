@@ -14,7 +14,7 @@ class MenuRenderer():
                  display_options: DisplayOptions) -> None:
         self.screen = screen
         self.display_options = display_options
-        self.font = pygame.font.SysFont("courier", 40)
+        self.font = pygame.font.SysFont(None, 40)
 
     def render(self, menu: Menu) -> None:
         self.screen.fill(pygame.Color(self.display_options.background_colour))
