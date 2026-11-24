@@ -96,9 +96,9 @@ def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
             continue
 
         state = session.state
-        if state == GameState.PLAYING and event.key in KEY_TO_D:
+        if state in (GameState.PLAYING, GameState.CHEAT_MODE) and event.key in KEY_TO_D:
             session.world.player.wanted_direction = KEY_TO_D[event.key]
-        elif state == GameState.PLAYING and event.key == pygame.K_SPACE:
+        elif state in (GameState.PLAYING, GameState.CHEAT_MODE) and event.key == pygame.K_SPACE:
             session.state = GameState.PAUSED
         elif state == GameState.PAUSED and event.key == pygame.K_SPACE:
             session.state = GameState.PLAYING
@@ -138,7 +138,8 @@ def check_ghost_status(session: Session) -> None:
             ghost.prev_cell = ghost.home
             session.world.level_score += ghost.points_per_ghost
             ghost.respawn_left = ghost.respawn_time
-        elif ghost.mode == GhostMode.CHASE:
+        elif (ghost.mode == GhostMode.CHASE
+              and session.state != GameState.CHEAT_MODE):
             lose_life(session)
             return
 
@@ -162,6 +163,7 @@ def step_player(session: Session) -> None:
             session.world.level_score += session.world.pt_per_pacgum
             if not bool(pacgums):
                 session.score += session.world.level_score
+                session.prev_state = session.state
                 session.state = GameState.LEVEL_COMPLETE
         elif player.cell in super_pacgums:
             super_pacgums.remove(player.cell)
@@ -227,7 +229,8 @@ def update(session: Session, dt: float) -> None:
     player = world.player
     player.acc += dt
     while (player.acc >= player.move_interval
-           and session.state == GameState.PLAYING):
+           and session.state in (GameState.PLAYING,
+                                 GameState.CHEAT_MODE)):
         player.acc -= player.move_interval
         step_player(session)
     for ghost in world.ghosts:
@@ -235,6 +238,7 @@ def update(session: Session, dt: float) -> None:
             continue
         ghost.acc += dt
         while (ghost.acc >= ghost.move_interval
-               and session.state == GameState.PLAYING):
+               and session.state in (GameState.PLAYING,
+                                     GameState.CHEAT_MODE)):
             ghost.acc -= ghost.move_interval
             step_ghost(session, ghost)

@@ -125,6 +125,7 @@ class World:
 class Session:
     world: World
     state: GameState = GameState.MENU
+    prev_state: GameState = GameState.MENU
     score: int = 0
     lives: int = 3
     levels_completed: int = 0

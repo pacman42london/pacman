@@ -35,17 +35,19 @@ class GameController:
                 GameMenu.QUIT_GAME: GameState.QUIT,
             }
 
-    def load_level(self, level: int) -> None:
+    def load_level(self, level: int, state) -> None:
         self.level = level
         self.session.world = build_world(self.config, level)
-        self.session.state = GameState.PLAYING
+        self.session.state = state
+        print("\n\n in load level state passed: ", state)
         self.gr.setup_maze(self.session.world)
         self.gr.countdown_game(self.session)
 
     def run(self) -> GameState:
         session = self.session
         clock = pygame.time.Clock()
-        while session.state == GameState.PLAYING:
+        while session.state in (GameState.PLAYING,
+                                GameState.CHEAT_MODE):
             dt = clock.tick(60) / 1000
             handle_keystroke(session, pygame.event.get())
             update(session, dt)
@@ -57,6 +59,8 @@ class GameController:
         print("game/game_controller - in game_loop - Program.state: ", self.session.state)
         while True:
             state = self.run()
+            # if state == GameState.CHEAT_MODE:
+            #    print("CHEAT MODE!!!!")
             if state == GameState.QUIT:
                 return ProgramState.HIGH_SCORES
             if state == GameState.MENU:
@@ -73,6 +77,6 @@ class GameController:
                 if self.level == self.num_lvl:
                     # or highscores? animation?
                     return ProgramState.QUIT
-                self.load_level(self.level+1)
+                self.load_level(self.level+1, self.session.prev_state)
                 continue
             return ProgramState.MAIN_MENU
