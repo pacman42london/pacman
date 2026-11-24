@@ -33,4 +33,5 @@ class DisplayOptions:
     def ghost_colours(self) -> list[tuple[int, int, int]]:
         return ([(250, 0, 0), (0, 255, 255), (255, 165, 0), (255, 192, 203)]
                 if self.dark_mode else
-                [(45, 50, 60), (45, 50, 60), (45, 50, 60), 	(45, 50, 60)])
+                [(75, 75, 80), (105, 105, 110),
+                 (135, 135, 140), (165, 165, 170)])
