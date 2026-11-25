@@ -5,6 +5,7 @@ from typing import Sequence
 class ProgramMenu(Enum):
     PLAY = "Play"
     QUIT = "Quit"
+    HISCORES = "Highscores"
     SETTINGS = "Settings"
 
 

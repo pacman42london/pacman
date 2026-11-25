@@ -4,6 +4,7 @@ from .game_utils import GameState, Session
 from .game_engine import build_world, handle_keystroke, update
 from menu import MenuRenderer, MenuLoop, GameMenu
 from shared_utils import ProgramState, DisplayOptions
+from high_scores import HiscoresState
 from enum import Enum
 import pygame
 
@@ -78,7 +79,7 @@ class GameController:
             if state == GameState.LEVEL_COMPLETE:
                 self.gr.level_complete()
                 if self.level == self.num_lvl:
-                    return ProgramState.QUIT
+                    return ProgramState.HIGH_SCORES
                 self.load_level(self.level+1, self.session.prev_state)
                 continue
             return ProgramState.MAIN_MENU
