@@ -10,6 +10,13 @@ class ProgramMenu(Enum):
 
 class SettingsMenu(Enum):
     CHEAT_MODE = "Cheat Mode"
+    COLOUR_THEME = "Colour Theme"
+    RETURN = "Return"
+
+class ThemeMenu(Enum):
+    DARK_THEME = "Dark Theme"
+    LIGHT_THEME = "Light Theme"
+    GREYSCALE = "Greyscale Theme"
     RETURN = "Return"
 
 
