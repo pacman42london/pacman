@@ -37,9 +37,9 @@ class ProgramController:
             SettingsMenu.RETURN: ProgramState.MAIN_MENU,
             }
         self.theme_options: dict[Enum, ThemeState | ProgramState] = {
-            ThemeMenu.DARK_THEME: ThemeState.DARK_THEME,
-            ThemeMenu.LIGHT_THEME: ThemeState.LIGHT_THEME,
-            ThemeMenu.GREYSCALE: ThemeState.GREYSCALE,
+            ThemeMenu.DARK_THEME: DARK_THEME,
+            ThemeMenu.LIGHT_THEME: LIGHT_THEME,
+            ThemeMenu.GREYSCALE: GREYSCALE,
             ThemeMenu.RETURN: ProgramState.MAIN_MENU,
 
                 }
@@ -58,12 +58,7 @@ class ProgramController:
                         state = MenuLoop[ProgramState](self.mr,
                                                        self.theme_options).run()
                         while state != ProgramState.MAIN_MENU:
-                            if state == ThemeState.DARK_THEME:
-                                self.display_options = DARK_THEME
-                            elif state == ThemeState.LIGHT_THEME:
-                                self.display_options = LIGHT_THEME
-                            elif state == ThemeState.GREYSCALE:
-                                self.display_options = GREYSCALE
+                            self.display_options = state
                             self.mr = MenuRenderer(self.screen,
                                                self.display_options)
                             state = MenuLoop[ProgramState](self.mr,
