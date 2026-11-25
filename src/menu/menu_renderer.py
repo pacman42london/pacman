@@ -2,9 +2,6 @@ import pygame
 from .menu_state import Menu
 from shared_utils import DisplayOptions
 
-WHITE = (255, 255, 255)
-DARK = (100, 100, 100)
-
 
 class MenuRenderer():
     """
@@ -19,7 +16,8 @@ class MenuRenderer():
     def render(self, menu: Menu) -> None:
         self.screen.fill(pygame.Color(self.display_options.background_colour))
         for idx, field in enumerate(menu.fields):
-            colour = WHITE if idx == menu.selected else DARK
+            colour = (self.display_options.text_colour if idx == menu.selected
+                      else self.display_options.text_unselected_colour)
             text = self.font.render(field.value, True, colour)
             self.screen.blit(text, (335, 305 + idx * 80))
         pygame.display.flip()

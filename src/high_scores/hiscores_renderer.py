@@ -104,11 +104,11 @@ class HiscoresRenderer:
                          disp_opt.score_font, disp_opt.text_colour)
 
         if return_state == HiscoresReturnState.YES:
-            yes_text_colour = disp_opt.background_colour
-            no_text_colour = disp_opt.text_colour
-        elif return_state == HiscoresReturnState.NO:
-            no_text_colour = disp_opt.background_colour
             yes_text_colour = disp_opt.text_colour
+            no_text_colour = disp_opt.text_unselected_colour
+        elif return_state == HiscoresReturnState.NO:
+            no_text_colour = disp_opt.text_colour
+            yes_text_colour = disp_opt.text_unselected_colour
 
         self.render_text("YES",
                          (self.x_centre - 2 * disp_opt.hs_border_size,
