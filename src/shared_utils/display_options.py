@@ -14,10 +14,14 @@ class DisplayOptions:
     """
     screen_width: int = 1280
     screen_height: int = 720
+    min_dim: int = min(screen_width, screen_height)
     border_size: int = 50
-    hs_border_size: int = 100
+    hs_border_size: int = int(min_dim / 7)
 
-    menu_font: font.Font = font.Font(FONT_PATH, 60)
+    menu_font: font.Font = font.Font(FONT_PATH, int(min_dim / 12))
+    title_font: font.Font = font.Font(FONT_PATH, int(min_dim / 9))
+    announce_font: font.Font = font.Font(FONT_PATH, int(min_dim / 7))
+    score_font: font.Font = font.Font(FONT_PATH, int(min_dim / 18))
 
     background_colour: RGB = (24, 24, 28)
     draw_colour: RGB = (15, 76, 158)

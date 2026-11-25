@@ -14,7 +14,6 @@ class HiscoresRenderer:
         self.display_options = display_options
         self.x_centre = display_options.screen_width / 2
         self.y_centre = display_options.screen_height / 2
-        self.entry_font = pygame.font.SysFont(None, 100)
         self.title_font = pygame.font.SysFont(None, 80)
         self.subtitle_font = pygame.font.SysFont(None, 60)
         self.score_font = pygame.font.SysFont(None, 40)
@@ -25,19 +24,21 @@ class HiscoresRenderer:
         disp_opt = self.display_options
         self.screen.fill(disp_opt.background_colour)
 
-        x_score = self.x_centre - 2 * disp_opt.hs_border_size
+        x_score = 1.5 * disp_opt.hs_border_size
         y_score = self.y_centre - disp_opt.hs_border_size
-        score_text = self.entry_font.render("SCORE: " + str(score), True,
-                                            disp_opt.text_colour)
-        score_rect = score_text.get_rect(center=(x_score, y_score))
+        score_text = disp_opt.menu_font.render(
+            "SCORE: " + str(score), True,
+            disp_opt.text_colour)
+        score_rect = score_text.get_rect(midleft=(x_score, y_score))
         pygame.draw.rect(self.screen, disp_opt.background_colour, score_rect)
         self.screen.blit(score_text, score_rect)
 
-        x_name = self.x_centre - 2 * disp_opt.hs_border_size
+        x_name = 1.5 * disp_opt.hs_border_size
         y_name = self.y_centre + disp_opt.hs_border_size
-        name_text = self.entry_font.render("ENTER NAME: " + str(name), True,
-                                           disp_opt.text_colour)
-        name_rect = score_text.get_rect(center=(x_name, y_name))
+        name_text = disp_opt.menu_font.render(
+            "ENTER NAME: " + str(name), True,
+            disp_opt.text_colour)
+        name_rect = score_text.get_rect(midleft=(x_name, y_name))
         pygame.draw.rect(self.screen, disp_opt.background_colour, name_rect)
         self.screen.blit(name_text, name_rect)
 
@@ -52,35 +53,48 @@ class HiscoresRenderer:
 
         x_title = self.x_centre
         y_title = 0.5 * disp_opt.hs_border_size
-        title_text = self.title_font.render("HISCORES", True,
-                                            disp_opt.text_colour)
+        title_text = disp_opt.title_font.render("HISCORES", True,
+                                                disp_opt.text_colour)
         title_rect = title_text.get_rect(center=(x_title, y_title))
-        pygame.draw.rect(self.screen, disp_opt.background_colour, title_rect)
         self.screen.blit(title_text, title_rect)
 
-        x_subtitle = self.x_centre
+        x_rank = 1.5 * disp_opt.hs_border_size
         y_subtitle = 1.5 * disp_opt.hs_border_size
-        subtitle_text = self.subtitle_font.render("RANK   NAME   SCORE",
-                                                  True, disp_opt.text_colour)
-        subtitle_rect = subtitle_text.get_rect(center=(x_subtitle, y_subtitle))
-        pygame.draw.rect(self.screen,
-                         disp_opt.background_colour, subtitle_rect)
-        self.screen.blit(subtitle_text, subtitle_rect)
+        rank_text = disp_opt.menu_font.render("RANK",
+                                              False, disp_opt.text_colour)
+        rank_rect = rank_text.get_rect(center=(x_rank, y_subtitle))
+        self.screen.blit(rank_text, rank_rect)
+
+        x_name = self.x_centre
+        name_text = disp_opt.menu_font.render("NAME",
+                                              False, disp_opt.text_colour)
+        name_rect = name_text.get_rect(center=(x_name, y_subtitle))
+        self.screen.blit(name_text, name_rect)
+
+        x_score = disp_opt.screen_width - 1.5 * disp_opt.hs_border_size
+        score_text = disp_opt.menu_font.render("SCORE",
+                                               False, disp_opt.text_colour)
+        score_rect = score_text.get_rect(center=(x_score, y_subtitle))
+        self.screen.blit(score_text, score_rect)
 
         start = (page - 1) * 10 + 1
         for i, entry in enumerate(leaderboard[(page - 1) * 10: page * 10]):
-            x_score = self.x_centre
-            y_score = (2 * disp_opt.hs_border_size +
+            y_entry = (2 * disp_opt.hs_border_size +
                        (i * disp_opt.hs_border_size / 2))
-            score_text = self.score_font.render(str(start + i) +
-                                                10 * " " +
-                                                str(entry["name"]) + 10 * " " +
-                                                str(entry["score"]), True,
-                                                disp_opt.text_colour)
-            score_rect = score_text.get_rect(center=(x_score, y_score))
-            pygame.draw.rect(self.screen, disp_opt.background_colour,
-                             score_rect)
-            self.screen.blit(score_text, score_rect)
+            entry_text = disp_opt.score_font.render(str(start + i), False,
+                                                    disp_opt.text_colour)
+            entry_rect = entry_text.get_rect(center=(x_rank, y_entry))
+            self.screen.blit(entry_text, entry_rect)
+
+            entry_text = disp_opt.score_font.render(str(entry["name"]), False,
+                                                    disp_opt.text_colour)
+            entry_rect = entry_text.get_rect(center=(x_name, y_entry))
+            self.screen.blit(entry_text, entry_rect)
+
+            entry_text = disp_opt.score_font.render(str(entry["score"]), False,
+                                                    disp_opt.text_colour)
+            entry_rect = entry_text.get_rect(center=(x_score, y_entry))
+            self.screen.blit(entry_text, entry_rect)
 
         pygame.display.flip()
 
