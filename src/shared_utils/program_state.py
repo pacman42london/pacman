@@ -9,9 +9,3 @@ class ProgramState(Enum):
     CHEAT_MODE = "cheat_mode"
     SETTINGS = "settings"
     COLOUR_THEME = "colour_theme"
-
-
-class ThemeState(Enum):
-    DARK_THEME = "dark"
-    LIGHT_THEME = "light"
-    GREYSCALE = "greyscale"

@@ -29,9 +29,9 @@ class ProgramController:
         self.score = 0
         self.m_options: dict[Enum, ProgramState] = {
             ProgramMenu.PLAY: ProgramState.GAME,
-            ProgramMenu.QUIT: ProgramState.QUIT,
             ProgramMenu.HISCORES: ProgramState.HIGH_SCORES,
             ProgramMenu.SETTINGS: ProgramState.SETTINGS,
+            ProgramMenu.QUIT: ProgramState.QUIT,
             }
         self.set_options: dict[Enum, ProgramState] = {
             SettingsMenu.CHEAT_MODE: ProgramState.CHEAT_MODE,

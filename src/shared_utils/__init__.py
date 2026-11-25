@@ -1,6 +1,6 @@
-from .program_state import ProgramState, ThemeState
+from .program_state import ProgramState
 from .display_options import DisplayOptions, DARK_THEME, LIGHT_THEME, GREYSCALE
 
 
 __all__ = ["ProgramState", "DisplayOptions", "DARK_THEME",
-           "LIGHT_THEME", "GREYSCALE", "ThemeState"]
+           "LIGHT_THEME", "GREYSCALE"]
