@@ -4,6 +4,7 @@ from shared_utils import ProgramState
 from high_scores import HiscoresController
 from enum import Enum
 import pygame
+from shared_utils import DisplayOptions, DARK_THEME
 
 
 class ProgramController:
@@ -11,18 +12,17 @@ class ProgramController:
     This will be where the main controller loop is.
     Depending on the state, launch corresponding controller
     """
-    def __init__(self) -> None:
-        self.screen_width = 1280
-        self.screen_height = 720
+    def __init__(self, display_options: DisplayOptions = DARK_THEME
+                 ) -> None:
+        self.display_options = display_options
         pygame.init()
         self.screen = pygame.display.set_mode(
-            (self.screen_width, self.screen_height))
+            (self.display_options.screen_width,
+             self.display_options.screen_height))
         self.clock = pygame.time.Clock()
-        self.font = pygame.font.SysFont(None, 40)
         self.program_state = ProgramState.MAIN_MENU
         self.mr = MenuRenderer(self.screen,
-                               (self.screen_width,
-                                self.screen_height))
+                               display_options)
         self.m_options: dict[Enum, ProgramState] = {
             ProgramMenu.PLAY: ProgramState.GAME,
             ProgramMenu.QUIT: ProgramState.QUIT,
@@ -48,19 +48,16 @@ class ProgramController:
                   or state == ProgramState.CHEAT_MODE):
                 self.gc = GameController("config.json",
                                          self.screen,
-                                         (self.screen_width,
-                                          self.screen_height),
-                                         mode=state)
+                                         self.display_options,
+                                         state)
                 state = self.gc.game_loop()
                 score = self.gc.session.score
-                print(score)
 
             elif state == ProgramState.HIGH_SCORES:
                 # run high scores controller
                 self.hsc = HiscoresController("hiscores.json",
                                               self.screen,
-                                              (self.screen_width,
-                                               self.screen_height))
+                                              self.display_options)
                 state = self.hsc.hiscores_loop(score)
 
             self.program_state = state
