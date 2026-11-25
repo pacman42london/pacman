@@ -99,13 +99,24 @@ class GameRenderer:
             pygame.draw.rect(self.screen,
                              disp_opt.draw_colour, rects['west'])
 
+    def draw_sealed_cell(self, cell_x: int, cell_y: int) -> None:
+        x_screen, y_screen = self.xy_to_screen(cell_x, cell_y)
+        rect = (x_screen, y_screen,
+                self.cell_width, self.cell_height)
+        pygame.draw.rect(self.screen,
+                         self.display_options.draw_colour,
+                         rect)
+
     def draw_maze(self) -> None:
         """
         Draws maze
         """
         for y, row in enumerate(self.maze.cells):
             for x, cell in enumerate(row):
-                self.draw_cell(cell, x, y)
+                if not self.grid.is_sealed(x, y):
+                    self.draw_cell(cell, x, y)
+                else:
+                    self.draw_sealed_cell(x, y)
 
     def draw_all_pacgums(self,
                          pacgums: set[tuple[int, int]],
