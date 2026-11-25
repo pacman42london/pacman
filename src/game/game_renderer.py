@@ -3,7 +3,7 @@ from preprocessors import Cell
 from .game_utils import (Player, Ghost, World, Session, GhostMode, Direction)
 import math
 import time
-from shared_utils import DisplayOptions
+from shared_utils import DisplayOptions, render_text
 
 
 class GameRenderer:
@@ -226,51 +226,35 @@ class GameRenderer:
 
     def draw_timeout(self, t_out: float) -> None:
         disp_opt = self.display_options
-
-        x_screen = disp_opt.screen_width - 2.2 * disp_opt.border_size
-        y_screen = disp_opt.screen_height - disp_opt.border_size / 2
-        score_text = self.hud_font.render("Time left: " + str(int(t_out)),
-                                          True,
-                                          disp_opt.text_colour)
-        text_rect = score_text.get_rect(center=(x_screen, y_screen))
-        pygame.draw.rect(self.screen,
-                         disp_opt.background_colour, text_rect)
-        self.screen.blit(score_text, text_rect)
+        render_text("Time left: " + str(int(t_out)),
+                    (disp_opt.screen_width - disp_opt.border_size,
+                     disp_opt.screen_height - disp_opt.border_size / 2),
+                    disp_opt.hud_font, disp_opt.text_colour,
+                    self.screen, alignment="midright")
 
     def draw_score(self, score: int) -> None:
         disp_opt = self.display_options
-
-        x_screen = 1.5 * disp_opt.border_size
-        y_screen = disp_opt.border_size / 2
-        score_text = self.hud_font.render("Score: " + str(score), True,
-                                          disp_opt.text_colour)
-        text_rect = score_text.get_rect(center=(x_screen, y_screen))
-        pygame.draw.rect(self.screen,
-                         disp_opt.background_colour, text_rect)
-        self.screen.blit(score_text, text_rect)
+        render_text("Score: " + str(score),
+                    (disp_opt.border_size,
+                     disp_opt.border_size / 2),
+                    disp_opt.hud_font, disp_opt.text_colour,
+                    self.screen, alignment="midleft")
 
     def draw_level(self, level: int) -> None:
         disp_opt = self.display_options
-        x_screen = disp_opt.screen_width - 1.5 * disp_opt.border_size
-        y_screen = disp_opt.border_size / 2
-        level_text = self.hud_font.render("Level: " + str(level), True,
-                                          disp_opt.text_colour)
-        text_rect = level_text.get_rect(center=(x_screen, y_screen))
-        pygame.draw.rect(self.screen,
-                         disp_opt.background_colour, text_rect)
-        self.screen.blit(level_text, text_rect)
+        render_text("Level: " + str(level),
+                    (disp_opt.screen_width - disp_opt.border_size,
+                     disp_opt.border_size / 2),
+                    disp_opt.hud_font, disp_opt.text_colour,
+                    self.screen, alignment="midright")
 
     def draw_lives(self, lives: int) -> None:
         disp_opt = self.display_options
-        x_screen = 1.5 * disp_opt.border_size
-        y_screen = (disp_opt.screen_height -
-                    disp_opt.border_size / 2)
-        lives_text = self.hud_font.render("Lives: " + str(lives), True,
-                                          disp_opt.text_colour)
-        text_rect = lives_text.get_rect(center=(x_screen, y_screen))
-        pygame.draw.rect(self.screen,
-                         disp_opt.background_colour, text_rect)
-        self.screen.blit(lives_text, text_rect)
+        render_text("Lives: " + str(lives),
+                    (disp_opt.border_size,
+                     disp_opt.screen_height - disp_opt.border_size / 2),
+                    disp_opt.hud_font, disp_opt.text_colour,
+                    self.screen, alignment="midleft")
 
     def countdown_game(self, session: Session) -> None:
         disp_opt = self.display_options
@@ -304,42 +288,40 @@ class GameRenderer:
             for f, a in zip(funcs_c[::-1], args_c[::-1]):
                 f(*a)
 
-            text = self.countdown_font.render(text, True,
-                                              disp_opt.text_colour)
-            text_rect = text.get_rect(
-                center=(disp_opt.screen_width / 2,
-                        disp_opt.screen_height / 2))
-            pygame.draw.rect(self.screen,
-                             disp_opt.background_colour, text_rect)
-            self.screen.blit(text, text_rect)
-
+            render_text(text,
+                        (disp_opt.screen_width / 2,
+                         disp_opt.screen_height / 2 - disp_opt.border_size),
+                        disp_opt.announce_font, disp_opt.text_colour,
+                        self.screen, alignment="center")
             pygame.display.flip()
             time.sleep(1)
 
     def game_over(self) -> None:
         disp_opt = self.display_options
-
-        text = self.game_over_font.render("GAME OVER", True,
-                                          disp_opt.text_colour)
-        text_rect = text.get_rect(
-            center=(disp_opt.screen_width / 2,
-                    disp_opt.screen_height / 2))
-        pygame.draw.rect(self.screen,
-                         disp_opt.background_colour, text_rect)
-        self.screen.blit(text, text_rect)
+        render_text("GAME",
+                    (disp_opt.screen_width / 2,
+                        disp_opt.screen_height / 2 - disp_opt.border_size),
+                    disp_opt.announce_font, disp_opt.text_colour,
+                    self.screen, alignment="center")
+        render_text("OVER",
+                    (disp_opt.screen_width / 2,
+                        disp_opt.screen_height / 2 + disp_opt.border_size),
+                    disp_opt.announce_font, disp_opt.text_colour,
+                    self.screen, alignment="center")
         pygame.display.flip()
         time.sleep(2)
 
     def level_complete(self) -> None:
         disp_opt = self.display_options
-        self.font = pygame.font.SysFont(None, 180)
-        text = self.font.render(f"LEVEL {self.world.level} COMPLETE",
-                                True, disp_opt.text_colour)
-        text_rect = text.get_rect(
-            center=(disp_opt.screen_width / 2,
-                    disp_opt.screen_height / 2))
-        pygame.draw.rect(self.screen,
-                         disp_opt.background_colour, text_rect)
-        self.screen.blit(text, text_rect)
+        render_text(f"LEVEL {self.world.level}",
+                    (disp_opt.screen_width / 2,
+                        disp_opt.screen_height / 2 - disp_opt.border_size),
+                    disp_opt.announce_font, disp_opt.text_colour,
+                    self.screen, alignment="center")
+        render_text("COMPLETE",
+                    (disp_opt.screen_width / 2,
+                        disp_opt.screen_height / 2 + disp_opt.border_size),
+                    disp_opt.announce_font, disp_opt.text_colour,
+                    self.screen, alignment="center")
         pygame.display.flip()
         time.sleep(2)

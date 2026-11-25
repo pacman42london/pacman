@@ -22,6 +22,7 @@ class DisplayOptions:
     title_font: font.Font = font.Font(FONT_PATH, int(min_dim / 9))
     announce_font: font.Font = font.Font(FONT_PATH, int(min_dim / 7))
     score_font: font.Font = font.Font(FONT_PATH, int(min_dim / 18))
+    hud_font: font.Font = font.Font(FONT_PATH, int(min_dim / 36))
 
     background_colour: RGB = (24, 24, 28)
     draw_colour: RGB = (15, 76, 158)
