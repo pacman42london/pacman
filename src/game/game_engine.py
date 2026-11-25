@@ -91,11 +91,15 @@ def build_world(conf: "Config", level: int) -> World:
 
 
 def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
+    state = session.state
+    keys_pressed: list[pygame.event.Event] = []
     for event in events:
         if event.type != pygame.KEYDOWN:
             continue
 
-        state = session.state
+        if state == GameState.PLAYING and event.key in KEY_TO_D:
+            session.world.player.wanted_direction = KEY_TO_D[event.key]
+            keys_pressed.append(event)
         if state in (GameState.PLAYING,
                      GameState.CHEAT_MODE) and event.key in KEY_TO_D:
             session.world.player.wanted_direction = KEY_TO_D[event.key]
@@ -110,10 +114,20 @@ def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
         elif event.key == pygame.K_m:
             session.prev_state = state
             session.state = GameState.MENU
-
         elif state == GameState.CHEAT_MODE and event.key == pygame.K_s:
             session.prev_state = state
             session.state = GameState.LEVEL_COMPLETE
+
+    if keys_pressed == []:
+        last_wanted_direction = session.world.player.wanted_direction
+        keys = pygame.key.get_pressed()
+        n_key_held = 0
+        for key in [pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT]:
+            if keys[key]:
+                session.world.player.wanted_direction = KEY_TO_D[key]
+                n_key_held += 1
+        if n_key_held > 1:
+            session.world.player.wanted_direction = last_wanted_direction
 
 
 def lose_life(session: Session) -> None:
