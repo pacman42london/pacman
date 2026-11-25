@@ -25,6 +25,7 @@ class MenuLoop(Generic[S]):
             for event in pygame.event.get():
                 choice = move_through_menu(self.menu, event)
                 if choice is not None:
+                    print("Menu_loop self.actions[choice]: ", self.actions[choice])
                     return self.actions[choice]
             self.mr.render(self.menu)
 
