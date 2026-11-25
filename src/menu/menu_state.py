@@ -14,6 +14,7 @@ class SettingsMenu(Enum):
     COLOUR_THEME = "Colour Theme"
     RETURN = "Return"
 
+
 class ThemeMenu(Enum):
     DARK_THEME = "Dark Theme"
     LIGHT_THEME = "Light Theme"

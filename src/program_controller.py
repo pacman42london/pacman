@@ -4,11 +4,11 @@ from menu import (MenuRenderer,
                   ProgramMenu,
                   SettingsMenu,
                   ThemeMenu)
-from shared_utils import ProgramState, ThemeState
+from shared_utils import ProgramState
 from high_scores import HiscoresController, HiscoresState
 from enum import Enum
 import pygame
-from shared_utils import DisplayOptions, DARK_THEME, LIGHT_THEME, GREYSCALE
+from shared_utils import DARK_THEME, LIGHT_THEME, GREYSCALE, DisplayOptions
 
 
 class ProgramController:
@@ -38,7 +38,7 @@ class ProgramController:
             SettingsMenu.COLOUR_THEME: ProgramState.COLOUR_THEME,
             SettingsMenu.RETURN: ProgramState.MAIN_MENU,
             }
-        self.theme_options: dict[Enum, ThemeState | ProgramState] = {
+        self.t_opts: dict[Enum, DisplayOptions | ProgramState] = {
             ThemeMenu.DARK_THEME: DARK_THEME,
             ThemeMenu.LIGHT_THEME: LIGHT_THEME,
             ThemeMenu.GREYSCALE: GREYSCALE,
@@ -62,14 +62,16 @@ class ProgramController:
                     state = MenuLoop[ProgramState](self.mr,
                                                    self.set_options).run()
                     if state == ProgramState.COLOUR_THEME:
-                        state = MenuLoop[ProgramState](self.mr,
-                                                       self.theme_options).run()
+                        state = MenuLoop[DisplayOptions
+                                         | ProgramState](self.mr,
+                                                         self.t_opts).run()
                         while state != ProgramState.MAIN_MENU:
                             self.display_options = state
                             self.mr = MenuRenderer(self.screen,
-                                               self.display_options)
-                            state = MenuLoop[ProgramState](self.mr,
-                                                       self.theme_options).run()
+                                                   self.display_options)
+                            state = MenuLoop[DisplayOptions
+                                             | ProgramState](self.mr,
+                                                             self.t_opts).run()
                 continue
             elif (state == ProgramState.GAME
                   or state == ProgramState.CHEAT_MODE):
@@ -85,7 +87,5 @@ class ProgramController:
                                               self.display_options,
                                               state=HiscoresState.ENTER_SCORE)
                 state = self.hsc.hiscores_loop(self.score)
-
-
             self.program_state = state
         pygame.quit()

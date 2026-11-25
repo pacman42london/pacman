@@ -14,7 +14,7 @@ class HiscoresController:
     def __init__(self, hiscores_file: str,
                  screen: pygame.Surface,
                  display_options: DisplayOptions,
-                 state = HiscoresState.VIEW_HISCORES) -> None:
+                 state: HiscoresState = HiscoresState.VIEW_HISCORES) -> None:
         self.hse = HiscoresEngine(hiscores_file)
         self.hse.parse_hiscores_file()
         self.hsr = HiscoresRenderer(screen, display_options)

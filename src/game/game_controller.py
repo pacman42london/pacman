@@ -4,7 +4,6 @@ from .game_utils import GameState, Session
 from .game_engine import build_world, handle_keystroke, update
 from menu import MenuRenderer, MenuLoop, GameMenu
 from shared_utils import ProgramState, DisplayOptions
-from high_scores import HiscoresState
 from enum import Enum
 import pygame
 

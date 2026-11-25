@@ -10,6 +10,7 @@ class ProgramState(Enum):
     SETTINGS = "settings"
     COLOUR_THEME = "colour_theme"
 
+
 class ThemeState(Enum):
     DARK_THEME = "dark"
     LIGHT_THEME = "light"
