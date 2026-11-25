@@ -4,11 +4,6 @@ from .menu_state import Menu, MenuSignal
 from typing import Generic, TypeVar, Any
 import pygame
 from enum import Enum
-"""
-from preprocessors import Parser
-import sys
-from game import build_world
-"""
 
 S = TypeVar("S")
 
@@ -27,20 +22,3 @@ class MenuLoop(Generic[S]):
                 if choice is not None:
                     return self.actions[choice]
             self.mr.render(self.menu)
-
-
-"""
-if __name__ == "__main__":
-    pygame.init()
-    size = (1200, 750)
-    screen = pygame.display.set_mode(size)
-    menu = {
-            "resume":       GameState.PLAYING,
-            "back_to_menu": GameState.MENU,
-            "quit":         GameState.QUIT,
-            }
-    renderer = MenuRenderer(screen, size)
-    result = MenuLoop[GameState](renderer, menu).run()
-    print(result)
-    pygame.quit()
-"""

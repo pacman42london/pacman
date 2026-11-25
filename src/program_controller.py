@@ -1,10 +1,14 @@
 from game import GameController
-from menu import MenuRenderer, MenuLoop, ProgramMenu, SettingsMenu
+from menu import (MenuRenderer,
+                  MenuLoop,
+                  ProgramMenu,
+                  SettingsMenu,
+                  ThemeMenu)
 from shared_utils import ProgramState
-from high_scores import HiscoresController
+from high_scores import HiscoresController, HiscoresState
 from enum import Enum
 import pygame
-from shared_utils import DisplayOptions, DARK_THEME
+from shared_utils import DARK_THEME, LIGHT_THEME, GREYSCALE, DisplayOptions
 
 
 class ProgramController:
@@ -12,9 +16,8 @@ class ProgramController:
     This will be where the main controller loop is.
     Depending on the state, launch corresponding controller
     """
-    def __init__(self, display_options: DisplayOptions = DARK_THEME
-                 ) -> None:
-        self.display_options = display_options
+    def __init__(self) -> None:
+        self.display_options = DARK_THEME
         pygame.init()
         self.screen = pygame.display.set_mode(
             (self.display_options.screen_width,
@@ -22,16 +25,26 @@ class ProgramController:
         self.clock = pygame.time.Clock()
         self.program_state = ProgramState.MAIN_MENU
         self.mr = MenuRenderer(self.screen,
-                               display_options)
+                               self.display_options)
+        self.score = 0
         self.m_options: dict[Enum, ProgramState] = {
             ProgramMenu.PLAY: ProgramState.GAME,
-            ProgramMenu.QUIT: ProgramState.QUIT,
+            ProgramMenu.HISCORES: ProgramState.HIGH_SCORES,
             ProgramMenu.SETTINGS: ProgramState.SETTINGS,
+            ProgramMenu.QUIT: ProgramState.QUIT,
             }
         self.set_options: dict[Enum, ProgramState] = {
             SettingsMenu.CHEAT_MODE: ProgramState.CHEAT_MODE,
+            SettingsMenu.COLOUR_THEME: ProgramState.COLOUR_THEME,
             SettingsMenu.RETURN: ProgramState.MAIN_MENU,
             }
+        self.t_opts: dict[Enum, DisplayOptions | ProgramState] = {
+            ThemeMenu.DARK_THEME: DARK_THEME,
+            ThemeMenu.LIGHT_THEME: LIGHT_THEME,
+            ThemeMenu.GREYSCALE: GREYSCALE,
+            ThemeMenu.RETURN: ProgramState.MAIN_MENU,
+
+                }
 
     def program_loop(self) -> None:
         state = self.program_state
@@ -40,9 +53,25 @@ class ProgramController:
             if state == ProgramState.MAIN_MENU:
                 state = MenuLoop[ProgramState](self.mr,
                                                self.m_options).run()
+                if state == ProgramState.HIGH_SCORES:
+                    self.hsc = HiscoresController("hiscores.json",
+                                                  self.screen,
+                                                  self.display_options)
+                    state = self.hsc.hiscores_loop(self.score)
                 if state == ProgramState.SETTINGS:
                     state = MenuLoop[ProgramState](self.mr,
                                                    self.set_options).run()
+                    if state == ProgramState.COLOUR_THEME:
+                        state = MenuLoop[DisplayOptions
+                                         | ProgramState](self.mr,
+                                                         self.t_opts).run()
+                        while state != ProgramState.MAIN_MENU:
+                            self.display_options = state
+                            self.mr = MenuRenderer(self.screen,
+                                                   self.display_options)
+                            state = MenuLoop[DisplayOptions
+                                             | ProgramState](self.mr,
+                                                             self.t_opts).run()
                 continue
             elif (state == ProgramState.GAME
                   or state == ProgramState.CHEAT_MODE):
@@ -51,14 +80,12 @@ class ProgramController:
                                          self.display_options,
                                          state)
                 state = self.gc.game_loop()
-                score = self.gc.session.score
-
+                self.score = self.gc.session.score
             elif state == ProgramState.HIGH_SCORES:
-                # run high scores controller
                 self.hsc = HiscoresController("hiscores.json",
                                               self.screen,
-                                              self.display_options)
-                state = self.hsc.hiscores_loop(score)
-
+                                              self.display_options,
+                                              state=HiscoresState.ENTER_SCORE)
+                state = self.hsc.hiscores_loop(self.score)
             self.program_state = state
         pygame.quit()

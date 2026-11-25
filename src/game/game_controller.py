@@ -78,7 +78,9 @@ class GameController:
             if state == GameState.LEVEL_COMPLETE:
                 self.gr.level_complete()
                 if self.level == self.num_lvl:
-                    return ProgramState.QUIT
+                    return ProgramState.HIGH_SCORES
                 self.load_level(self.level+1, self.session.prev_state)
                 continue
+            if state == GameState.GAME_OVER:
+                return ProgramState.HIGH_SCORES
             return ProgramState.MAIN_MENU

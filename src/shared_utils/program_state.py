@@ -8,3 +8,4 @@ class ProgramState(Enum):
     QUIT = "quit"
     CHEAT_MODE = "cheat_mode"
     SETTINGS = "settings"
+    COLOUR_THEME = "colour_theme"
