@@ -57,19 +57,17 @@ class ProgramController:
                     if state == ProgramState.COLOUR_THEME:
                         state = MenuLoop[ProgramState](self.mr,
                                                        self.theme_options).run()
-                        print("state", state.name)
-                        if state == ThemeState.DARK_THEME:
-                            self.display_options = DARK_THEME
-                        if state == ThemeState.LIGHT_THEME:
-                            self.display_options = LIGHT_THEME
-                        if state == ThemeState.GREYSCALE:
-                            self.display_options = GREYSCALE
-                        self.mr = MenuRenderer(self.screen,
+                        while state != ProgramState.MAIN_MENU:
+                            if state == ThemeState.DARK_THEME:
+                                self.display_options = DARK_THEME
+                            elif state == ThemeState.LIGHT_THEME:
+                                self.display_options = LIGHT_THEME
+                            elif state == ThemeState.GREYSCALE:
+                                self.display_options = GREYSCALE
+                            self.mr = MenuRenderer(self.screen,
                                                self.display_options)
-                        state = MenuLoop[ProgramState](self.mr,
+                            state = MenuLoop[ProgramState](self.mr,
                                                        self.theme_options).run()
-                        #state = ProgramState.SETTINGS
-                        print("after colour setting:", state)
                 continue
             elif (state == ProgramState.GAME
                   or state == ProgramState.CHEAT_MODE):
