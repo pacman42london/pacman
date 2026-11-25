@@ -13,10 +13,11 @@ class HiscoresController:
     """
     def __init__(self, hiscores_file: str,
                  screen: pygame.Surface,
-                 display_options: DisplayOptions) -> None:
+                 display_options: DisplayOptions,
+                 state: HiscoresState = HiscoresState.VIEW_HISCORES) -> None:
         self.hse = HiscoresEngine(hiscores_file)
         self.hsr = HiscoresRenderer(screen, display_options)
-        self.state = HiscoresState.ENTER_SCORE
+        self.state = state
 
     def hiscores_loop(self, score: int) -> ProgramState:
         while self.state != HiscoresState.RETURN_TO_MM:
