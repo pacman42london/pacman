@@ -12,7 +12,8 @@ class GameState(Enum):
     GAME_OVER = "game_over"
     QUIT = "quit"
     LEVEL_COMPLETE = "level_complete"
-    BACK_TO_MAIN_MENU = "back_to_main_menu"
+    BACK_TO_MENU = "back_to_main_menu"
+    CHEAT_MODE = "cheat_mode"
 
 
 class GhostMode(Enum):
@@ -57,6 +58,16 @@ class Grid:
         c = self.maze.cells[y][x]
         return not {Direction.NORTH: c.north, Direction.EAST: c.east,
                     Direction.SOUTH: c.south, Direction.WEST: c.west}[d]
+
+    def can_move_cheatmode(self, x: int, y: int, d: Direction) -> bool:
+        dx, dy = {
+                Direction.NORTH: (0, -1),
+                Direction.EAST: (1, 0),
+                Direction.SOUTH: (0, 1),
+                Direction.WEST: (-1, 0),
+                }[d]
+        nx, ny = dx + x, dy + y
+        return 0 <= nx < self.width and 0 <= ny < self.height
 
     def is_sealed(self, x: int, y: int) -> bool:
         c = self.maze.cells[y][x]
@@ -124,6 +135,7 @@ class World:
 class Session:
     world: World
     state: GameState = GameState.MENU
+    prev_state: GameState = GameState.MENU
     score: int = 0
     lives: int = 3
     levels_completed: int = 0
