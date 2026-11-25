@@ -17,7 +17,8 @@ class GameController:
     """
     def __init__(self, config_file: str,
                  screen: pygame.Surface,
-                 display_options: DisplayOptions) -> None:
+                 display_options: DisplayOptions,
+                 mode: ProgramState = ProgramState.GAME) -> None:
         self.config = Parser().parse_config(config_file)
         self.num_lvl = len(self.config.levels)
         self.mode = (

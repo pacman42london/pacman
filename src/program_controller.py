@@ -48,7 +48,8 @@ class ProgramController:
                   or state == ProgramState.CHEAT_MODE):
                 self.gc = GameController("config.json",
                                          self.screen,
-                                         self.display_options)
+                                         self.display_options,
+                                         state)
                 state = self.gc.game_loop()
                 score = self.gc.session.score
 
