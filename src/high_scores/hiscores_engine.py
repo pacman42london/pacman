@@ -1,14 +1,8 @@
 from .hiscores_states import HiscoresState, HiscoresReturnState
 import pygame
 import json
+from preprocessors import HiscoresParser
 from math import ceil
-from pydantic import BaseModel, ValidationError, Field, ConfigDict
-
-
-class HiscoreEntry(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    name: str = Field(min_length=1, max_length=5)
-    score: int = Field(ge=0)
 
 
 class HiscoresEngine:
@@ -17,49 +11,20 @@ class HiscoresEngine:
     Methods to enter new scores, view scores, handle kb inputs,
     output and parse hiscores json file.
     """
-    def __init__(self, hiscores_file: str) -> None:
+    def __init__(self, filepath: str) -> None:
         self.state = HiscoresState.ENTER_SCORE
         self.return_state = HiscoresReturnState.YES
         self.prev_state = HiscoresState.ENTER_SCORE
-        self.file = hiscores_file
-        self.hiscores: list[dict[str, str | int]] = []
+        self.filepath = filepath
+        self.hiscores: list[dict[str, str | int]] = (
+            HiscoresParser().parse_hiscores_file(filepath))
+        self.pages = ceil(len(self.hiscores) / 10)
         self.curent_page = 1
         self.current_name = ""
 
     def enter_new_score(self, score: int) -> None:
         # self.current_name = ""
         self.score = score
-
-    def parse_hiscores_file(self) -> None:
-        """
-        Parse, show error page if invalid json/format, no file
-        OK to be empty []
-        """
-        try:
-            print(self.file)
-            with open(self.file, "r") as f:
-                lines = f.read().split("\n")
-            no_comm = "\n".join(
-                    line for line in lines
-                    if not line.lstrip().startswith("#"))
-
-            hiscores_list = json.loads(no_comm)
-            self.hiscores = [HiscoreEntry.model_validate(entry).model_dump()
-                             for entry in hiscores_list]
-
-        except FileNotFoundError:
-            print(f"{self.file} not found. Proceeding with empty high scores.")
-
-        except json.JSONDecodeError:
-            print("JSON file is incorrectly formatted."
-                  " Proceeding with empty high scores.")
-
-        except ValidationError as e:
-            print("JSON high scores has incorrect keys or values.\n",
-                  e,
-                  "\nProceeding with empty high scores")
-
-        self.pages = ceil(len(self.hiscores) / 10)
 
     def save_score(self, name: str, score: int) -> None:
         """
@@ -69,15 +34,14 @@ class HiscoresEngine:
             "name": name,
             "score": score})
 
-        with open(self.file, "w") as f:
+        with open(self.filepath, "w") as f:
             json.dump(self.hiscores, f, indent=4)
 
-    def sort_scores(self) -> list[dict[str, str | int]]:
+    def sort_scores(self) -> None:
         sorted_scores = sorted(self.hiscores,
                                key=lambda entry: entry['score'],
                                reverse=True)
         self.hiscores = list(sorted_scores)
-        return self.hiscores
 
     def handle_keystroke_enter(self, events: list[pygame.event.Event]
                                ) -> HiscoresState:

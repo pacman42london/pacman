@@ -82,5 +82,9 @@
     {
         "name": "ha",
         "score": 0
+    },
+    {
+        "name": "a",
+        "score": 0
     }
 ]
