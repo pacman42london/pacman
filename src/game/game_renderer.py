@@ -18,12 +18,6 @@ class GameRenderer:
 
     def setup_maze(self, world: World) -> None:
 
-        self.font = pygame.font.SysFont(None, 40)
-        self.hud_font = pygame.font.SysFont(None, 40)
-        self.countdown_font = pygame.font.SysFont(None, 80)
-        self.level_complete_font = pygame.font.SysFont(None, 160)
-        self.game_over_font = pygame.font.SysFont(None, 180)
-
         self.world = world
         self.grid = world.grid
         self.maze = world.grid.maze
@@ -43,6 +37,10 @@ class GameRenderer:
         self.char_size = round(min(self.cell_height, self.cell_width) / 2.75)
         self.pacgum_size = self.char_size / 4
         self.super_pacgum_size = self.char_size / 2
+        self.ghost_surfaces = self.setup_ghost_surfaces(
+            disp_opt.ghost_colours, disp_opt.ghost_eyes)
+        self.ghost_surfaces |= self.setup_ghost_surfaces(
+            [disp_opt.ghost_colour_scared], disp_opt.ghost_eyes_scared)
 
     def xy_to_screen(self, x: float, y: float) -> tuple[float, float]:
         """
@@ -68,6 +66,55 @@ class GameRenderer:
         self.draw_hud(session)
         pygame.display.flip()
 
+    def setup_ghost_surfaces(self, ghost_colours: list[tuple[int, int, int]],
+                             eye_colour: tuple[int, int, int]
+                             ) -> dict[tuple[int, int, int], pygame.Surface]:
+        """
+        Setup ghost surfaces at beginning of level
+        """
+        char_size = self.char_size
+        tent_radius = round(char_size / 5)
+        ghost_surfaces: dict[tuple[int, int, int], pygame.Surface] = {}
+        for colour in ghost_colours:
+            # create surface capable of transparency
+            ghost_surf = pygame.Surface((2 * char_size,
+                                         2 * char_size + tent_radius),
+                                        pygame.SRCALPHA)
+
+            # draw body
+            pygame.draw.circle(ghost_surf, colour,
+                               (char_size, char_size), char_size)
+            ghost_rect = pygame.Rect(0, char_size, 2 * char_size, char_size)
+            pygame.draw.rect(ghost_surf, colour, ghost_rect)
+
+            # draw skirt
+            gap = (char_size * 2 - 8 * tent_radius) / 3
+            for offset in [tent_radius,
+                           3 * tent_radius + gap,
+                           2 * char_size - 3 * tent_radius - gap,
+                           char_size * 2 - tent_radius]:
+                pygame.draw.circle(ghost_surf, colour,
+                                   (offset, 2 * char_size), tent_radius)
+
+            # draw eyes
+            x_offset = self.char_size / 2
+            y_offset = round(self.char_size / 7)
+            white_size = round(self.char_size / 3)
+            pupil_size = round(self.char_size / 5)
+            diff = white_size - pupil_size
+            for offset in [-x_offset, x_offset]:
+                pygame.draw.circle(ghost_surf, 'white',
+                                   (char_size + offset, char_size - y_offset),
+                                   white_size)
+            for offset in [-x_offset - diff, x_offset - diff]:
+                pygame.draw.circle(ghost_surf, eye_colour,
+                                   (char_size + offset, char_size - y_offset),
+                                   pupil_size)
+
+            ghost_surfaces[colour] = ghost_surf
+
+        return ghost_surfaces
+
     def draw_cell(self, cell: Cell, cell_x: int, cell_y: int) -> None:
         """
         Draws a single cell
@@ -77,7 +124,7 @@ class GameRenderer:
         x_screen, y_screen = self.xy_to_screen(cell_x, cell_y)
         rects = {
             "north": pygame.Rect(x_screen, y_screen,
-                                 self.cell_width + line_width, line_width),
+                                 self.cell_width, line_width),
             "east": pygame.Rect(x_screen + self.cell_width,
                                 y_screen,
                                 line_width, self.cell_height + line_width),
@@ -86,24 +133,27 @@ class GameRenderer:
             "west": pygame.Rect(x_screen, y_screen,
                                 line_width, self.cell_height + line_width)
         }
-        if cell.north:
+        if (cell.north and not (cell_y != 0 and
+                                self.grid.is_sealed(cell_x, cell_y - 1))):
             pygame.draw.rect(self.screen,
                              disp_opt.draw_colour, rects['north'])
-        if cell.east:
-            pygame.draw.rect(self.screen,
-                             disp_opt.draw_colour, rects['east'])
-        if cell.south:
-            pygame.draw.rect(self.screen,
-                             disp_opt.draw_colour, rects['south'])
-        if cell.west:
+        if (cell.west and not (cell_x != 0 and
+                               self.grid.is_sealed(cell_x - 1, cell_y))):
             pygame.draw.rect(self.screen,
                              disp_opt.draw_colour, rects['west'])
+
+        if (cell_x == self.maze_width - 1) and cell.east:
+            pygame.draw.rect(self.screen,
+                             disp_opt.draw_colour, rects['east'])
+        if (cell_y == self.maze_height - 1) and cell.south:
+            pygame.draw.rect(self.screen,
+                             disp_opt.draw_colour, rects['south'])
 
     def draw_sealed_cell(self, cell_x: int, cell_y: int) -> None:
         x_screen, y_screen = self.xy_to_screen(cell_x, cell_y)
         rect = (x_screen, y_screen,
-                self.cell_width + 0.5 * self.line_width,
-                self.cell_height + self.line_width)
+                self.cell_width + self.line_width,
+                self.cell_height + 0.5 * self.line_width)
         pygame.draw.rect(self.screen,
                          self.display_options.pacgum_colour,
                          rect)
@@ -133,56 +183,42 @@ class GameRenderer:
         """
         x_screen, y_screen = self.xy_to_screen(
             pellet_coords[0] + 0.5, pellet_coords[1] + 0.5)
-        centre = pygame.Vector2(x_screen, y_screen)
         pygame.draw.circle(self.screen,
-                           self.display_options.pacgum_colour, centre, size)
+                           self.display_options.pacgum_colour,
+                           (x_screen, y_screen), size)
 
     def draw_ghosts(self, ghosts: list[Ghost]) -> None:
         disp_opt = self.display_options
         for ghost, colour in zip(ghosts, self.display_options.ghost_colours):
-            if ghost.mode == GhostMode.EATEN:
-                continue
-            eye_colour = disp_opt.ghost_eyes
-            if ghost.mode == GhostMode.EXPOSED:
-                colour = disp_opt.ghost_colour_scared
-                eye_colour = disp_opt.ghost_eyes_scared
+
             t = ghost.progress
             x = ghost.prev_cell[0] + (ghost.cell[0] - ghost.prev_cell[0]) * t
             y = ghost.prev_cell[1] + (ghost.cell[1] - ghost.prev_cell[1]) * t
-
             x_screen, y_screen = self.xy_to_screen(x + 0.5, y + 0.5)
-            centre = pygame.Vector2(x_screen, y_screen)
-            pygame.draw.circle(self.screen, colour, centre, self.char_size)
 
-            ghost_rect = pygame.Rect(x_screen - self.char_size, y_screen,
-                                     2 * self.char_size, self.char_size)
-            pygame.draw.rect(self.screen, colour, ghost_rect)
-
-            # draw circles at bottom of ghost
-            circle_radius = round(self.char_size / 5)
-            gap = (self.char_size * 2 - 8 * circle_radius) / 3
-            for offset in [circle_radius,
-                           3 * circle_radius + gap,
-                           2 * self.char_size - 3 * circle_radius - gap,
-                           self.char_size * 2 - circle_radius]:
-                centre = pygame.Vector2(x_screen - self.char_size + offset,
-                                        y_screen + self.char_size)
-                pygame.draw.circle(self.screen, colour, centre, circle_radius)
-
-            # draw eyes
-            x_offset = self.char_size / 2
-            y_offset = round(self.char_size / 7)
-            white_size = round(self.char_size / 3)
-            pupil_size = round(self.char_size / 5)
-            diff = white_size - pupil_size
-            for offset in [-x_offset, x_offset]:
-                centre = pygame.Vector2(x_screen + offset, y_screen - y_offset)
-                pygame.draw.circle(self.screen, 'white', centre, white_size)
-            for offset in [-x_offset - diff, x_offset - diff]:
-                centre = pygame.Vector2(x_screen + offset, y_screen - y_offset)
-                pygame.draw.circle(self.screen,
-                                   eye_colour,
-                                   centre, pupil_size)
+            ghost_surf = self.ghost_surfaces[colour]
+            if ghost.mode == GhostMode.CHASE:
+                self.screen.blit(ghost_surf,
+                                 ghost_surf.get_rect(
+                                     center=(x_screen, y_screen)))
+            elif ghost.mode == GhostMode.EXPOSED:
+                ghost_surf = self.ghost_surfaces[disp_opt.ghost_colour_scared]
+                # ghost flashes in last 3 seconds of exposed
+                if ghost.exposed_left < 3:
+                    if int(max(ghost.exposed_left, 0) ** 0.5 * 16) % 2 == 0:
+                        ghost_surf = self.ghost_surfaces[colour]
+                self.screen.blit(ghost_surf,
+                                 ghost_surf.get_rect(
+                                     center=(x_screen, y_screen)))
+            elif ghost.mode == GhostMode.EATEN:
+                if ghost.respawn_left > 3:
+                    continue
+                else:
+                    # ghost fades back in over last 3 seconds
+                    ghost_surf.set_alpha(255 * (1 - ghost.respawn_left / 3))
+                    self.screen.blit(ghost_surf,
+                                     ghost_surf.get_rect(
+                                         center=(x_screen, y_screen)))
 
     def draw_char(self, player: Player) -> None:
         t = player.progress
@@ -191,10 +227,9 @@ class GameRenderer:
         char_r = self.char_size
 
         x_screen, y_screen = self.xy_to_screen(x + 0.5, y + 0.5)
-        centre = pygame.Vector2(x_screen, y_screen)
         pygame.draw.circle(self.screen,
                            self.display_options.pacman_colour,
-                           centre, char_r)
+                           (x_screen, y_screen), char_r)
 
         # defines pacman mouth opening and closing
         progress = max(x % 1, y % 1)
