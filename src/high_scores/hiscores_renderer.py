@@ -1,6 +1,7 @@
 import pygame
 from .hiscores_states import HiscoresReturnState
 from shared_utils import DisplayOptions
+from shared_utils import render_text
 
 
 class HiscoresRenderer:
@@ -14,10 +15,6 @@ class HiscoresRenderer:
         self.display_options = display_options
         self.x_centre = display_options.screen_width / 2
         self.y_centre = display_options.screen_height / 2
-        self.entry_font = pygame.font.SysFont(None, 100)
-        self.title_font = pygame.font.SysFont(None, 80)
-        self.subtitle_font = pygame.font.SysFont(None, 60)
-        self.score_font = pygame.font.SysFont(None, 40)
 
     def render_entry_page(self, name: str,
                           score: int) -> None:
@@ -25,21 +22,19 @@ class HiscoresRenderer:
         disp_opt = self.display_options
         self.screen.fill(disp_opt.background_colour)
 
-        x_score = self.x_centre - 2 * disp_opt.hs_border_size
-        y_score = self.y_centre - disp_opt.hs_border_size
-        score_text = self.entry_font.render("SCORE: " + str(score), True,
-                                            disp_opt.text_colour)
-        score_rect = score_text.get_rect(center=(x_score, y_score))
-        pygame.draw.rect(self.screen, disp_opt.background_colour, score_rect)
-        self.screen.blit(score_text, score_rect)
+        render_text("SCORE: " + str(score),
+                    (1.5 * disp_opt.hs_border_size,
+                     self.y_centre - disp_opt.hs_border_size),
+                    disp_opt.menu_font, disp_opt.text_colour,
+                    self.screen,
+                    alignment="midleft")
 
-        x_name = self.x_centre - 2 * disp_opt.hs_border_size
-        y_name = self.y_centre + disp_opt.hs_border_size
-        name_text = self.entry_font.render("ENTER NAME: " + str(name), True,
-                                           disp_opt.text_colour)
-        name_rect = score_text.get_rect(center=(x_name, y_name))
-        pygame.draw.rect(self.screen, disp_opt.background_colour, name_rect)
-        self.screen.blit(name_text, name_rect)
+        render_text("ENTER NAME: " + str(name),
+                    (1.5 * disp_opt.hs_border_size,
+                     self.y_centre + disp_opt.hs_border_size),
+                    disp_opt.menu_font, disp_opt.text_colour,
+                    self.screen,
+                    alignment="midleft")
 
         pygame.display.flip()
 
@@ -47,85 +42,88 @@ class HiscoresRenderer:
                            page: int) -> None:
 
         disp_opt = self.display_options
-
         self.screen.fill(disp_opt.background_colour)
 
-        x_title = self.x_centre
-        y_title = 0.5 * disp_opt.hs_border_size
-        title_text = self.title_font.render("HISCORES", True,
-                                            disp_opt.text_colour)
-        title_rect = title_text.get_rect(center=(x_title, y_title))
-        pygame.draw.rect(self.screen, disp_opt.background_colour, title_rect)
-        self.screen.blit(title_text, title_rect)
+        render_text("HISCORES",
+                    (self.x_centre,
+                     0.5 * disp_opt.hs_border_size),
+                    disp_opt.title_font, disp_opt.text_colour,
+                    self.screen)
 
-        x_subtitle = self.x_centre
+        x_rank = 2 * disp_opt.hs_border_size
         y_subtitle = 1.5 * disp_opt.hs_border_size
-        subtitle_text = self.subtitle_font.render("RANK   NAME   SCORE",
-                                                  True, disp_opt.text_colour)
-        subtitle_rect = subtitle_text.get_rect(center=(x_subtitle, y_subtitle))
-        pygame.draw.rect(self.screen,
-                         disp_opt.background_colour, subtitle_rect)
-        self.screen.blit(subtitle_text, subtitle_rect)
+        render_text("RANK",
+                    (x_rank, y_subtitle),
+                    disp_opt.menu_font, disp_opt.text_colour,
+                    self.screen)
+
+        x_name = self.x_centre
+        render_text("NAME",
+                    (x_name, y_subtitle),
+                    disp_opt.menu_font, disp_opt.text_colour,
+                    self.screen)
+
+        x_score = disp_opt.screen_width - 2 * disp_opt.hs_border_size
+        render_text("SCORE",
+                    (x_score, y_subtitle),
+                    disp_opt.menu_font, disp_opt.text_colour,
+                    self.screen)
 
         start = (page - 1) * 10 + 1
         for i, entry in enumerate(leaderboard[(page - 1) * 10: page * 10]):
-            x_score = self.x_centre
-            y_score = (2 * disp_opt.hs_border_size +
+            y_entry = (2 * disp_opt.hs_border_size +
                        (i * disp_opt.hs_border_size / 2))
-            score_text = self.score_font.render(str(start + i) +
-                                                10 * " " +
-                                                str(entry["name"]) + 10 * " " +
-                                                str(entry["score"]), True,
-                                                disp_opt.text_colour)
-            score_rect = score_text.get_rect(center=(x_score, y_score))
-            pygame.draw.rect(self.screen, disp_opt.background_colour,
-                             score_rect)
-            self.screen.blit(score_text, score_rect)
+
+            render_text(str(start + i),
+                        (x_rank, y_entry),
+                        disp_opt.score_font, disp_opt.text_colour,
+                        self.screen)
+
+            render_text(str(entry["name"]),
+                        (x_name, y_entry),
+                        disp_opt.score_font, disp_opt.text_colour,
+                        self.screen)
+
+            render_text(str(entry["score"]),
+                        (x_score, y_entry),
+                        disp_opt.score_font, disp_opt.text_colour,
+                        self.screen)
 
         pygame.display.flip()
 
     def render_confirm_return(self, return_state: HiscoresReturnState) -> None:
 
         disp_opt = self.display_options
-
         self.screen.fill(disp_opt.background_colour)
 
-        x_q = self.x_centre
-        y_q = self.y_centre - disp_opt.border_size
-        q_text = self.subtitle_font.render(
-            "Are you sure you want to return to the main menu?",
-            True, disp_opt.text_colour)
-        q_rect = q_text.get_rect(center=(x_q, y_q))
-        pygame.draw.rect(self.screen, disp_opt.background_colour, q_rect)
-        self.screen.blit(q_text, q_rect)
+        render_text("Are you sure you want to",
+                    (self.x_centre,
+                     self.y_centre - disp_opt.hs_border_size),
+                    disp_opt.score_font, disp_opt.text_colour,
+                    self.screen)
+        render_text("return to the main menu?",
+                    (self.x_centre,
+                     self.y_centre - 0.5 * disp_opt.hs_border_size),
+                    disp_opt.score_font, disp_opt.text_colour,
+                    self.screen)
 
         if return_state == HiscoresReturnState.YES:
-            yes_text_colour = disp_opt.background_colour
-            yes_back_colour = disp_opt.text_colour
-            no_text_colour = disp_opt.text_colour
-            no_back_colour = disp_opt.background_colour
-        elif return_state == HiscoresReturnState.NO:
-            no_text_colour = disp_opt.background_colour
-            no_back_colour = disp_opt.text_colour
             yes_text_colour = disp_opt.text_colour
-            yes_back_colour = disp_opt.background_colour
+            no_text_colour = disp_opt.text_unselected_colour
+        elif return_state == HiscoresReturnState.NO:
+            no_text_colour = disp_opt.text_colour
+            yes_text_colour = disp_opt.text_unselected_colour
 
-        x_yes = self.x_centre - 2 * disp_opt.border_size
-        y_yes = self.y_centre + disp_opt.border_size
-        yes_text = self.subtitle_font.render(
-            "YES",
-            True, yes_text_colour)
-        yes_rect = yes_text.get_rect(center=(x_yes, y_yes))
-        pygame.draw.rect(self.screen, yes_back_colour, yes_rect)
-        self.screen.blit(yes_text, yes_rect)
+        render_text("YES",
+                    (self.x_centre - 2 * disp_opt.hs_border_size,
+                     self.y_centre + 0.5 * disp_opt.hs_border_size),
+                    disp_opt.score_font, yes_text_colour,
+                    self.screen)
 
-        x_no = self.x_centre + 2 * disp_opt.border_size
-        y_no = self.y_centre + disp_opt.border_size
-        no_text = self.subtitle_font.render(
-            "NO",
-            True, no_text_colour)
-        no_rect = no_text.get_rect(center=(x_no, y_no))
-        pygame.draw.rect(self.screen, no_back_colour, no_rect)
-        self.screen.blit(no_text, no_rect)
+        render_text("NO",
+                    (self.x_centre + 2 * disp_opt.hs_border_size,
+                     self.y_centre + 0.5 * disp_opt.hs_border_size),
+                    disp_opt.score_font, no_text_colour,
+                    self.screen)
 
         pygame.display.flip()

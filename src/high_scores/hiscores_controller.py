@@ -16,7 +16,6 @@ class HiscoresController:
                  display_options: DisplayOptions,
                  state: HiscoresState = HiscoresState.VIEW_HISCORES) -> None:
         self.hse = HiscoresEngine(hiscores_file)
-        self.hse.parse_hiscores_file()
         self.hsr = HiscoresRenderer(screen, display_options)
         self.state = state
 
@@ -30,6 +29,7 @@ class HiscoresController:
                     pygame.event.get())
 
             elif self.state == HiscoresState.VIEW_HISCORES:
+                self.hse.sort_scores()
                 self.hsr.render_leaderboard(self.hse.hiscores,
                                             self.hse.curent_page)
                 self.state = self.hse.handle_keystroke_view(

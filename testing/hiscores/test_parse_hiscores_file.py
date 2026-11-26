@@ -29,5 +29,5 @@ def engine() -> HiscoresEngine:
     ])
 def test_render_leaderboard(test_file: str, expected: str) -> None:
     hse = HiscoresEngine(test_file)
-    hse.parse_hiscores_file()
+    print(hse.hiscores)
     print(f"\nExpected: {expected}")
