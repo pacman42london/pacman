@@ -239,6 +239,9 @@ def step_ghost(session: Session, ghost) -> None:
 def update(session: Session, dt: float) -> None:
     dt = min(dt, MAX_DT)
     world = session.world
+    if world.time_left <= 0:
+        session.state = GameState.GAME_OVER
+        return
     world.time_left -= dt
     for idx, ghost in enumerate(session.world.ghosts):
         if ghost.mode == GhostMode.EXPOSED:
