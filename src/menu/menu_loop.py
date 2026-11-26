@@ -1,17 +1,12 @@
 from .menu_engine import move_through_menu
 from .menu_renderer import MenuRenderer
-from .menu_state import Menu, MenuSignal
+from .menu_state import Menu, MenuSignal, MenuLabels
 from typing import Generic, TypeVar, Any
 import pygame
 from enum import Enum
 
 S = TypeVar("S")
 
-class MenuLabels(Enum):
-    ProgramMenu = "Main Menu"
-    SettingsMenu = "Settings"
-    ThemeMenu = "Colour Theme"
-    GameMenu = ""
 
 class MenuLoop(Generic[S]):
     def __init__(self, renderer: MenuRenderer,

@@ -32,8 +32,15 @@ class MenuSignal(Enum):
     WINDOW_CLOSED = "window_closed"
 
 
+class MenuLabels(Enum):
+    ProgramMenu = "Main Menu"
+    SettingsMenu = "Settings"
+    ThemeMenu = "Colour Theme"
+    GameMenu = ""
+
+
 class Menu:
     def __init__(self, fields: Sequence[Enum]) -> None:
         self.fields = fields
-        self.title = "Aloha"
+        self.title = ""
         self.selected = 0
