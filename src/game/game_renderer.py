@@ -86,12 +86,12 @@ class GameRenderer:
             "west": pygame.Rect(x_screen, y_screen,
                                 line_width, self.cell_height + line_width)
         }
-        if (cell.north and cell_y != 0 and
-                not self.grid.is_sealed(cell_x, cell_y - 1)):
+        if (cell.north and not (cell_y != 0 and
+                                self.grid.is_sealed(cell_x, cell_y - 1))):
             pygame.draw.rect(self.screen,
                              disp_opt.draw_colour, rects['north'])
-        if (cell.west and cell_x != 0 and
-                not self.grid.is_sealed(cell_x - 1, cell_y)):
+        if (cell.west and not (cell_x != 0 and
+                               self.grid.is_sealed(cell_x - 1, cell_y))):
             pygame.draw.rect(self.screen,
                              disp_opt.draw_colour, rects['west'])
 
