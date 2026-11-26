@@ -61,7 +61,9 @@ class GameController:
         self.gr.countdown_game(self.session)
         while True:
             state = self.run()
-            if state == GameState.QUIT:
+            if (state == GameState.QUIT
+                    and self.session.prev_state == GameState.PLAYING
+                    and self.session.score > 0):
                 return ProgramState.HIGH_SCORES
             if state == GameState.MENU:
                 state = MenuLoop[GameState](self.mr,

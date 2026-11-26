@@ -110,6 +110,8 @@ def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
         elif state == GameState.PAUSED and event.key == pygame.K_SPACE:
             session.state = session.prev_state
         elif event.key == pygame.K_ESCAPE:
+            session.prev_state = session.state
+            session.score += session.world.level_score
             session.state = GameState.QUIT
         elif event.key == pygame.K_m:
             session.prev_state = state
