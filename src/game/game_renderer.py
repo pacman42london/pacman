@@ -202,8 +202,11 @@ class GameRenderer:
                                  ghost_surf.get_rect(
                                      center=(x_screen, y_screen)))
             elif ghost.mode == GhostMode.EXPOSED:
-                ghost_surf = self.ghost_surfaces[
-                    disp_opt.ghost_colour_scared]
+                ghost_surf = self.ghost_surfaces[disp_opt.ghost_colour_scared]
+                # ghost flashes in last 3 seconds of exposed
+                if ghost.exposed_left < 3:
+                    if int(max(ghost.exposed_left, 0) ** 0.5 * 16) % 2 == 0:
+                        ghost_surf = self.ghost_surfaces[colour]
                 self.screen.blit(ghost_surf,
                                  ghost_surf.get_rect(
                                      center=(x_screen, y_screen)))
@@ -211,6 +214,7 @@ class GameRenderer:
                 if ghost.respawn_left > 3:
                     continue
                 else:
+                    # ghost fades back in over last 3 seconds
                     ghost_surf.set_alpha(255 * (1 - ghost.respawn_left / 3))
                     self.screen.blit(ghost_surf,
                                      ghost_surf.get_rect(
