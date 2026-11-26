@@ -17,7 +17,7 @@ class ProgramController:
     Depending on the state, launch corresponding controller
     """
     def __init__(self) -> None:
-        self.display_options = DARK_THEME
+        self.display_options = LIGHT_THEME
         pygame.init()
         self.screen = pygame.display.set_mode(
             (self.display_options.screen_width,

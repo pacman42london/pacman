@@ -79,12 +79,12 @@ class GameRenderer:
             "north": pygame.Rect(x_screen, y_screen,
                                  self.cell_width + line_width, line_width),
             "east": pygame.Rect(x_screen + self.cell_width,
-                                y_screen + line_width,
-                                line_width, self.cell_height),
+                                y_screen,
+                                line_width, self.cell_height + line_width),
             "south": pygame.Rect(x_screen, y_screen + self.cell_height,
                                  self.cell_width + line_width, line_width),
-            "west": pygame.Rect(x_screen, y_screen + line_width,
-                                line_width, self.cell_height)
+            "west": pygame.Rect(x_screen, y_screen,
+                                line_width, self.cell_height + line_width)
         }
         if cell.north:
             pygame.draw.rect(self.screen,
@@ -102,9 +102,10 @@ class GameRenderer:
     def draw_sealed_cell(self, cell_x: int, cell_y: int) -> None:
         x_screen, y_screen = self.xy_to_screen(cell_x, cell_y)
         rect = (x_screen, y_screen,
-                self.cell_width, self.cell_height)
+                self.cell_width + 0.5 * self.line_width,
+                self.cell_height + self.line_width)
         pygame.draw.rect(self.screen,
-                         self.display_options.draw_colour,
+                         self.display_options.pacgum_colour,
                          rect)
 
     def draw_maze(self) -> None:
@@ -301,9 +302,11 @@ class GameRenderer:
 
             render_text(text,
                         (disp_opt.screen_width / 2,
-                         disp_opt.screen_height / 2 - disp_opt.border_size),
+                         (disp_opt.screen_height / 2 -
+                          2 * disp_opt.border_size)),
                         disp_opt.announce_font, disp_opt.text_colour,
-                        self.screen, alignment="center")
+                        self.screen, alignment="center",
+                        background_colour=disp_opt.background_colour)
             pygame.display.flip()
             time.sleep(1)
 
@@ -311,14 +314,16 @@ class GameRenderer:
         disp_opt = self.display_options
         render_text("GAME",
                     (disp_opt.screen_width / 2,
-                        disp_opt.screen_height / 2 - disp_opt.border_size),
+                        disp_opt.screen_height / 2 - 2 * disp_opt.border_size),
                     disp_opt.announce_font, disp_opt.text_colour,
-                    self.screen, alignment="center")
+                    self.screen, alignment="center",
+                    background_colour=disp_opt.background_colour)
         render_text("OVER",
                     (disp_opt.screen_width / 2,
-                        disp_opt.screen_height / 2 + disp_opt.border_size),
+                        disp_opt.screen_height / 2 + 2 * disp_opt.border_size),
                     disp_opt.announce_font, disp_opt.text_colour,
-                    self.screen, alignment="center")
+                    self.screen, alignment="center",
+                    background_colour=disp_opt.background_colour)
         pygame.display.flip()
         time.sleep(2)
 
@@ -326,13 +331,15 @@ class GameRenderer:
         disp_opt = self.display_options
         render_text(f"LEVEL {self.world.level}",
                     (disp_opt.screen_width / 2,
-                        disp_opt.screen_height / 2 - disp_opt.border_size),
+                        disp_opt.screen_height / 2 - 2 * disp_opt.border_size),
                     disp_opt.announce_font, disp_opt.text_colour,
-                    self.screen, alignment="center")
+                    self.screen, alignment="center",
+                    background_colour=disp_opt.background_colour)
         render_text("COMPLETE",
                     (disp_opt.screen_width / 2,
                         disp_opt.screen_height / 2 + disp_opt.border_size),
                     disp_opt.announce_font, disp_opt.text_colour,
-                    self.screen, alignment="center")
+                    self.screen, alignment="center",
+                    background_colour=disp_opt.background_colour)
         pygame.display.flip()
         time.sleep(2)
