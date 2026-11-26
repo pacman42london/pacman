@@ -21,10 +21,7 @@ class MenuLoop(Generic[S]):
         selected = 0 if self.curr_choice is None else self.curr_choice
         self.menu.selected = selected
         while True:
-            #print(f"value to be passed to move_through: {selected}")
-            #print(f"self.curr_chocie: {self.curr_choice}")
             for event in pygame.event.get():
-
                 choice = move_through_menu(self.menu,
                                            event,
                                            curr_choice=selected)

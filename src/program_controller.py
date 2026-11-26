@@ -53,7 +53,6 @@ class ProgramController:
                 state, choice = MenuLoop[ProgramState](self.mr,
                                                        self.m_options,
                                                        choice=0).run()
-                print(f"program_controller - CHOICE: {choice}, STATE: {state}")
                 if state == ProgramState.HIGH_SCORES:
                     self.hsc = HiscoresController("hiscores.json",
                                                   self.screen,
@@ -61,15 +60,15 @@ class ProgramController:
                     state = self.hsc.hiscores_loop(self.score)
             elif state == ProgramState.SETTINGS:
                 state, choice = MenuLoop[ProgramState](self.mr,
-                                               self.set_options,
+                                                       self.set_options,
                                                        choice=0).run()
             elif state == ProgramState.COLOUR_THEME:
                 choice = 0
                 while True:
                     result, choice = MenuLoop[DisplayOptions
-                                     | ProgramState](self.mr,
-                                                     self.t_opts,
-                                                     choice).run()
+                                              | ProgramState](self.mr,
+                                                              self.t_opts,
+                                                              choice).run()
                     if isinstance(result, ProgramState):
                         state = result
                         break
