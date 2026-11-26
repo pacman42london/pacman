@@ -44,7 +44,8 @@ class GameController:
         self.session.world = build_world(self.config, level)
         self.session.state = state
         self.gr.setup_maze(self.session.world)
-        self.gr.countdown_game(self.session)
+        if self.session.animation_on:
+            self.gr.countdown_game(self.session)
 
     def run(self) -> GameState:
         session = self.session
@@ -58,10 +59,13 @@ class GameController:
         return session.state
 
     def game_loop(self) -> ProgramState:
-        self.gr.countdown_game(self.session)
+        if self.session.animation_on:
+            self.gr.countdown_game(self.session)
         while True:
             state = self.run()
-            if state == GameState.QUIT:
+            if (state == GameState.QUIT
+                    and self.session.prev_state == GameState.PLAYING
+                    and self.session.score > 0):
                 return ProgramState.HIGH_SCORES
             if state == GameState.MENU:
                 state = MenuLoop[GameState](self.mr,
@@ -77,10 +81,14 @@ class GameController:
                 continue
             if state == GameState.LEVEL_COMPLETE:
                 self.gr.level_complete()
-                if self.level == self.num_lvl:
+                if (self.level == self.num_lvl
+                        and self.session.score > 0
+                        and self.session.prev_state == GameState.PLAYING):
                     return ProgramState.HIGH_SCORES
                 self.load_level(self.level+1, self.session.prev_state)
                 continue
             if state == GameState.GAME_OVER:
-                return ProgramState.HIGH_SCORES
+                if (self.session.score > 0
+                        and self.session.prev_state == GameState.PLAYING):
+                    return ProgramState.HIGH_SCORES
             return ProgramState.MAIN_MENU

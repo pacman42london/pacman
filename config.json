@@ -69,5 +69,5 @@
     ],
     "lives": 3,
     "seed": 42,
-    "level_max_time": 60
+    "level_max_time": 5
 }
