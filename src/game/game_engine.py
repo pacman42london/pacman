@@ -133,6 +133,7 @@ def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
 def lose_life(session: Session) -> None:
     session.lives -= 1
     if session.lives <= 0:
+        session.score += session.world.level_score
         session.state = GameState.GAME_OVER
         return
     player = session.world.player
@@ -168,8 +169,6 @@ def check_ghost_status(session: Session) -> None:
 
 
 def step_player(session: Session) -> None:
-    if not session.lives:
-        session.state = GameState.GAME_OVER
     player = session.world.player
     wanted = player.wanted_direction
     x, y = player.cell
@@ -241,6 +240,7 @@ def update(session: Session, dt: float) -> None:
     dt = min(dt, MAX_DT)
     world = session.world
     if world.time_left <= 0:
+        session.score += session.world.level_score
         session.state = GameState.GAME_OVER
         return
     world.time_left -= dt
