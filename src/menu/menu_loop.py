@@ -7,13 +7,19 @@ from enum import Enum
 
 S = TypeVar("S")
 
+class MenuLabels(Enum):
+    ProgramMenu = "Main Menu"
+    SettingsMenu = "Settings"
+    ThemeMenu = "Colour Theme"
+    GameMenu = ""
 
 class MenuLoop(Generic[S]):
     def __init__(self, renderer: MenuRenderer,
-                 actions: dict[Enum, S],
-                 title: str) -> None:
-        self.menu = Menu([k for k in actions if k != MenuSignal.WINDOW_CLOSED],
-                         title)
+                 actions: dict[Enum, S]) -> None:
+        self.menu = Menu([k for k in actions if k != MenuSignal.WINDOW_CLOSED])
+        self.raw_label = type(self.menu.fields[0]).__name__
+
+        setattr(self.menu, "title", MenuLabels[self.raw_label].value)
         self.mr = renderer
         self.actions = actions
 
