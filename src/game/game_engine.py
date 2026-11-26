@@ -158,6 +158,7 @@ def check_ghost_status(session: Session) -> None:
             ghost.mode = GhostMode.EATEN
             ghost.cell = ghost.home
             ghost.prev_cell = ghost.home
+            ghost.acc = 0.0
             session.world.level_score += ghost.points_per_ghost
             ghost.respawn_left = ghost.respawn_time
         elif (ghost.mode == GhostMode.CHASE
