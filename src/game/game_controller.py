@@ -2,9 +2,8 @@ from preprocessors import Parser
 from .game_renderer import GameRenderer
 from .game_utils import GameState, Session
 from .game_engine import build_world, handle_keystroke, update
-from menu import MenuRenderer, MenuLoop, GameMenu
+from menu import MenuRenderer, MenuLoop, RESUME_MENU_OPTIONS
 from shared_utils import ProgramState, DisplayOptions
-from enum import Enum
 import pygame
 
 
@@ -33,18 +32,15 @@ class GameController:
         self.mr = MenuRenderer(screen, display_options)
         self.level = 1
         self.gr.setup_maze(self.session.world)
-        self.m_options: dict[Enum, GameState | ProgramState] = {
-                GameMenu.RESUME: GameState.PLAYING,
-                GameMenu.BACK_TO_MENU: ProgramState.MAIN_MENU,
-                GameMenu.QUIT_GAME: GameState.QUIT,
-            }
+        self.m_options = RESUME_MENU_OPTIONS
 
     def load_level(self, level: int, state) -> None:
         self.level = level
         self.session.world = build_world(self.config, level)
         self.session.state = state
         self.gr.setup_maze(self.session.world)
-        self.gr.countdown_game(self.session)
+        if self.session.animation_on:
+            self.gr.countdown_game(self.session)
 
     def run(self) -> GameState:
         session = self.session
@@ -58,14 +54,18 @@ class GameController:
         return session.state
 
     def game_loop(self) -> ProgramState:
-        self.gr.countdown_game(self.session)
+        if self.session.animation_on:
+            self.gr.countdown_game(self.session)
         while True:
             state = self.run()
-            if state == GameState.QUIT:
+            if (state == GameState.QUIT
+                    and self.session.prev_state == GameState.PLAYING
+                    and self.session.score > 0):
                 return ProgramState.HIGH_SCORES
             if state == GameState.MENU:
-                state = MenuLoop[GameState](self.mr,
-                                            self.m_options).run()
+                state, choice = MenuLoop[GameState](self.mr,
+                                                    self.m_options,
+                                                    choice=0).run()
                 if state == ProgramState.MAIN_MENU:
                     return ProgramState.MAIN_MENU
                 if state == GameState.QUIT:
@@ -77,10 +77,14 @@ class GameController:
                 continue
             if state == GameState.LEVEL_COMPLETE:
                 self.gr.level_complete()
-                if self.level == self.num_lvl:
+                if (self.level == self.num_lvl
+                        and self.session.score > 0
+                        and self.session.prev_state == GameState.PLAYING):
                     return ProgramState.HIGH_SCORES
                 self.load_level(self.level+1, self.session.prev_state)
                 continue
             if state == GameState.GAME_OVER:
-                return ProgramState.HIGH_SCORES
+                if (self.session.score > 0
+                        and self.session.prev_state == GameState.PLAYING):
+                    return ProgramState.HIGH_SCORES
             return ProgramState.MAIN_MENU

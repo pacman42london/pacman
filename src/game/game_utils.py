@@ -139,6 +139,7 @@ class Session:
     score: int = 0
     lives: int = 3
     levels_completed: int = 0
+    animation_on: bool = True
 
 
 KEY_TO_D = {
