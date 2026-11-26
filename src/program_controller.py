@@ -1,15 +1,12 @@
 from game import GameController
 from menu import (MenuRenderer,
                   MenuLoop,
-                  ProgramMenu,
-                  SettingsMenu,
-                  ThemeMenu,
-                  MenuSignal)
-from shared_utils import ProgramState
+                  MAIN_MENU_OPTIONS,
+                  SETTINGS_OPTIONS,
+                  THEME_OPTIONS)
+from shared_utils import ProgramState, DARK_THEME, DisplayOptions
 from high_scores import HiscoresController, HiscoresState
-from enum import Enum
 import pygame
-from shared_utils import DARK_THEME, LIGHT_THEME, GREYSCALE, DisplayOptions
 
 
 class ProgramController:
@@ -18,7 +15,7 @@ class ProgramController:
     Depending on the state, launch corresponding controller
     """
     def __init__(self) -> None:
-        self.display_options = LIGHT_THEME
+        self.display_options = DARK_THEME
         pygame.init()
         self.screen = pygame.display.set_mode(
             (self.display_options.screen_width,
@@ -28,27 +25,9 @@ class ProgramController:
         self.mr = MenuRenderer(self.screen,
                                self.display_options)
         self.score = 0
-        self.m_options: dict[Enum, ProgramState] = {
-            ProgramMenu.PLAY: ProgramState.GAME,
-            ProgramMenu.HISCORES: ProgramState.HIGH_SCORES,
-            ProgramMenu.SETTINGS: ProgramState.SETTINGS,
-            ProgramMenu.QUIT: ProgramState.QUIT,
-            MenuSignal.WINDOW_CLOSED: ProgramState.QUIT,
-            }
-        self.set_options: dict[Enum, ProgramState] = {
-            SettingsMenu.CHEAT_MODE: ProgramState.CHEAT_MODE,
-            SettingsMenu.COLOUR_THEME: ProgramState.COLOUR_THEME,
-            SettingsMenu.RETURN: ProgramState.MAIN_MENU,
-            MenuSignal.WINDOW_CLOSED: ProgramState.QUIT,
-            }
-        self.t_opts: dict[Enum, DisplayOptions | ProgramState] = {
-            ThemeMenu.DARK_THEME: DARK_THEME,
-            ThemeMenu.LIGHT_THEME: LIGHT_THEME,
-            ThemeMenu.GREYSCALE: GREYSCALE,
-            ThemeMenu.RETURN: ProgramState.SETTINGS,
-            MenuSignal.WINDOW_CLOSED: ProgramState.QUIT,
-
-                }
+        self.m_options = MAIN_MENU_OPTIONS
+        self.set_options = SETTINGS_OPTIONS
+        self.t_opts = THEME_OPTIONS
 
     def program_loop(self) -> None:
         state = self.program_state

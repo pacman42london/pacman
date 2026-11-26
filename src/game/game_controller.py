@@ -2,9 +2,8 @@ from preprocessors import Parser
 from .game_renderer import GameRenderer
 from .game_utils import GameState, Session
 from .game_engine import build_world, handle_keystroke, update
-from menu import MenuRenderer, MenuLoop, GameMenu
+from menu import MenuRenderer, MenuLoop, RESUME_MENU_OPTIONS
 from shared_utils import ProgramState, DisplayOptions
-from enum import Enum
 import pygame
 
 
@@ -33,11 +32,7 @@ class GameController:
         self.mr = MenuRenderer(screen, display_options)
         self.level = 1
         self.gr.setup_maze(self.session.world)
-        self.m_options: dict[Enum, GameState | ProgramState] = {
-                GameMenu.RESUME: GameState.PLAYING,
-                GameMenu.BACK_TO_MENU: ProgramState.MAIN_MENU,
-                GameMenu.QUIT_GAME: GameState.QUIT,
-            }
+        self.m_options = RESUME_MENU_OPTIONS
 
     def load_level(self, level: int, state) -> None:
         self.level = level
