@@ -42,44 +42,40 @@ class ProgramController:
             ThemeMenu.DARK_THEME: DARK_THEME,
             ThemeMenu.LIGHT_THEME: LIGHT_THEME,
             ThemeMenu.GREYSCALE: GREYSCALE,
-            ThemeMenu.RETURN: ProgramState.MAIN_MENU,
+            ThemeMenu.RETURN: ProgramState.SETTINGS,
 
                 }
 
     def program_loop(self) -> None:
         state = self.program_state
-        choice = 0
         while self.program_state != ProgramState.QUIT:
-
             if state == ProgramState.MAIN_MENU:
                 state, choice = MenuLoop[ProgramState](self.mr,
                                                        self.m_options,
-                                                       choice).run()
+                                                       choice=0).run()
                 print(f"program_controller - CHOICE: {choice}, STATE: {state}")
                 if state == ProgramState.HIGH_SCORES:
                     self.hsc = HiscoresController("hiscores.json",
                                                   self.screen,
                                                   self.display_options)
                     state = self.hsc.hiscores_loop(self.score)
-                if state == ProgramState.SETTINGS:
-                    state, choice = MenuLoop[ProgramState](self.mr,
-                                                   self.set_options,
-                                                           choice).run()
-                    if state == ProgramState.COLOUR_THEME:
-                        print("CHOICE ", choice)
-                        state, choice = MenuLoop[DisplayOptions
-                                         | ProgramState](self.mr,
-                                                         self.t_opts,
-                                                         choice).run()
-                        while state != ProgramState.MAIN_MENU:
-                            self.display_options = state
-                            self.mr = MenuRenderer(self.screen,
-                                                   self.display_options)
-                            state, choice = MenuLoop[DisplayOptions
-                                             | ProgramState](self.mr,
-                                                             self.t_opts,
-                                                             choice).run()
-                continue
+            elif state == ProgramState.SETTINGS:
+                state, choice = MenuLoop[ProgramState](self.mr,
+                                               self.set_options,
+                                                       choice=0).run()
+            elif state == ProgramState.COLOUR_THEME:
+                choice = 0
+                while True:
+                    result, choice = MenuLoop[DisplayOptions
+                                     | ProgramState](self.mr,
+                                                     self.t_opts,
+                                                     choice).run()
+                    if isinstance(result, ProgramState):
+                        state = result
+                        break
+                    self.display_options = result
+                    self.mr = MenuRenderer(self.screen,
+                                           self.display_options)
             elif (state == ProgramState.GAME
                   or state == ProgramState.CHEAT_MODE):
                 self.gc = GameController("config.json",
