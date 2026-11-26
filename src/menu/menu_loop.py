@@ -10,8 +10,10 @@ S = TypeVar("S")
 
 class MenuLoop(Generic[S]):
     def __init__(self, renderer: MenuRenderer,
-                 actions: dict[Enum, S]) -> None:
-        self.menu = Menu([k for k in actions if k != MenuSignal.WINDOW_CLOSED])
+                 actions: dict[Enum, S],
+                 title: str) -> None:
+        self.menu = Menu([k for k in actions if k != MenuSignal.WINDOW_CLOSED],
+                         title)
         self.mr = renderer
         self.actions = actions
 

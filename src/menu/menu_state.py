@@ -33,6 +33,7 @@ class MenuSignal(Enum):
 
 
 class Menu:
-    def __init__(self, fields: Sequence[Enum]) -> None:
+    def __init__(self, fields: Sequence[Enum], title: str) -> None:
         self.fields = fields
+        self.title = title
         self.selected = 0

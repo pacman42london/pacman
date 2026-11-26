@@ -52,7 +52,8 @@ class ProgramController:
 
             if state == ProgramState.MAIN_MENU:
                 state = MenuLoop[ProgramState](self.mr,
-                                               self.m_options).run()
+                                               self.m_options,
+                                               "Main Menu").run()
                 if state == ProgramState.HIGH_SCORES:
                     self.hsc = HiscoresController("hiscores.json",
                                                   self.screen,
@@ -60,18 +61,22 @@ class ProgramController:
                     state = self.hsc.hiscores_loop(self.score)
                 if state == ProgramState.SETTINGS:
                     state = MenuLoop[ProgramState](self.mr,
-                                                   self.set_options).run()
+                                                   self.set_options,
+                                                   "Settings").run()
                     if state == ProgramState.COLOUR_THEME:
                         state = MenuLoop[DisplayOptions
                                          | ProgramState](self.mr,
-                                                         self.t_opts).run()
+                                                         self.t_opts,
+                                                         "Colour Theme").run()
                         while state != ProgramState.MAIN_MENU:
                             self.display_options = state
                             self.mr = MenuRenderer(self.screen,
                                                    self.display_options)
                             state = MenuLoop[DisplayOptions
                                              | ProgramState](self.mr,
-                                                             self.t_opts).run()
+                                                             self.t_opts,
+                                                             "Colour "
+                                                             "Themes").run()
                 continue
             elif (state == ProgramState.GAME
                   or state == ProgramState.CHEAT_MODE):
