@@ -77,7 +77,7 @@ class GameRenderer:
         x_screen, y_screen = self.xy_to_screen(cell_x, cell_y)
         rects = {
             "north": pygame.Rect(x_screen, y_screen,
-                                 self.cell_width + line_width, line_width),
+                                 self.cell_width, line_width),
             "east": pygame.Rect(x_screen + self.cell_width,
                                 y_screen,
                                 line_width, self.cell_height + line_width),
@@ -86,24 +86,27 @@ class GameRenderer:
             "west": pygame.Rect(x_screen, y_screen,
                                 line_width, self.cell_height + line_width)
         }
-        if cell.north:
+        if (cell.north and cell_y != 0 and
+                not self.grid.is_sealed(cell_x, cell_y - 1)):
             pygame.draw.rect(self.screen,
                              disp_opt.draw_colour, rects['north'])
-        if cell.east:
-            pygame.draw.rect(self.screen,
-                             disp_opt.draw_colour, rects['east'])
-        if cell.south:
-            pygame.draw.rect(self.screen,
-                             disp_opt.draw_colour, rects['south'])
-        if cell.west:
+        if (cell.west and cell_x != 0 and
+                not self.grid.is_sealed(cell_x - 1, cell_y)):
             pygame.draw.rect(self.screen,
                              disp_opt.draw_colour, rects['west'])
+
+        if (cell_x == self.maze_width - 1) and cell.east:
+            pygame.draw.rect(self.screen,
+                             disp_opt.draw_colour, rects['east'])
+        if (cell_y == self.maze_height - 1) and cell.south:
+            pygame.draw.rect(self.screen,
+                             disp_opt.draw_colour, rects['south'])
 
     def draw_sealed_cell(self, cell_x: int, cell_y: int) -> None:
         x_screen, y_screen = self.xy_to_screen(cell_x, cell_y)
         rect = (x_screen, y_screen,
-                self.cell_width + 0.5 * self.line_width,
-                self.cell_height + self.line_width)
+                self.cell_width + self.line_width,
+                self.cell_height + 0.5 * self.line_width)
         pygame.draw.rect(self.screen,
                          self.display_options.pacgum_colour,
                          rect)
