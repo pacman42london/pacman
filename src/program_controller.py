@@ -3,7 +3,8 @@ from menu import (MenuRenderer,
                   MenuLoop,
                   ProgramMenu,
                   SettingsMenu,
-                  ThemeMenu)
+                  ThemeMenu,
+                  MenuSignal)
 from shared_utils import ProgramState
 from high_scores import HiscoresController, HiscoresState
 from enum import Enum
@@ -32,17 +33,20 @@ class ProgramController:
             ProgramMenu.HISCORES: ProgramState.HIGH_SCORES,
             ProgramMenu.SETTINGS: ProgramState.SETTINGS,
             ProgramMenu.QUIT: ProgramState.QUIT,
+            MenuSignal.WINDOW_CLOSED: ProgramState.QUIT,
             }
         self.set_options: dict[Enum, ProgramState] = {
             SettingsMenu.CHEAT_MODE: ProgramState.CHEAT_MODE,
             SettingsMenu.COLOUR_THEME: ProgramState.COLOUR_THEME,
             SettingsMenu.RETURN: ProgramState.MAIN_MENU,
+            MenuSignal.WINDOW_CLOSED: ProgramState.QUIT,
             }
         self.t_opts: dict[Enum, DisplayOptions | ProgramState] = {
             ThemeMenu.DARK_THEME: DARK_THEME,
             ThemeMenu.LIGHT_THEME: LIGHT_THEME,
             ThemeMenu.GREYSCALE: GREYSCALE,
             ThemeMenu.RETURN: ProgramState.SETTINGS,
+            MenuSignal.WINDOW_CLOSED: ProgramState.QUIT,
 
                 }
 
