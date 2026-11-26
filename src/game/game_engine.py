@@ -134,6 +134,7 @@ def lose_life(session: Session) -> None:
     session.lives -= 1
     if session.lives <= 0:
         session.score += session.world.level_score
+        session.prev_state = session.state
         session.state = GameState.GAME_OVER
         return
     player = session.world.player
@@ -241,6 +242,7 @@ def update(session: Session, dt: float) -> None:
     world = session.world
     if world.time_left <= 0:
         session.score += session.world.level_score
+        session.prev_state = session.state
         session.state = GameState.GAME_OVER
         return
     world.time_left -= dt
