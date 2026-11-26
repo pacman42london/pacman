@@ -5,7 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 class HiscoreEntry(BaseModel):
     model_config = ConfigDict(extra="forbid")
     name: str = Field(min_length=1, max_length=5)
-    score: int = Field(ge=0)
+    score: int = Field(gt=0)
 
 
 class HiscoresParser:
