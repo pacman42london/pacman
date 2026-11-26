@@ -10,15 +10,22 @@ S = TypeVar("S")
 
 class MenuLoop(Generic[S]):
     def __init__(self, renderer: MenuRenderer,
-                 actions: dict[Enum, S]) -> None:
+                 actions: dict[Enum, S],
+                 choice: int | None = None) -> None:
         self.menu = Menu([k for k in actions if k != MenuSignal.WINDOW_CLOSED])
         self.mr = renderer
         self.actions = actions
+        self.curr_choice = choice
 
     def run(self) -> Any:
+        selected = 0 if self.curr_choice is None else self.curr_choice
+        self.menu.selected = selected
         while True:
             for event in pygame.event.get():
-                choice = move_through_menu(self.menu, event)
-                if choice is not None:
-                    return self.actions[choice]
+                choice = move_through_menu(self.menu,
+                                           event,
+                                           curr_choice=selected)
+                selected = choice[1]
+                if choice[0] is not None:
+                    return (self.actions[choice[0]], selected)
             self.mr.render(self.menu)

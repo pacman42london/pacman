@@ -68,8 +68,9 @@ class GameController:
                     and self.session.score > 0):
                 return ProgramState.HIGH_SCORES
             if state == GameState.MENU:
-                state = MenuLoop[GameState](self.mr,
-                                            self.m_options).run()
+                state, choice = MenuLoop[GameState](self.mr,
+                                                    self.m_options,
+                                                    choice=0).run()
                 if state == ProgramState.MAIN_MENU:
                     return ProgramState.MAIN_MENU
                 if state == GameState.QUIT:

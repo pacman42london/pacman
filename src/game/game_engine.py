@@ -147,6 +147,10 @@ def lose_life(session: Session) -> None:
     player.prev_cell = spawn
     player.acc = 0.0
     player.wanted_direction = None
+    for ghost in session.world.ghosts:
+        ghost.cell = ghost.home
+        ghost.prev_cell = ghost.home
+        ghost.acc = 0.0
 
 
 def check_ghost_status(session: Session) -> None:
