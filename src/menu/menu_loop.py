@@ -5,6 +5,7 @@ from typing import Generic, TypeVar, Any
 import pygame
 from enum import Enum
 
+
 S = TypeVar("S")
 
 

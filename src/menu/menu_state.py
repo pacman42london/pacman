@@ -1,5 +1,10 @@
 from enum import Enum
 from typing import Sequence
+from shared_utils import (ProgramState,
+                          DARK_THEME,
+                          LIGHT_THEME,
+                          GREYSCALE,
+                          DisplayOptions)
 
 
 class ProgramMenu(Enum):
@@ -36,3 +41,29 @@ class Menu:
     def __init__(self, fields: Sequence[Enum]) -> None:
         self.fields = fields
         self.selected = 0
+
+
+MAIN_MENU_OPTIONS: dict[Enum, ProgramState] = {
+    ProgramMenu.PLAY: ProgramState.GAME,
+    ProgramMenu.HISCORES: ProgramState.HIGH_SCORES,
+    ProgramMenu.SETTINGS: ProgramState.SETTINGS,
+    ProgramMenu.QUIT: ProgramState.QUIT,
+    MenuSignal.WINDOW_CLOSED: ProgramState.QUIT,
+}
+
+
+SETTINGS_OPTIONS: dict[Enum, ProgramState] = {
+    SettingsMenu.CHEAT_MODE: ProgramState.CHEAT_MODE,
+    SettingsMenu.COLOUR_THEME: ProgramState.COLOUR_THEME,
+    SettingsMenu.RETURN: ProgramState.MAIN_MENU,
+    MenuSignal.WINDOW_CLOSED: ProgramState.QUIT,
+}
+
+
+THEME_OPTIONS: dict[Enum, DisplayOptions | ProgramState] = {
+    ThemeMenu.DARK_THEME: DARK_THEME,
+    ThemeMenu.LIGHT_THEME: LIGHT_THEME,
+    ThemeMenu.GREYSCALE: GREYSCALE,
+    ThemeMenu.RETURN: ProgramState.SETTINGS,
+    MenuSignal.WINDOW_CLOSED: ProgramState.QUIT,
+}
