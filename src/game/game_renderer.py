@@ -223,10 +223,9 @@ class GameRenderer:
         char_r = self.char_size
 
         x_screen, y_screen = self.xy_to_screen(x + 0.5, y + 0.5)
-        centre = pygame.Vector2(x_screen, y_screen)
         pygame.draw.circle(self.screen,
                            self.display_options.pacman_colour,
-                           centre, char_r)
+                           (x_screen, y_screen), char_r)
 
         # defines pacman mouth opening and closing
         progress = max(x % 1, y % 1)
