@@ -5,6 +5,7 @@ from shared_utils import (ProgramState,
                           LIGHT_THEME,
                           GREYSCALE,
                           DisplayOptions)
+from game.game_utils import GameState
 
 
 class ProgramMenu(Enum):
@@ -66,4 +67,11 @@ THEME_OPTIONS: dict[Enum, DisplayOptions | ProgramState] = {
     ThemeMenu.GREYSCALE: GREYSCALE,
     ThemeMenu.RETURN: ProgramState.SETTINGS,
     MenuSignal.WINDOW_CLOSED: ProgramState.QUIT,
+}
+
+
+RESUME_MENU_OPTIONS: dict[Enum, GameState | ProgramState] = {
+    GameMenu.RESUME: GameState.PLAYING,
+    GameMenu.BACK_TO_MENU: ProgramState.MAIN_MENU,
+    GameMenu.QUIT_GAME: GameState.QUIT,
 }
