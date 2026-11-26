@@ -119,6 +119,8 @@ def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
         elif state == GameState.CHEAT_MODE and event.key == pygame.K_s:
             session.prev_state = state
             session.state = GameState.LEVEL_COMPLETE
+        elif event.key == pygame.K_TAB:
+            session.animation_on = not session.animation_on
 
     if keys_pressed == []:
         last_wanted_direction = session.world.player.wanted_direction
