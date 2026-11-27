@@ -124,9 +124,7 @@ def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
             # pygame.key.set_repeat(200, 80)
             # key = pygame.key.get_pressed()
             # print(f"event.key: {event.key}, res - {key[event.key]}")
-            session.legend = True
-        else:
-            session.legend = False
+            session.legend = not session.legend
 
     if keys_pressed == []:
         last_wanted_direction = session.world.player.wanted_direction
