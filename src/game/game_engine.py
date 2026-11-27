@@ -307,3 +307,21 @@ def blinky_target(pacman_pos: tuple[int, int]) -> tuple[int, int]:
 def pinky_target(pacman_pos: tuple[int, int],
                  pacman_direction: Direction) -> tuple[int, int]:
     return (pacman_direction.apply(pacman_pos, steps=4))
+
+
+def inky_target(pacman_pos: tuple[int, int],
+                pacman_direction: Direction,
+                blinky_pos: tuple[int, int]) -> tuple[int, int]:
+    x1, y1 = pacman_direction.apply(pacman_pos, steps=2)
+    x2, y2 = blinky_pos
+    return ((x1 + x2) // 2, (y1 + y2) // 2)
+
+
+def clyde_target(current_pos: tuple[int, int],
+                 pacman_pos: tuple[int, int],
+                 home: tuple[int, int]) -> tuple[int, int]:
+    if ((pacman_pos[0] - current_pos[0]) ** 2 +
+            (pacman_pos[1] - current_pos[1]) ** 2) ** 0.5 > 8:
+        return pacman_pos
+    else:
+        return home
