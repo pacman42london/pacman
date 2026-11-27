@@ -1,6 +1,7 @@
 from preprocessors import MazeGenerator, MazeAdapter, Config
 from .game_utils import (Grid, Direction, Ghost, Player, World,
-                         Session, GameState, GhostMode, KEY_TO_D, MAX_DT)
+                         Session, GameState, GhostMode, KEY_TO_D, MAX_DT,
+                         OPPOSITE_D)
 import pygame
 from random import choice
 
@@ -237,6 +238,9 @@ def step_ghost(session: Session, ghost) -> None:
     ghost.prev_cell = ghost.cell
     available_moves = [direction for direction in Direction
                        if grid.can_move(x, y, direction)]
+    if (len(available_moves) > 1 and
+            OPPOSITE_D[ghost.direction] in available_moves):
+        available_moves.remove(OPPOSITE_D[ghost.direction])
     if ghost.mode == GhostMode.EXPOSED:
         danger_zone = set(danger_cells((x, y), session.world.player.cell))
         safe_moves = [d for d in available_moves

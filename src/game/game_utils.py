@@ -156,4 +156,11 @@ KEY_TO_D = {
         }
 
 
+OPPOSITE_D = {
+    Direction.NORTH: Direction.SOUTH,
+    Direction.EAST: Direction.WEST,
+    Direction.SOUTH: Direction.NORTH,
+    Direction.WEST: Direction.EAST,
+}
+
 MAX_DT = 0.1
