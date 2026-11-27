@@ -3,8 +3,9 @@ from .display_options import (DisplayOptions, DARK_THEME,
                               LIGHT_THEME, GREYSCALE)
 from .render_utils import render_text
 from .return_screen import ReturnScreen, ReturnState
+from .title_screen import TitleScreen
 
 
 __all__ = ["ProgramState", "DisplayOptions", "DARK_THEME",
            "LIGHT_THEME", "GREYSCALE", "render_text",
-           "ReturnScreen", "ReturnState"]
+           "ReturnScreen", "ReturnState", "TitleScreen"]

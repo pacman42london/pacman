@@ -3,9 +3,8 @@ from menu import (MenuRenderer,
                   MenuLoop,
                   MAIN_MENU_OPTIONS,
                   SETTINGS_OPTIONS,
-                  THEME_OPTIONS,
-                  TitleScreen)
-from shared_utils import ProgramState, DARK_THEME, DisplayOptions
+                  THEME_OPTIONS)
+from shared_utils import ProgramState, DARK_THEME, DisplayOptions, TitleScreen
 from high_scores import HiscoresController, HiscoresState
 import pygame
 

@@ -1,5 +1,6 @@
-from shared_utils import ProgramState
-from shared_utils import render_text, DisplayOptions
+from .program_state import ProgramState
+from .display_options import DisplayOptions
+from .render_utils import render_text
 import pygame
 
 
