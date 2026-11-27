@@ -78,23 +78,3 @@ class HiscoresEngine:
                     self.curent_page -= 1
 
         return HiscoresState.VIEW_HISCORES
-
-    def handle_keystroke_return_to_mm(self,
-                                      events: list[pygame.event.Event]
-                                      ) -> HiscoresState:
-        if events and events[0].type == pygame.KEYDOWN:
-            event = events[0]
-            if event.key == pygame.K_RETURN:
-                if self.return_state == HiscoresReturnState.YES:
-                    return HiscoresState.RETURN_TO_MM
-                elif self.return_state == HiscoresReturnState.NO:
-                    self.return_state = HiscoresReturnState.YES
-                    return self.prev_state
-            elif (event.key == pygame.K_LEFT and
-                  self.return_state == HiscoresReturnState.NO):
-                self.return_state = HiscoresReturnState.YES
-            elif (event.key == pygame.K_RIGHT and
-                  self.return_state == HiscoresReturnState.YES):
-                self.return_state = HiscoresReturnState.NO
-
-        return HiscoresState.CONFIRM_RETURN

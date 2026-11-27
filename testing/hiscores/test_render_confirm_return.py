@@ -1,8 +1,8 @@
 import pytest
-from high_scores import HiscoresRenderer, HiscoresReturnState
+from high_scores import HiscoresReturnState
 import pygame
 import time
-from shared_utils import DisplayOptions
+from shared_utils import DisplayOptions, ReturnScreen
 
 
 """
@@ -13,11 +13,11 @@ to show individual tests (-v) and output (-s)
 
 
 @pytest.fixture
-def renderer() -> HiscoresRenderer:
+def renderer() -> ReturnScreen:
     pygame.init()
     screen_dims = (1280, 720)
     screen = pygame.display.set_mode(screen_dims)
-    hsr = HiscoresRenderer(screen, DisplayOptions())
+    hsr = ReturnScreen(screen, DisplayOptions())
     return hsr
 
 
@@ -27,8 +27,7 @@ def renderer() -> HiscoresRenderer:
         (HiscoresReturnState.NO),
         (HiscoresReturnState.YES)
     ])
-def test_render_leaderboard(renderer: HiscoresRenderer,
-                            return_state: HiscoresReturnState) -> None:
-    renderer.render_confirm_return(return_state)
+def test_render_leaderboard(renderer: ReturnScreen) -> None:
+    renderer.render_confirm_return("return to mm")
     time.sleep(3)
     pygame.quit()
