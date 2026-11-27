@@ -3,7 +3,6 @@ from .game_utils import (Grid, Direction, Ghost, Player, World,
                          Session, GameState, GhostMode, KEY_TO_D, MAX_DT,
                          OPPOSITE_D, Personality)
 import pygame
-from random import choice
 
 
 def nearest_target(grid: Grid,
@@ -255,9 +254,27 @@ def step_ghost(session: Session, ghost) -> None:
             available_moves = [opposite_direction]
             ghost.previous_mode = GhostMode.EXPOSED
     if available_moves:
-        ghost.direction = choice(available_moves)
+        ghost.direction = choose_ghost_move(ghost,
+                                            session.world, available_moves)
         ghost.cell = ghost.direction.apply(ghost.cell)
     check_ghost_status(session)
+
+
+def choose_ghost_move(ghost: Ghost,
+                      world: World,
+                      available_moves: list[Direction]
+                      ) -> Direction:
+    target_cell = PERSONALITY_TARGETS[ghost.personality](world)
+    best_direction = available_moves[0]
+    euclidean_best = float('inf')
+    for direction in available_moves:
+        cell = direction.apply(ghost.cell)
+        euclidean_distance = ((target_cell[0] - cell[0]) ** 2 +
+                              (target_cell[1] - cell[1]) ** 2) ** 0.5
+        if euclidean_distance < euclidean_best:
+            euclidean_best = euclidean_distance
+            best_direction = direction
+    return best_direction
 
 
 def update(session: Session, dt: float) -> None:
@@ -301,31 +318,27 @@ def update(session: Session, dt: float) -> None:
             step_ghost(session, ghost)
 
 
-def blinky_target(pacman_pos: tuple[int, int]) -> tuple[int, int]:
-    return pacman_pos
+def blinky_target(world: World) -> tuple[int, int]:
+    return world.player.cell
 
 
-def pinky_target(pacman_pos: tuple[int, int],
-                 pacman_direction: Direction) -> tuple[int, int]:
-    return (pacman_direction.apply(pacman_pos, steps=4))
+def pinky_target(world: World) -> tuple[int, int]:
+    return (world.player.direction.apply(
+        world.player.cell, steps=4))
 
 
-def inky_target(pacman_pos: tuple[int, int],
-                pacman_direction: Direction,
-                blinky_pos: tuple[int, int]) -> tuple[int, int]:
-    x1, y1 = pacman_direction.apply(pacman_pos, steps=2)
-    x2, y2 = blinky_pos
+def inky_target(world: World) -> tuple[int, int]:
+    x1, y1 = world.player.direction.apply(world.player.cell, steps=2)
+    x2, y2 = world.ghosts[1].cell
     return ((x1 + x2) // 2, (y1 + y2) // 2)
 
 
-def clyde_target(current_pos: tuple[int, int],
-                 pacman_pos: tuple[int, int],
-                 home: tuple[int, int]) -> tuple[int, int]:
-    if ((pacman_pos[0] - current_pos[0]) ** 2 +
-            (pacman_pos[1] - current_pos[1]) ** 2) ** 0.5 > 8:
-        return pacman_pos
+def clyde_target(world: World) -> tuple[int, int]:
+    if ((world.player.cell[0] - world.ghosts[2].cell[0]) ** 2 +
+            (world.player.cell[1] - world.ghosts[2].cell[1]) ** 2) ** 0.5 > 8:
+        return world.player.cell
     else:
-        return home
+        return world.ghosts[2].home
 
 
 PERSONALITY_TARGETS = {
