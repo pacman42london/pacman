@@ -1,5 +1,5 @@
 import pygame
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
 from typing import Optional
 from preprocessors import Maze
@@ -117,6 +117,7 @@ class Personality(Enum):
 
 @dataclass
 class Ghost(Character):
+    personality: Personality
     home: tuple[int, int] = (0, 0)
     mode: GhostMode = GhostMode.CHASE
     previous_mode: GhostMode = GhostMode.CHASE
@@ -125,7 +126,6 @@ class Ghost(Character):
     points_per_ghost: int = 50
     respawn_left: float = 0
     exposed_left: float = 0
-    previous_direction: Direction = field(init=False)
 
 
 @dataclass

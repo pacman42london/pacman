@@ -1,7 +1,7 @@
 from preprocessors import MazeGenerator, MazeAdapter, Config
 from .game_utils import (Grid, Direction, Ghost, Player, World,
                          Session, GameState, GhostMode, KEY_TO_D, MAX_DT,
-                         OPPOSITE_D)
+                         OPPOSITE_D, Personality)
 import pygame
 from random import choice
 
@@ -70,8 +70,9 @@ def build_world(conf: "Config", level: int) -> World:
     corners: list[tuple[int, int]] = find_corners(grid)
     player = Player(spawn, spawn, Direction.WEST, 0.25, 0.0)
     g_meta_d = [dict(ghost) for ghost in lvl.ghosts]
-    ghosts = [Ghost(c, c, Direction.NORTH, 1, 0.0, home=c)
-              for c in corners]
+    ghosts = [Ghost(c, c, Direction.NORTH, 1, 0.0, personality, home=c)
+              for (personality, c) in zip(PERSONALITY_TARGETS, corners)]
+    print(ghosts)
     for ghost, meta in zip(ghosts, g_meta_d):
         for k, v in meta.items():
             setattr(ghost, k, v)
@@ -325,3 +326,11 @@ def clyde_target(current_pos: tuple[int, int],
         return pacman_pos
     else:
         return home
+
+
+PERSONALITY_TARGETS = {
+    Personality.PINKY: pinky_target,
+    Personality.BLINKY: blinky_target,
+    Personality.CLYDE: clyde_target,
+    Personality.INKY: inky_target
+}
