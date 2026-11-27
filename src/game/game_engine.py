@@ -93,10 +93,6 @@ def build_world(conf: "Config", level: int) -> World:
 def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
     state = session.state
     keys_pressed: list[pygame.event.Event] = []
-    #help_pressed: list[pygame.event.Event] = []
-    key = pygame.key.get_pressed()
-    help_stop = False
-    session.prev_state = state
     for event in events:
         if event.type != pygame.KEYDOWN:
             continue
@@ -123,19 +119,14 @@ def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
             session.state = GameState.LEVEL_COMPLETE
         elif event.key == pygame.K_TAB:
             session.animation_on = not session.animation_on
-        if key[pygame.K_h]:
-            #help_pressed.append(event)
-            #pygame.key.set_repeat(200, 80)
+        if event.key == pygame.K_h:
+            # help_pressed.append(event)
+            # pygame.key.set_repeat(200, 80)
             # key = pygame.key.get_pressed()
             # print(f"event.key: {event.key}, res - {key[event.key]}")
             session.legend = True
-        elif not key[pygame.K_h]:
-            #print("legend not pressed")
+        else:
             session.legend = False
-
-
-
-
 
     if keys_pressed == []:
         last_wanted_direction = session.world.player.wanted_direction

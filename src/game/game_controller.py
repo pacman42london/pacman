@@ -49,15 +49,12 @@ class GameController:
         while session.state in (GameState.PLAYING,
                                 GameState.CHEAT_MODE):
             dt = clock.tick(60) / 1000
-            #key = pygame.event.get()
             handle_keystroke(session, pygame.event.get())
-            update(session, dt)
-            self.gr.render_game(session)
-            #print(f"game.run() KEY - {key}")
             if session.legend:
-                print("showing legend")
+                self.lr.render("Legend")
             else:
-                print("not showing legend")
+                self.gr.render_game(session)
+                update(session, dt)
         return session.state
 
     def game_loop(self) -> ProgramState:
