@@ -71,7 +71,6 @@ def build_world(conf: "Config", level: int) -> World:
     g_meta_d = [dict(ghost) for ghost in lvl.ghosts]
     ghosts = [Ghost(c, c, Direction.NORTH, 1, 0.0, personality, home=c)
               for (personality, c) in zip(PERSONALITY_TARGETS, corners)]
-    print(ghosts)
     for ghost, meta in zip(ghosts, g_meta_d):
         for k, v in meta.items():
             setattr(ghost, k, v)
@@ -265,16 +264,9 @@ def choose_ghost_move(ghost: Ghost,
                       available_moves: list[Direction]
                       ) -> Direction:
     target_cell = PERSONALITY_TARGETS[ghost.personality](world)
-    best_direction = available_moves[0]
-    euclidean_best = float('inf')
-    for direction in available_moves:
-        cell = direction.apply(ghost.cell)
-        euclidean_distance = ((target_cell[0] - cell[0]) ** 2 +
-                              (target_cell[1] - cell[1]) ** 2) ** 0.5
-        if euclidean_distance < euclidean_best:
-            euclidean_best = euclidean_distance
-            best_direction = direction
-    return best_direction
+    return min(available_moves, key=lambda d:
+               ((target_cell[0] - d.apply(ghost.cell)[0]) ** 2 +
+                (target_cell[1] - d.apply(ghost.cell)[1]) ** 2) ** 0.5)
 
 
 def update(session: Session, dt: float) -> None:
