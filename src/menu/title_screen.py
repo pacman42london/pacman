@@ -27,11 +27,11 @@ class TitleScreen:
         render_text("PAC-MAN",
                     (disp_opt.screen_width / 2,
                      disp_opt.screen_height / 2 - disp_opt.border_size),
-                    disp_opt.announce_font, disp_opt.text_colour,
+                    disp_opt.title_screen_font, disp_opt.text_colour,
                     self.screen)
         render_text("Press space to start",
                     (disp_opt.screen_width / 2,
                      disp_opt.screen_height / 2 + 2 * disp_opt.border_size),
-                    disp_opt.hud_font, disp_opt.text_colour,
+                    disp_opt.score_font, disp_opt.text_colour,
                     self.screen)
         pygame.display.flip()
