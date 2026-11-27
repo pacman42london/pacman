@@ -30,7 +30,7 @@ class ThemeMenu(Enum):
 
 class GameMenu(Enum):
     RESUME = "Resume"
-    BACK_TO_MENU = "Back to menu"
+    BACK_TO_MENU = "Return to main menu"
     QUIT_GAME = "Quit"
 
 

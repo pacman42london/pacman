@@ -3,7 +3,7 @@ from .game_renderer import GameRenderer
 from .game_utils import GameState, Session
 from .game_engine import build_world, handle_keystroke, update
 from menu import MenuRenderer, MenuLoop, RESUME_MENU_OPTIONS
-from shared_utils import ProgramState, DisplayOptions
+from shared_utils import ProgramState, DisplayOptions, ReturnScreen
 import pygame
 
 
@@ -33,6 +33,7 @@ class GameController:
         self.level = 1
         self.gr.setup_maze(self.session.world)
         self.m_options = RESUME_MENU_OPTIONS
+        self.return_screen = ReturnScreen(screen, display_options)
 
     def load_level(self, level: int, state) -> None:
         self.level = level
@@ -58,18 +59,35 @@ class GameController:
             self.gr.countdown_game(self.session)
         while True:
             state = self.run()
-            if (state == GameState.QUIT
-                    and self.session.prev_state == GameState.PLAYING
-                    and self.session.score > 0):
-                return ProgramState.HIGH_SCORES
             if state == GameState.MENU:
                 state, choice = MenuLoop[GameState](self.mr,
                                                     self.m_options,
                                                     choice=0).run()
                 if state == ProgramState.MAIN_MENU:
-                    return ProgramState.MAIN_MENU
+                    state = GameState.CONFIRM_RET_MM
+                    while state == GameState.CONFIRM_RET_MM:
+                        self.return_screen.render_confirm_return(
+                            "return to the main menu?")
+                        state = self.return_screen.handle_keystroke_return(
+                                pygame.event.get(),
+                                GameState.CONFIRM_RET_MM,
+                                ProgramState.MAIN_MENU,
+                                GameState.MENU)
+                    self.session.state = state
+                    continue
                 if state == GameState.QUIT:
-                    return ProgramState.QUIT
+                    state = GameState.CONFIRM_QUIT
+                    while state == GameState.CONFIRM_QUIT:
+                        self.return_screen.render_confirm_return(
+                            "quit the game?")
+                        state = self.return_screen.handle_keystroke_return(
+                                pygame.event.get(),
+                                GameState.CONFIRM_QUIT,
+                                GameState.QUIT,
+                                GameState.MENU)
+                    if state == GameState.QUIT:
+                        return ProgramState.QUIT
+                    continue
                 if self.session.prev_state == GameState.CHEAT_MODE:
                     self.session.state = self.session.prev_state
                 else:
