@@ -110,13 +110,9 @@ def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
         elif state == GameState.PAUSED and event.key == pygame.K_SPACE:
             session.state = session.prev_state
         elif event.key == pygame.K_ESCAPE:
-            session.prev_state = session.state
-            session.score += session.world.level_score
-            session.state = GameState.QUIT
-        elif event.key == pygame.K_m:
             session.prev_state = state
             session.state = GameState.MENU
-        elif state == GameState.CHEAT_MODE and event.key == pygame.K_s:
+        elif state == GameState.CHEAT_MODE and event.key == pygame.K_n:
             session.prev_state = state
             session.state = GameState.LEVEL_COMPLETE
         elif event.key == pygame.K_TAB:
@@ -126,7 +122,7 @@ def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
         last_wanted_direction = session.world.player.wanted_direction
         keys = pygame.key.get_pressed()
         n_key_held = 0
-        for key in [pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT]:
+        for key in KEY_TO_D:
             if keys[key]:
                 session.world.player.wanted_direction = KEY_TO_D[key]
                 n_key_held += 1
