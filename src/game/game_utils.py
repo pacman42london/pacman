@@ -1,5 +1,5 @@
 import pygame
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional
 from preprocessors import Maze
@@ -111,11 +111,13 @@ class Player(Character):
 class Ghost(Character):
     home: tuple[int, int] = (0, 0)
     mode: GhostMode = GhostMode.CHASE
+    previous_mode: GhostMode = GhostMode.CHASE
     respawn_time: float = 2.0
     exposed_time: float = 5.0
     points_per_ghost: int = 50
     respawn_left: float = 0
     exposed_left: float = 0
+    previous_direction: Direction = field(init=False)
 
 
 @dataclass

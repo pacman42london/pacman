@@ -209,6 +209,7 @@ def step_player(session: Session) -> None:
         for ghost in session.world.ghosts:
             if ghost.mode != GhostMode.EATEN:
                 ghost.mode = GhostMode.EXPOSED
+                ghost.previous_mode = GhostMode.CHASE
                 ghost.move_interval *= 1.5
                 ghost.exposed_left = ghost.exposed_time
     if not pacgums and not super_pacgums:
@@ -238,15 +239,20 @@ def step_ghost(session: Session, ghost) -> None:
     ghost.prev_cell = ghost.cell
     available_moves = [direction for direction in Direction
                        if grid.can_move(x, y, direction)]
+    opposite_direction = OPPOSITE_D[ghost.direction]
     if (len(available_moves) > 1 and
-            OPPOSITE_D[ghost.direction] in available_moves):
-        available_moves.remove(OPPOSITE_D[ghost.direction])
+            opposite_direction in available_moves):
+        available_moves.remove(opposite_direction)
     if ghost.mode == GhostMode.EXPOSED:
-        danger_zone = set(danger_cells((x, y), session.world.player.cell))
-        safe_moves = [d for d in available_moves
-                      if d.apply((x, y)) not in danger_zone]
-        if safe_moves:
-            available_moves = safe_moves
+        if ghost.previous_mode != GhostMode.CHASE:
+            danger_zone = set(danger_cells((x, y), session.world.player.cell))
+            safe_moves = [d for d in available_moves
+                          if d.apply((x, y)) not in danger_zone]
+            if safe_moves:
+                available_moves = safe_moves
+        else:
+            available_moves = [opposite_direction]
+            ghost.previous_mode = GhostMode.EXPOSED
     if available_moves:
         ghost.direction = choice(available_moves)
         ghost.cell = ghost.direction.apply(ghost.cell)
@@ -268,10 +274,12 @@ def update(session: Session, dt: float) -> None:
             if ghost.exposed_left <= 0:
                 ghost.move_interval /= 1.5
                 ghost.mode = GhostMode.CHASE
+                ghost.previous_mode = ghost.mode
         elif ghost.mode == GhostMode.EATEN:
             ghost.respawn_left -= dt
             if ghost.respawn_left <= 0:
                 ghost.mode = GhostMode.CHASE
+                ghost.previous_mode = ghost.mode
                 ghost.acc = 0.0
 
     player = world.player
