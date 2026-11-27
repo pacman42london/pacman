@@ -3,7 +3,7 @@ from .game_renderer import GameRenderer
 from .game_utils import GameState, Session
 from .game_engine import build_world, handle_keystroke, update
 from menu import MenuRenderer, MenuLoop, RESUME_MENU_OPTIONS
-from shared_utils import ProgramState, DisplayOptions
+from shared_utils import ProgramState, DisplayOptions, LegendRenderer
 import pygame
 
 
@@ -30,6 +30,7 @@ class GameController:
 
         self.gr = GameRenderer(screen, display_options)
         self.mr = MenuRenderer(screen, display_options)
+        self.lr = LegendRenderer(screen, display_options)
         self.level = 1
         self.gr.setup_maze(self.session.world)
         self.m_options = RESUME_MENU_OPTIONS
@@ -49,8 +50,11 @@ class GameController:
                                 GameState.CHEAT_MODE):
             dt = clock.tick(60) / 1000
             handle_keystroke(session, pygame.event.get())
-            update(session, dt)
-            self.gr.render_game(session)
+            if session.legend:
+                self.lr.render("Legend")
+            else:
+                self.gr.render_game(session)
+                update(session, dt)
         return session.state
 
     def game_loop(self) -> ProgramState:
