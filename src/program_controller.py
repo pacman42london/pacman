@@ -3,7 +3,8 @@ from menu import (MenuRenderer,
                   MenuLoop,
                   MAIN_MENU_OPTIONS,
                   SETTINGS_OPTIONS,
-                  THEME_OPTIONS)
+                  THEME_OPTIONS,
+                  TitleScreen)
 from shared_utils import ProgramState, DARK_THEME, DisplayOptions
 from high_scores import HiscoresController, HiscoresState
 import pygame
@@ -21,7 +22,8 @@ class ProgramController:
             (self.display_options.screen_width,
              self.display_options.screen_height))
         self.clock = pygame.time.Clock()
-        self.program_state = ProgramState.MAIN_MENU
+        self.program_state = ProgramState.TITLE_SCREEN
+        self.ts = TitleScreen(self.screen, self.display_options)
         self.mr = MenuRenderer(self.screen,
                                self.display_options)
         self.score = 0
@@ -32,7 +34,9 @@ class ProgramController:
     def program_loop(self) -> None:
         state = self.program_state
         while self.program_state != ProgramState.QUIT:
-            if state == ProgramState.MAIN_MENU:
+            if state == ProgramState.TITLE_SCREEN:
+                state = self.ts.run_title_page()
+            elif state == ProgramState.MAIN_MENU:
                 state, choice = MenuLoop[ProgramState](self.mr,
                                                        self.m_options,
                                                        choice=0).run()
