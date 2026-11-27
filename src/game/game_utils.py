@@ -38,9 +38,10 @@ class Direction(Enum):
     def dy(self) -> int:
         return self.value[1]
 
-    def apply(self, cell: tuple[int, int]) -> tuple[int, int]:
+    def apply(self, cell: tuple[int, int],
+              steps: int = 1) -> tuple[int, int]:
         dx, dy = self.value
-        return (cell[0] + dx, cell[1] + dy)
+        return (cell[0] + dx * steps, cell[1] + dy * steps)
 
 
 @dataclass(frozen=True)
@@ -105,6 +106,13 @@ class Character:
 @dataclass
 class Player(Character):
     wanted_direction: Optional[Direction] = None
+
+
+class Personality(Enum):
+    PINKY = "pinky"
+    BLINKY = "blinky"
+    CLYDE = "clyde"
+    INKY = "inky"
 
 
 @dataclass

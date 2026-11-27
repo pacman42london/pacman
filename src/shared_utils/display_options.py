@@ -31,10 +31,10 @@ class DisplayOptions:
     text_unselected_colour: RGB = (140, 140, 115)
     pacgum_colour: RGB = (245, 158, 11)
     ghost_colours: tuple[RGB, RGB, RGB, RGB] = (
+        (255, 192, 203),
         (250, 0, 0),
-        (0, 255, 255),
         (255, 165, 0),
-        (255, 192, 203))
+        (0, 255, 255))
     ghost_eyes: RGB = (33, 33, 255)
     ghost_colour_scared: RGB = (15, 76, 158)
     ghost_eyes_scared: RGB = (210, 210, 210)

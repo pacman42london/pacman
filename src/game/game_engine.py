@@ -298,3 +298,12 @@ def update(session: Session, dt: float) -> None:
                                      GameState.CHEAT_MODE)):
             ghost.acc -= ghost.move_interval
             step_ghost(session, ghost)
+
+
+def blinky_target(pacman_pos: tuple[int, int]) -> tuple[int, int]:
+    return pacman_pos
+
+
+def pinky_target(pacman_pos: tuple[int, int],
+                 pacman_direction: Direction) -> tuple[int, int]:
+    return (pacman_direction.apply(pacman_pos, steps=4))
