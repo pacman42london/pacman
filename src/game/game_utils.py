@@ -147,6 +147,10 @@ KEY_TO_D = {
         pygame.K_RIGHT: Direction.EAST,
         pygame.K_UP: Direction.NORTH,
         pygame.K_DOWN: Direction.SOUTH,
+        pygame.K_a: Direction.WEST,
+        pygame.K_d: Direction.EAST,
+        pygame.K_w: Direction.NORTH,
+        pygame.K_s: Direction.SOUTH,
         }
 
 
