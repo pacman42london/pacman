@@ -39,10 +39,10 @@ class MenuSignal(Enum):
 
 
 class MenuLabels(Enum):
-    ProgramMenu = "Main Menu"
-    SettingsMenu = "Settings"
-    ThemeMenu = "Colour Theme"
-    GameMenu = ""
+    ProgramMenu = "MAIN MENU"
+    SettingsMenu = "SETTINGS"
+    ThemeMenu = "COLOUR THEME"
+    GameMenu = "PAUSE MENU"
 
 
 class Menu:

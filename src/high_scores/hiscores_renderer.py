@@ -44,7 +44,7 @@ class HiscoresRenderer:
         disp_opt = self.display_options
         self.screen.fill(disp_opt.background_colour)
 
-        render_text("HISCORES",
+        render_text("HIGH SCORES",
                     (self.x_centre,
                      0.5 * disp_opt.hs_border_size),
                     disp_opt.title_font, disp_opt.text_colour,
