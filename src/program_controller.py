@@ -17,6 +17,7 @@ class ProgramController:
     def __init__(self) -> None:
         self.display_options = DARK_THEME
         pygame.init()
+        pygame.key.set_repeat(200, 80)
         self.screen = pygame.display.set_mode(
             (self.display_options.screen_width,
              self.display_options.screen_height))

@@ -14,6 +14,7 @@ class GameState(Enum):
     LEVEL_COMPLETE = "level_complete"
     BACK_TO_MENU = "back_to_main_menu"
     CHEAT_MODE = "cheat_mode"
+    LEGEND = "legend"
 
 
 class GhostMode(Enum):
@@ -140,6 +141,7 @@ class Session:
     lives: int = 3
     levels_completed: int = 0
     animation_on: bool = True
+    legend: bool = False
 
 
 KEY_TO_D = {
