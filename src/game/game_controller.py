@@ -87,6 +87,7 @@ class GameController:
                 self.load_level(self.level+1, self.session.prev_state)
                 continue
             if state == GameState.GAME_OVER:
+                self.gr.game_over()
                 if (self.session.score > 0
                         and self.session.prev_state == GameState.PLAYING):
                     return ProgramState.HIGH_SCORES
