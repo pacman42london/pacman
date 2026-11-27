@@ -140,8 +140,6 @@ def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
             session.world.player.wanted_direction = last_wanted_direction
 
 
-
-
 def lose_life(session: Session) -> None:
     session.lives -= 1
     if session.lives <= 0:

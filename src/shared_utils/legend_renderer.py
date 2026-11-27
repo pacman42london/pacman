@@ -1,5 +1,4 @@
 import pygame
-from menu import Menu
 from .display_options import DisplayOptions
 from .render_utils import render_text
 
@@ -14,7 +13,7 @@ class LegendRenderer():
         self.display_options = display_options
         self.font = display_options.menu_font
 
-    def render(self, title) -> None:
+    def render(self, title: str) -> None:
         disp_opt = self.display_options
         self.screen.fill(pygame.Color(disp_opt.background_colour))
         render_text(title,
