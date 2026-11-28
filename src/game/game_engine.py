@@ -273,6 +273,8 @@ def choose_ghost_move(ghost: Ghost,
 
 
 def update(session: Session, dt: float) -> None:
+    if session.state not in (GameState.PLAYING, GameState.CHEAT_MODE):
+        return
     dt = min(dt, MAX_DT)
     world = session.world
     if world.time_left <= 0:

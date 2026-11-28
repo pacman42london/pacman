@@ -24,7 +24,7 @@ where = ["src"]
 namespace_packages = true
 mypy_path = "$MYPY_CONFIG_FILE_DIR/src"
 explicit_package_bases = true
-exclude = '(^|/)(\.venv|venv|build|dist|mazegenerator|mazegen)/'
+exclude = '(^|/)(\.venv|venv|build|dist|mazegenerator|mazegen|testing)/'
 
 [[tool.mypy.overrides]]
 module = ["preprocessors/mazegen/mazegenerator.*", "mazegenerator", "mazegenerator.*", "game/*"]
