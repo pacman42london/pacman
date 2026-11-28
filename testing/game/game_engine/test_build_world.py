@@ -27,6 +27,15 @@ def test_player_starts_at_spawn(world):
     assert world.player.prev_cell == SPAWN
     assert world.player.direction is Direction.WEST
 
+def test_one_ghost_per_personality(world):
+    assert len(world.ghosts) == len(PERSONALITY_TARGETS)
+    assert {g.personality for g in world.ghosts} == set(PERSONALITY_TARGETS)
+
+def test_ghosts_start_at_home_in_corners(world):
+    assert {g.home for g in world.ghosts} == CORNERS
+    for g in world.ghosts:
+        assert g.cell == g.prev_cell == g.home
+
 
 """
 if __name__ == "__main__":
