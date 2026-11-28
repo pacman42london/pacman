@@ -22,7 +22,7 @@ class HiscoresController:
                  display_options: DisplayOptions,
                  state: HiscoresState = HiscoresState.VIEW_HISCORES) -> None:
         """
-        Initialise HiscoresController with configuration.
+        Initialise HiscoresController instance with configuration.
 
         Args:
             hiscores_file: Filepath to the high scores json file location.

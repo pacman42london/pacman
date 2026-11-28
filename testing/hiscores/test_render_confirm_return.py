@@ -1,5 +1,4 @@
 import pytest
-from high_scores import HiscoresReturnState
 import pygame
 import time
 from shared_utils import DisplayOptions, ReturnScreen
@@ -24,8 +23,8 @@ def renderer() -> ReturnScreen:
 @pytest.mark.parametrize(
     "return_state",
     [
-        (HiscoresReturnState.NO),
-        (HiscoresReturnState.YES)
+        (),
+        ()
     ])
 def test_render_leaderboard(renderer: ReturnScreen) -> None:
     renderer.render_confirm_return("return to mm")
