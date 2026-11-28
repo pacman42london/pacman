@@ -32,10 +32,10 @@ class DisplayOptions:
     text_unselected_colour: RGB = (140, 140, 115)
     pacgum_colour: RGB = (245, 158, 11)
     ghost_colours: tuple[RGB, RGB, RGB, RGB] = (
+        (255, 192, 203),
         (250, 0, 0),
-        (0, 255, 255),
         (255, 165, 0),
-        (255, 192, 203))
+        (0, 255, 255))
     ghost_eyes: RGB = (33, 33, 255)
     ghost_colour_scared: RGB = (15, 76, 158)
     ghost_eyes_scared: RGB = (210, 210, 210)
@@ -50,10 +50,12 @@ LIGHT_THEME = DisplayOptions(background_colour=(253, 251, 247),
                              text_colour=(29, 53, 87),
                              text_unselected_colour=(148, 163, 184),
                              pacgum_colour=(217, 119, 6),
-                             ghost_colours=((225, 29, 72),
-                                            (219, 39, 119),
-                                            (2, 132, 199),
-                                            (234, 88, 12)),
+                             ghost_colours=(
+                                 (219, 39, 119),
+                                 (225, 29, 72),
+                                 (234, 88, 12),
+                                 (2, 132, 199)
+                                 ),
                              ghost_eyes=(15, 76, 158),
                              ghost_colour_scared=(15, 76, 158),
                              ghost_eyes_scared=(210, 210, 210))
@@ -64,10 +66,12 @@ GREYSCALE = DisplayOptions(background_colour=(190, 190, 190),
                            text_colour=(45, 50, 60),
                            text_unselected_colour=(115, 120, 130),
                            pacgum_colour=(45, 50, 60),
-                           ghost_colours=((55, 55, 60),
-                                          (85, 85, 90),
-                                          (115, 115, 120),
-                                          (145, 145, 150)),
+                           ghost_colours=(
+                               (85, 85, 90),
+                               (55, 55, 60),
+                               (145, 145, 150),
+                               (115, 115, 120)
+                               ),
                            ghost_eyes=(0, 0, 0),
                            ghost_colour_scared=(0, 0, 0),
                            ghost_eyes_scared=(210, 210, 210))

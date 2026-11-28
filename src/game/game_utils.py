@@ -16,6 +16,7 @@ class GameState(Enum):
     CHEAT_MODE = "cheat_mode"
     CONFIRM_RET_MM = "confirm_return_to_main_menu"
     CONFIRM_QUIT = "confirm_quit"
+    LEGEND = "legend"
 
 
 class GhostMode(Enum):
@@ -39,9 +40,10 @@ class Direction(Enum):
     def dy(self) -> int:
         return self.value[1]
 
-    def apply(self, cell: tuple[int, int]) -> tuple[int, int]:
+    def apply(self, cell: tuple[int, int],
+              steps: int = 1) -> tuple[int, int]:
         dx, dy = self.value
-        return (cell[0] + dx, cell[1] + dy)
+        return (cell[0] + dx * steps, cell[1] + dy * steps)
 
 
 @dataclass(frozen=True)
@@ -108,10 +110,19 @@ class Player(Character):
     wanted_direction: Optional[Direction] = None
 
 
+class Personality(Enum):
+    PINKY = "pinky"
+    BLINKY = "blinky"
+    CLYDE = "clyde"
+    INKY = "inky"
+
+
 @dataclass
 class Ghost(Character):
+    personality: Personality
     home: tuple[int, int] = (0, 0)
     mode: GhostMode = GhostMode.CHASE
+    previous_mode: GhostMode = GhostMode.CHASE
     respawn_time: float = 2.0
     exposed_time: float = 5.0
     points_per_ghost: int = 50
@@ -142,6 +153,7 @@ class Session:
     lives: int = 3
     levels_completed: int = 0
     animation_on: bool = True
+    legend: bool = False
 
 
 KEY_TO_D = {
@@ -155,5 +167,12 @@ KEY_TO_D = {
         pygame.K_s: Direction.SOUTH,
         }
 
+
+OPPOSITE_D = {
+    Direction.NORTH: Direction.SOUTH,
+    Direction.EAST: Direction.WEST,
+    Direction.SOUTH: Direction.NORTH,
+    Direction.WEST: Direction.EAST,
+}
 
 MAX_DT = 0.1

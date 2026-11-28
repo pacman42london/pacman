@@ -1,8 +1,8 @@
 from preprocessors import MazeGenerator, MazeAdapter, Config
 from .game_utils import (Grid, Direction, Ghost, Player, World,
-                         Session, GameState, GhostMode, KEY_TO_D, MAX_DT)
+                         Session, GameState, GhostMode, KEY_TO_D, MAX_DT,
+                         OPPOSITE_D, Personality)
 import pygame
-from random import choice
 
 
 def nearest_target(grid: Grid,
@@ -69,8 +69,8 @@ def build_world(conf: "Config", level: int) -> World:
     corners: list[tuple[int, int]] = find_corners(grid)
     player = Player(spawn, spawn, Direction.WEST, 0.25, 0.0)
     g_meta_d = [dict(ghost) for ghost in lvl.ghosts]
-    ghosts = [Ghost(c, c, Direction.NORTH, 1, 0.0, home=c)
-              for c in corners]
+    ghosts = [Ghost(c, c, Direction.NORTH, 1, 0.0, personality, home=c)
+              for (personality, c) in zip(PERSONALITY_TARGETS, corners)]
     for ghost, meta in zip(ghosts, g_meta_d):
         for k, v in meta.items():
             setattr(ghost, k, v)
@@ -96,13 +96,15 @@ def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
     for event in events:
         if event.type != pygame.KEYDOWN:
             continue
-
+        """
         if state == GameState.PLAYING and event.key in KEY_TO_D:
             session.world.player.wanted_direction = KEY_TO_D[event.key]
             keys_pressed.append(event)
+        """
         if state in (GameState.PLAYING,
                      GameState.CHEAT_MODE) and event.key in KEY_TO_D:
             session.world.player.wanted_direction = KEY_TO_D[event.key]
+            keys_pressed.append(event)
         elif state in (GameState.PLAYING,
                        GameState.CHEAT_MODE) and event.key == pygame.K_SPACE:
             session.prev_state = state
@@ -117,6 +119,12 @@ def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
             session.state = GameState.LEVEL_COMPLETE
         elif event.key == pygame.K_TAB:
             session.animation_on = not session.animation_on
+        if event.key == pygame.K_h:
+            # help_pressed.append(event)
+            # pygame.key.set_repeat(200, 80)
+            # key = pygame.key.get_pressed()
+            # print(f"event.key: {event.key}, res - {key[event.key]}")
+            session.legend = not session.legend
 
     if keys_pressed == []:
         last_wanted_direction = session.world.player.wanted_direction
@@ -200,6 +208,7 @@ def step_player(session: Session) -> None:
         for ghost in session.world.ghosts:
             if ghost.mode != GhostMode.EATEN:
                 ghost.mode = GhostMode.EXPOSED
+                ghost.previous_mode = GhostMode.CHASE
                 ghost.move_interval *= 1.5
                 ghost.exposed_left = ghost.exposed_time
     if not pacgums and not super_pacgums:
@@ -229,16 +238,35 @@ def step_ghost(session: Session, ghost) -> None:
     ghost.prev_cell = ghost.cell
     available_moves = [direction for direction in Direction
                        if grid.can_move(x, y, direction)]
+    opposite_direction = OPPOSITE_D[ghost.direction]
+    if (len(available_moves) > 1 and
+            opposite_direction in available_moves):
+        available_moves.remove(opposite_direction)
     if ghost.mode == GhostMode.EXPOSED:
-        danger_zone = set(danger_cells((x, y), session.world.player.cell))
-        safe_moves = [d for d in available_moves
-                      if d.apply((x, y)) not in danger_zone]
-        if safe_moves:
-            available_moves = safe_moves
+        if ghost.previous_mode != GhostMode.CHASE:
+            danger_zone = set(danger_cells((x, y), session.world.player.cell))
+            safe_moves = [d for d in available_moves
+                          if d.apply((x, y)) not in danger_zone]
+            if safe_moves:
+                available_moves = safe_moves
+        else:
+            available_moves = [opposite_direction]
+            ghost.previous_mode = GhostMode.EXPOSED
     if available_moves:
-        ghost.direction = choice(available_moves)
+        ghost.direction = choose_ghost_move(ghost,
+                                            session.world, available_moves)
         ghost.cell = ghost.direction.apply(ghost.cell)
     check_ghost_status(session)
+
+
+def choose_ghost_move(ghost: Ghost,
+                      world: World,
+                      available_moves: list[Direction]
+                      ) -> Direction:
+    target_cell = PERSONALITY_TARGETS[ghost.personality](world)
+    return min(available_moves, key=lambda d:
+               ((target_cell[0] - d.apply(ghost.cell)[0]) ** 2 +
+                (target_cell[1] - d.apply(ghost.cell)[1]) ** 2) ** 0.5)
 
 
 def update(session: Session, dt: float) -> None:
@@ -256,10 +284,12 @@ def update(session: Session, dt: float) -> None:
             if ghost.exposed_left <= 0:
                 ghost.move_interval /= 1.5
                 ghost.mode = GhostMode.CHASE
+                ghost.previous_mode = ghost.mode
         elif ghost.mode == GhostMode.EATEN:
             ghost.respawn_left -= dt
             if ghost.respawn_left <= 0:
                 ghost.mode = GhostMode.CHASE
+                ghost.previous_mode = ghost.mode
                 ghost.acc = 0.0
 
     player = world.player
@@ -278,3 +308,34 @@ def update(session: Session, dt: float) -> None:
                                      GameState.CHEAT_MODE)):
             ghost.acc -= ghost.move_interval
             step_ghost(session, ghost)
+
+
+def blinky_target(world: World) -> tuple[int, int]:
+    return world.player.cell
+
+
+def pinky_target(world: World) -> tuple[int, int]:
+    return (world.player.direction.apply(
+        world.player.cell, steps=4))
+
+
+def inky_target(world: World) -> tuple[int, int]:
+    x1, y1 = world.player.direction.apply(world.player.cell, steps=2)
+    x2, y2 = world.ghosts[1].cell
+    return ((x1 + x2) // 2, (y1 + y2) // 2)
+
+
+def clyde_target(world: World) -> tuple[int, int]:
+    if ((world.player.cell[0] - world.ghosts[2].cell[0]) ** 2 +
+            (world.player.cell[1] - world.ghosts[2].cell[1]) ** 2) ** 0.5 > 8:
+        return world.player.cell
+    else:
+        return world.ghosts[2].home
+
+
+PERSONALITY_TARGETS = {
+    Personality.PINKY: pinky_target,
+    Personality.BLINKY: blinky_target,
+    Personality.CLYDE: clyde_target,
+    Personality.INKY: inky_target
+}
