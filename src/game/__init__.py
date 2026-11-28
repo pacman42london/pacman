@@ -1,7 +1,8 @@
 from .game_engine import (build_world, handle_keystroke,
                           update, step_player, step_ghost)
 from .game_utils import (Direction, Grid, GameState, GhostMode,
-                         Player, Ghost, World, Session, KEY_TO_D, MAX_DT)
+                         Player, Ghost, World, Session, KEY_TO_D,
+                         MAX_DT)
 from .game_renderer import GameRenderer
 from .game_controller import GameController
 

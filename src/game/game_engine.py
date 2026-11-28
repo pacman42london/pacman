@@ -96,11 +96,6 @@ def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
     for event in events:
         if event.type != pygame.KEYDOWN:
             continue
-        """
-        if state == GameState.PLAYING and event.key in KEY_TO_D:
-            session.world.player.wanted_direction = KEY_TO_D[event.key]
-            keys_pressed.append(event)
-        """
         if state in (GameState.PLAYING,
                      GameState.CHEAT_MODE) and event.key in KEY_TO_D:
             session.world.player.wanted_direction = KEY_TO_D[event.key]
@@ -109,7 +104,13 @@ def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
                        GameState.CHEAT_MODE) and event.key == pygame.K_SPACE:
             session.prev_state = state
             session.state = GameState.PAUSED
+        elif state in (GameState.PLAYING,
+                       GameState.CHEAT_MODE) and event.key == pygame.K_h:
+            session.prev_state = state
+            session.state = GameState.LEGEND
         elif state == GameState.PAUSED and event.key == pygame.K_SPACE:
+            session.state = session.prev_state
+        elif state == GameState.LEGEND and event.key == pygame.K_h:
             session.state = session.prev_state
         elif event.key == pygame.K_ESCAPE:
             session.prev_state = state
@@ -119,12 +120,10 @@ def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
             session.state = GameState.LEVEL_COMPLETE
         elif event.key == pygame.K_TAB:
             session.animation_on = not session.animation_on
+        """
         if event.key == pygame.K_h:
-            # help_pressed.append(event)
-            # pygame.key.set_repeat(200, 80)
-            # key = pygame.key.get_pressed()
-            # print(f"event.key: {event.key}, res - {key[event.key]}")
             session.legend = not session.legend
+        """
 
     if keys_pressed == []:
         last_wanted_direction = session.world.player.wanted_direction
