@@ -2,72 +2,333 @@
     "levels": [
         {
             "level": 1,
-            "width": 6,
-            "height": 6,
-            "points_per_pacgum": 1,
+            "width": 14,
+            "height": 14,
+            "points_per_pacgum": 10,
             "points_per_super_pacgum": 50,
             "ghosts": [
                 {
-                "ghost_type": "basic",
-                "points_per_ghost": 120,
-                "respawn_time": 5.0,
-                "exposed_time": 3.0
+                    "points_per_ghost": 200,
+                    "respawn_time": 6.0,
+                    "exposed_time": 6.0,
+                    "move_interval": 0.75
                 },
                 {
-                "ghost_type": "basic",
-                "points_per_ghost": 150,
-                "respawn_time": 5.0,
-                "exposed_time": 3.0
+                    "points_per_ghost": 200,
+                    "respawn_time": 6.0,
+                    "exposed_time": 6.0,
+                    "move_interval": 0.75
                 },
                 {
-                "ghost_type": "basic",
-                "points_per_ghost": 200,
-                "respawn_time": 5.0,
-                "exposed_time": 3.0
+                    "points_per_ghost": 200,
+                    "respawn_time": 6.0,
+                    "exposed_time": 6.0,
+                    "move_interval": 0.75
                 },
                 {
-                "ghost_type": "basic",
-                "points_per_ghost": 500,
-                "respawn_time": 5.0,
-                "exposed_time": 3.0
+                    "points_per_ghost": 200,
+                    "respawn_time": 6.0,
+                    "exposed_time": 6.0,
+                    "move_interval": 0.75
                 }
             ]
         },
         {
             "level": 2,
-            "width": 6,
-            "height": 6,
-            "points_per_pacgum": 5,
-            "points_per_super_pacgum": 30,
+            "width": 14,
+            "height": 14,
+            "points_per_pacgum": 10,
+            "points_per_super_pacgum": 50,
             "ghosts": [
                 {
-                "ghost_type": "basic",
-                "points_per_ghost": 120,
-                "respawn_time": 5.0,
-                "exposed_time": 3.0
+                    "points_per_ghost": 200,
+                    "respawn_time": 5.5,
+                    "exposed_time": 5.5,
+                    "move_interval": 0.7
                 },
                 {
-                "ghost_type": "basic",
-                "points_per_ghost": 170,
-                "respawn_time": 5.0,
-                "exposed_time": 3.0
+                    "points_per_ghost": 200,
+                    "respawn_time": 5.5,
+                    "exposed_time": 5.5,
+                    "move_interval": 0.7
                 },
                 {
-                "ghost_type": "basic",
-                "points_per_ghost": 200,
-                "respawn_time": 5.0,
-                "exposed_time": 3.0
+                    "points_per_ghost": 200,
+                    "respawn_time": 5.5,
+                    "exposed_time": 5.5,
+                    "move_interval": 0.7
                 },
                 {
-                "ghost_type": "basic",
-                "points_per_ghost": 200,
-                "respawn_time": 5.0,
-                "exposed_time": 3.0
+                    "points_per_ghost": 200,
+                    "respawn_time": 5.5,
+                    "exposed_time": 5.5,
+                    "move_interval": 0.7
+                }
+            ]
+        },
+        {
+            "level": 3,
+            "width": 14,
+            "height": 14,
+            "points_per_pacgum": 10,
+            "points_per_super_pacgum": 50,
+            "ghosts": [
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 5.0,
+                    "exposed_time": 5.0,
+                    "move_interval": 0.65
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 5.0,
+                    "exposed_time": 5.0,
+                    "move_interval": 0.65
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 5.0,
+                    "exposed_time": 5.0,
+                    "move_interval": 0.65
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 5.0,
+                    "exposed_time": 5.0,
+                    "move_interval": 0.65
+                }
+            ]
+        },
+        {
+            "level": 4,
+            "width": 14,
+            "height": 14,
+            "points_per_pacgum": 10,
+            "points_per_super_pacgum": 50,
+            "ghosts": [
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 4.5,
+                    "exposed_time": 4.5,
+                    "move_interval": 0.6
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 4.5,
+                    "exposed_time": 4.5,
+                    "move_interval": 0.6
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 4.5,
+                    "exposed_time": 4.5,
+                    "move_interval": 0.6
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 4.5,
+                    "exposed_time": 4.5,
+                    "move_interval": 0.6
+                }
+            ]
+        },
+        {
+            "level": 5,
+            "width": 14,
+            "height": 14,
+            "points_per_pacgum": 10,
+            "points_per_super_pacgum": 50,
+            "ghosts": [
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 4.0,
+                    "exposed_time": 4.0,
+                    "move_interval": 0.55
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 4.0,
+                    "exposed_time": 4.0,
+                    "move_interval": 0.55
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 4.0,
+                    "exposed_time": 4.0,
+                    "move_interval": 0.55
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 4.0,
+                    "exposed_time": 4.0,
+                    "move_interval": 0.55
+                }
+            ]
+        },
+        {
+            "level": 6,
+            "width": 14,
+            "height": 14,
+            "points_per_pacgum": 10,
+            "points_per_super_pacgum": 50,
+            "ghosts": [
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 3.5,
+                    "exposed_time": 3.5,
+                    "move_interval": 0.5
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 3.5,
+                    "exposed_time": 3.5,
+                    "move_interval": 0.5
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 3.5,
+                    "exposed_time": 3.5,
+                    "move_interval": 0.5
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 3.5,
+                    "exposed_time": 3.5,
+                    "move_interval": 0.5
+                }
+            ]
+        },
+        {
+            "level": 7,
+            "width": 14,
+            "height": 14,
+            "points_per_pacgum": 10,
+            "points_per_super_pacgum": 50,
+            "ghosts": [
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 3.0,
+                    "exposed_time": 3.0,
+                    "move_interval": 0.45
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 3.0,
+                    "exposed_time": 3.0,
+                    "move_interval": 0.45
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 3.0,
+                    "exposed_time": 3.0,
+                    "move_interval": 0.45
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 3.0,
+                    "exposed_time": 3.0,
+                    "move_interval": 0.45
+                }
+            ]
+        },
+        {
+            "level": 8,
+            "width": 14,
+            "height": 14,
+            "points_per_pacgum": 10,
+            "points_per_super_pacgum": 50,
+            "ghosts": [
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 2.5,
+                    "exposed_time": 2.5,
+                    "move_interval": 0.4
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 2.5,
+                    "exposed_time": 2.5,
+                    "move_interval": 0.4
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 2.5,
+                    "exposed_time": 2.5,
+                    "move_interval": 0.4
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 2.5,
+                    "exposed_time": 2.5,
+                    "move_interval": 0.4
+                }
+            ]
+        },
+        {
+            "level": 9,
+            "width": 14,
+            "height": 14,
+            "points_per_pacgum": 10,
+            "points_per_super_pacgum": 50,
+            "ghosts": [
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 2.0,
+                    "exposed_time": 2.0,
+                    "move_interval": 0.35
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 2.0,
+                    "exposed_time": 2.0,
+                    "move_interval": 0.35
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 2.0,
+                    "exposed_time": 2.0,
+                    "move_interval": 0.35
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 2.0,
+                    "exposed_time": 2.0,
+                    "move_interval": 0.35
+                }
+            ]
+        },
+        {
+            "level": 10,
+            "width": 14,
+            "height": 14,
+            "points_per_pacgum": 10,
+            "points_per_super_pacgum": 50,
+            "ghosts": [
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 1.5,
+                    "exposed_time": 1.5,
+                    "move_interval": 0.3
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 1.5,
+                    "exposed_time": 1.5,
+                    "move_interval": 0.3
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 1.5,
+                    "exposed_time": 1.5,
+                    "move_interval": 0.3
+                },
+                {
+                    "points_per_ghost": 200,
+                    "respawn_time": 1.5,
+                    "exposed_time": 1.5,
+                    "move_interval": 0.3
                 }
             ]
         }
-    ],
-    "lives": 3,
-    "seed": 42,
-    "level_max_time": 60
+    ]
 }
