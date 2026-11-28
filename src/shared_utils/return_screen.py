@@ -45,7 +45,7 @@ class ReturnScreen:
 
     def confirm_return(self, prompt: str) -> bool:
         """
-        Loops return screen render and handle keystroke until True or False.
+        Loop return screen render and handle keystroke until True or False.
 
         Args:
             prompt: Action to be confirmed. e.g. "return to main menu".
@@ -65,7 +65,7 @@ class ReturnScreen:
                                 events: list[pygame.event.Event]
                                 ) -> None | bool:
         """
-        Handles keyboard input for return screen.
+        Handle keyboard input for return screen.
 
         Left and right to select option. Enter to confirm.
 

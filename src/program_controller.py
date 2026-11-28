@@ -34,7 +34,7 @@ class ProgramController:
         state = self.program_state
         while self.program_state != ProgramState.QUIT:
             if state == ProgramState.TITLE_SCREEN:
-                state = self.ts.run_title_page()
+                state = self.ts.run_title_screen()
             elif state == ProgramState.MAIN_MENU:
                 state, choice = MenuLoop[ProgramState](self.mr,
                                                        self.m_options,
