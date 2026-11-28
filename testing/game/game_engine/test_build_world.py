@@ -37,6 +37,8 @@ def test_ghosts_start_at_home_in_corners(world):
         assert g.cell == g.prev_cell == g.home
 
 
+
+
 """
 if __name__ == "__main__":
     print(f"WORLD 1: {world}\n")
