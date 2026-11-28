@@ -40,15 +40,11 @@ class HiscoresController:
                     pygame.event.get())
 
             elif self.state == HiscoresState.CONFIRM_RETURN:
-                self.return_screen.render_confirm_return(
+                return_state = self.return_screen.confirm_return(
                     "return to the main menu?")
-                self.state = self.return_screen.handle_keystroke_return(
-                    pygame.event.get(),
-                    self.state,
-                    HiscoresState.RETURN_TO_MM,
-                    self.prev_state)
-                # self.hsr.render_confirm_return(self.hse.return_state)
-                # self.state = self.hse.handle_keystroke_return_to_mm(
-                #     pygame.event.get())
+                if return_state is True:
+                    self.state = HiscoresState.RETURN_TO_MM
+                elif return_state is False:
+                    self.state = self.prev_state
 
         return ProgramState.MAIN_MENU

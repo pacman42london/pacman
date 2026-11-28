@@ -1,7 +1,6 @@
 from shared_utils import render_text, DisplayOptions
 import pygame
 from enum import Enum
-from typing import Any
 
 
 class ReturnState(Enum):
@@ -18,19 +17,25 @@ class ReturnScreen:
         self.x_centre = display_options.screen_width / 2
         self.y_centre = display_options.screen_height / 2
 
+    def confirm_return(self, prompt: str) -> bool:
+        answer = None
+        while answer is None:
+            self.render_confirm_return(prompt)
+            answer = self.handle_keystroke_return(
+                                pygame.event.get())
+        return answer
+
     def handle_keystroke_return(self,
-                                events: list[pygame.event.Event],
-                                start_state: Enum,
-                                yes_state: Enum,
-                                no_state: Enum) -> Any:
+                                events: list[pygame.event.Event]
+                                ) -> None | bool:
         if events and events[0].type == pygame.KEYDOWN:
             event = events[0]
             if event.key == pygame.K_RETURN:
                 if self.return_state == ReturnState.YES:
-                    return yes_state
+                    return True
                 elif self.return_state == ReturnState.NO:
                     self.return_state = ReturnState.YES
-                    return no_state
+                    return False
             elif (event.key == pygame.K_LEFT and
                     self.return_state == ReturnState.NO):
                 self.return_state = ReturnState.YES
@@ -38,7 +43,7 @@ class ReturnScreen:
                     self.return_state == ReturnState.YES):
                 self.return_state = ReturnState.NO
 
-        return start_state
+        return None
 
     def render_confirm_return(self, text: str) -> None:
 
