@@ -378,3 +378,21 @@ class GameRenderer:
                     background_colour=disp_opt.background_colour)
         pygame.display.flip()
         time.sleep(2)
+
+    def game_complete(self) -> None:
+        disp_opt = self.display_options
+        self.screen.fill(disp_opt.background_colour)
+        render_text("GAME",
+                    (disp_opt.screen_width / 2,
+                        disp_opt.screen_height / 2 - 2 * disp_opt.border_size),
+                    disp_opt.announce_font, disp_opt.text_colour,
+                    self.screen, alignment="center",
+                    background_colour=disp_opt.background_colour)
+        render_text("COMPLETE",
+                    (disp_opt.screen_width / 2,
+                        disp_opt.screen_height / 2 + disp_opt.border_size),
+                    disp_opt.announce_font, disp_opt.text_colour,
+                    self.screen, alignment="center",
+                    background_colour=disp_opt.background_colour)
+        pygame.display.flip()
+        time.sleep(3)

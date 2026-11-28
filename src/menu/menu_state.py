@@ -30,7 +30,7 @@ class ThemeMenu(Enum):
 
 class GameMenu(Enum):
     RESUME = "Resume"
-    BACK_TO_MENU = "Back to menu"
+    BACK_TO_MENU = "Return to main menu"
     QUIT_GAME = "Quit"
 
 
@@ -39,10 +39,10 @@ class MenuSignal(Enum):
 
 
 class MenuLabels(Enum):
-    ProgramMenu = "Main Menu"
-    SettingsMenu = "Settings"
-    ThemeMenu = "Colour Theme"
-    GameMenu = ""
+    ProgramMenu = "MAIN MENU"
+    SettingsMenu = "SETTINGS"
+    ThemeMenu = "COLOUR THEME"
+    GameMenu = "PAUSE MENU"
 
 
 class Menu:

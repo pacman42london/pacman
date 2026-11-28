@@ -2,6 +2,7 @@ from enum import Enum
 
 
 class ProgramState(Enum):
+    TITLE_SCREEN = "title_screen"
     MAIN_MENU = "main_menu"
     GAME = "game"
     HIGH_SCORES = "high_scores"

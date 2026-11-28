@@ -13,6 +13,7 @@ from .menu_state import (Menu,
                          RESUME_MENU_OPTIONS)
 from .menu_loop import MenuLoop
 
+
 __all__ = ["MenuRenderer", "move_through_menu", "Menu", "MenuLoop",
            "MenuSignal", "GameMenu", "ProgramMenu", "SettingsMenu",
            "ThemeMenu", "MenuLabels", "MAIN_MENU_OPTIONS", "SETTINGS_OPTIONS",

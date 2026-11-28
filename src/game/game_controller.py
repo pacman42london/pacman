@@ -3,7 +3,10 @@ from .game_renderer import GameRenderer
 from .game_utils import GameState, Session
 from .game_engine import build_world, handle_keystroke, update
 from menu import MenuRenderer, MenuLoop, RESUME_MENU_OPTIONS
-from shared_utils import ProgramState, DisplayOptions, LegendRenderer
+from shared_utils import (ProgramState,
+                          DisplayOptions,
+                          ReturnScreen,
+                          LegendRenderer)
 import pygame
 
 
@@ -34,6 +37,7 @@ class GameController:
         self.level = 1
         self.gr.setup_maze(self.session.world)
         self.m_options = RESUME_MENU_OPTIONS
+        self.return_screen = ReturnScreen(screen, display_options)
 
     def load_level(self, level: int, state) -> None:
         self.level = level
@@ -62,18 +66,19 @@ class GameController:
             self.gr.countdown_game(self.session)
         while True:
             state = self.run()
-            if (state == GameState.QUIT
-                    and self.session.prev_state == GameState.PLAYING
-                    and self.session.score > 0):
-                return ProgramState.HIGH_SCORES
             if state == GameState.MENU:
                 state, choice = MenuLoop[GameState](self.mr,
                                                     self.m_options,
                                                     choice=0).run()
                 if state == ProgramState.MAIN_MENU:
-                    return ProgramState.MAIN_MENU
+                    if self.return_screen.confirm_return(
+                            "return to the main menu?"):
+                        return ProgramState.MAIN_MENU
+                    continue
                 if state == GameState.QUIT:
-                    return ProgramState.QUIT
+                    if self.return_screen.confirm_return("quit the game?"):
+                        return ProgramState.QUIT
+                    continue
                 if self.session.prev_state == GameState.CHEAT_MODE:
                     self.session.state = self.session.prev_state
                 else:
@@ -82,12 +87,16 @@ class GameController:
             if state == GameState.LEVEL_COMPLETE:
                 self.gr.level_complete()
                 if (self.level == self.num_lvl
-                        and self.session.score > 0
-                        and self.session.prev_state == GameState.PLAYING):
-                    return ProgramState.HIGH_SCORES
+                        and self.session.score > 0):
+                    self.gr.game_complete()
+                    if self.session.prev_state == GameState.PLAYING:
+                        return ProgramState.HIGH_SCORES
+                    elif self.session.prev_state == GameState.CHEAT_MODE:
+                        return ProgramState.MAIN_MENU
                 self.load_level(self.level+1, self.session.prev_state)
                 continue
             if state == GameState.GAME_OVER:
+                self.gr.game_over()
                 if (self.session.score > 0
                         and self.session.prev_state == GameState.PLAYING):
                     return ProgramState.HIGH_SCORES
