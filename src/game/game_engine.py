@@ -250,7 +250,8 @@ def step_ghost(session: Session, ghost) -> None:
             if safe_moves:
                 available_moves = safe_moves
         else:
-            available_moves = [opposite_direction]
+            if opposite_direction in available_moves:
+                available_moves = [opposite_direction]
             ghost.previous_mode = GhostMode.EXPOSED
     if available_moves:
         ghost.direction = choose_ghost_move(ghost,
