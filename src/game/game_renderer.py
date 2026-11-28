@@ -8,15 +8,43 @@ from shared_utils import DisplayOptions, render_text
 
 class GameRenderer:
     """
-    Responsible for rendering each game level
+    Frontend for the game. Renders each level in real time.
+
+    Provide methods for rendering the game and in-game messages.
+
+    Attributes:
+        screen: The main Pygame surface used to display the program.
+        display_options: Configuration options for the display.
     """
 
     def __init__(self, screen: pygame.Surface,
                  display_options: DisplayOptions) -> None:
+        """
+        Initialise the game renderer.
+
+        Args:
+            screen: The main Pygame surface used to display the program.
+            display_options: Configuration options for the display.
+
+        Returns:
+            None.
+        """
+
         self.screen = screen
         self.display_options = display_options
 
     def setup_maze(self, world: World) -> None:
+        """
+        Setup the maze for the level.
+
+        Scales all of the maze, char, pacgum dimensions to fit the screen.
+
+        Args:
+            world: World with all world and maze info.
+
+        Returns:
+            None
+        """
 
         self.world = world
         self.grid = world.grid
@@ -45,7 +73,15 @@ class GameRenderer:
     def xy_to_screen(self, x: float, y: float) -> tuple[float, float]:
         """
         Converts graph x, y coordinates to screen x, y coordinates.
+
+        Args:
+            x: x coordinate.
+            y: y coordinate.
+
+        Returns:
+            Corresponding coordinates on screen in pixels.
         """
+
         disp_opt = self.display_options
         x_screen = x * (
             (disp_opt.screen_width - 2 * disp_opt.border_size)
@@ -57,6 +93,16 @@ class GameRenderer:
         return (x_screen, y_screen)
 
     def render_game(self, session: Session) -> None:
+        """
+        Render entire game calling other render methods.
+
+        Args:
+            session: Session with all current game information.
+
+        Returns:
+            None
+        """
+
         self.screen.fill(self.display_options.background_colour)
         self.draw_maze()
         self.draw_char(session.world.player)
@@ -70,8 +116,17 @@ class GameRenderer:
                              eye_colour: tuple[int, int, int]
                              ) -> dict[tuple[int, int, int], pygame.Surface]:
         """
-        Setup ghost surfaces at beginning of level
+        Setup ghost surfaces at beginning of level, scaled to maze.
+
+        Args:
+            ghost_colours: RGB colours of the 4 ghosts.
+            eye_colour: RGB eye colour of the 4 ghosts.
+
+        Returns:
+            ghost_surfaces: dictionary with RGB ghost colours as key and
+                Pygame surfaces as values.
         """
+
         char_size = self.char_size
         tent_radius = round(char_size / 5)
         ghost_surfaces: dict[tuple[int, int, int], pygame.Surface] = {}
@@ -117,8 +172,17 @@ class GameRenderer:
 
     def draw_cell(self, cell: Cell, cell_x: int, cell_y: int) -> None:
         """
-        Draws a single cell
+        Draws a single cell of the maze.
+
+        Args:
+            cell: Cell with wall information.
+            cell_x: x coordinate of the cell.
+            cell_y: y coordinate of the cell.
+
+        Returns:
+            None
         """
+
         disp_opt = self.display_options
         line_width = self.line_width
         x_screen, y_screen = self.xy_to_screen(cell_x, cell_y)
@@ -150,6 +214,17 @@ class GameRenderer:
                              disp_opt.draw_colour, rects['south'])
 
     def draw_sealed_cell(self, cell_x: int, cell_y: int) -> None:
+        """
+        Draw sealed cells (which form 42 shape).
+
+        Args:
+            cell_x: x coordinate of the cell.
+            cell_y: y coordinate of the cell.
+
+        Returns:
+            None
+        """
+
         x_screen, y_screen = self.xy_to_screen(cell_x, cell_y)
         rect = (x_screen, y_screen,
                 self.cell_width + self.line_width,
@@ -160,8 +235,15 @@ class GameRenderer:
 
     def draw_maze(self) -> None:
         """
-        Draws maze
+        Draw entire maze, looping calling draw_cell and draw_sealed_cell.
+
+        Args:
+            None
+
+        Returns:
+            None
         """
+
         for y, row in enumerate(self.maze.cells):
             for x, cell in enumerate(row):
                 if not self.grid.is_sealed(x, y):
@@ -172,6 +254,17 @@ class GameRenderer:
     def draw_all_pacgums(self,
                          pacgums: set[tuple[int, int]],
                          super_pacgums: set[tuple[int, int]]) -> None:
+        """
+        Draw all pacgums in the maze.
+
+        Args:
+            pacgums: set of x, y coordinates representing all pacgum positions.
+            super_pacgums: same representing all super pacgum positions.
+
+        Returns:
+            None
+        """
+
         for pacgum in pacgums:
             self.draw_pacgum(pacgum, self.pacgum_size)
         for super_pacgum in super_pacgums:
@@ -179,8 +272,16 @@ class GameRenderer:
 
     def draw_pacgum(self, pellet_coords: tuple[int, int], size: int) -> None:
         """
-        Draws single pacgum
+        Draws single pacgum.
+
+        Args:
+            pellet_coords: x, y coordinates of the pacgum.
+            size: size in pixels to draw pacgum.
+
+        Returns:
+            None
         """
+
         x_screen, y_screen = self.xy_to_screen(
             pellet_coords[0] + 0.5, pellet_coords[1] + 0.5)
         pygame.draw.circle(self.screen,
@@ -188,6 +289,16 @@ class GameRenderer:
                            (x_screen, y_screen), size)
 
     def draw_ghosts(self, ghosts: list[Ghost]) -> None:
+        """
+        Draw all ghosts.
+
+        Args:
+            ghosts: List of Ghosts to draw.
+
+        Returns:
+            None
+        """
+
         disp_opt = self.display_options
         for ghost, colour in zip(ghosts, self.display_options.ghost_colours):
 
@@ -221,6 +332,18 @@ class GameRenderer:
                                          center=(x_screen, y_screen)))
 
     def draw_char(self, player: Player) -> None:
+        """
+        Draw player character (pac-man).
+
+        Depending on position, mouth opens and closes.
+
+        Args:
+            player: Player current information.
+
+        Returns:
+            None
+        """
+
         t = player.progress
         x = player.prev_cell[0] + (player.cell[0] - player.prev_cell[0]) * t
         y = player.prev_cell[1] + (player.cell[1] - player.prev_cell[1]) * t
@@ -266,12 +389,32 @@ class GameRenderer:
                              [tc3[0], tc3[1]]])
 
     def draw_hud(self, session: Session) -> None:
+        """
+        Call other methods to draw all of in-game hud.
+
+        Args:
+            session: Session current information.
+
+        Returns:
+            None
+        """
+
         self.draw_score(session.world.level_score)
         self.draw_level(session.world.level)
         self.draw_lives(session.lives)
         self.draw_timeout(session.world.time_left)
 
     def draw_timeout(self, t_out: float) -> None:
+        """
+        Draw time remaining on current level.
+
+        Args:
+            t_out: time remaning on current level.
+
+        Returns:
+            None
+        """
+
         disp_opt = self.display_options
         render_text("Time left: " + str(int(t_out)),
                     (disp_opt.screen_width - disp_opt.border_size,
@@ -280,6 +423,16 @@ class GameRenderer:
                     self.screen, alignment="midright")
 
     def draw_score(self, score: int) -> None:
+        """
+        Draw current score.
+
+        Args:
+            score: Current score.
+
+        Returns:
+            None
+        """
+
         disp_opt = self.display_options
         render_text("Score: " + str(score),
                     (disp_opt.border_size,
@@ -288,6 +441,16 @@ class GameRenderer:
                     self.screen, alignment="midleft")
 
     def draw_level(self, level: int) -> None:
+        """
+        Draw current level.
+
+        Args:
+            level: Current level.
+
+        Returns:
+            None
+        """
+
         disp_opt = self.display_options
         render_text("Level: " + str(level),
                     (disp_opt.screen_width - disp_opt.border_size,
@@ -296,6 +459,16 @@ class GameRenderer:
                     self.screen, alignment="midright")
 
     def draw_lives(self, lives: int) -> None:
+        """
+        Draw current lives remaining.
+
+        Args:
+            lives: Current lives remaining.
+
+        Returns:
+            None
+        """
+
         disp_opt = self.display_options
         render_text("Lives: " + str(lives),
                     (disp_opt.border_size,
@@ -304,6 +477,16 @@ class GameRenderer:
                     self.screen, alignment="midleft")
 
     def countdown_game(self, session: Session) -> None:
+        """
+        Render message counting down to level starting.
+
+        Args:
+            session: Session current info.
+
+        Returns:
+            None
+        """
+
         disp_opt = self.display_options
         level = session.world.level
 
@@ -346,6 +529,16 @@ class GameRenderer:
             time.sleep(1)
 
     def game_over(self) -> None:
+        """
+        Render game over message.
+
+        Args:
+            None
+
+        Returns:
+            None
+        """
+
         disp_opt = self.display_options
         render_text("GAME",
                     (disp_opt.screen_width / 2,
@@ -363,6 +556,16 @@ class GameRenderer:
         time.sleep(2)
 
     def level_complete(self) -> None:
+        """
+        Render level complete message.
+
+        Args:
+            None
+
+        Returns:
+            None
+        """
+
         disp_opt = self.display_options
         render_text(f"LEVEL {self.world.level}",
                     (disp_opt.screen_width / 2,
@@ -380,6 +583,16 @@ class GameRenderer:
         time.sleep(2)
 
     def game_complete(self) -> None:
+        """
+        Render game complete message.
+
+        Args:
+            None
+
+        Returns:
+            None
+        """
+
         disp_opt = self.display_options
         self.screen.fill(disp_opt.background_colour)
         render_text("GAME",
