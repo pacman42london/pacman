@@ -11,9 +11,9 @@ class StrictModel(BaseModel):
 
 
 class Ghost(StrictModel):
-    ghost_type: str = Field(default="basic")
     points_per_ghost: int = Field(default=150, gt=0)
     respawn_time: float = Field(default=15.0, ge=0)
+    move_interval: float = Field(default=0.75, gt=0)
 
 
 class Level(StrictModel):
@@ -24,14 +24,16 @@ class Level(StrictModel):
     points_per_super_pacgum: int = Field(default=5, gt=0)
     ghosts: list[Ghost] = Field(
             default_factory=lambda: [
-                Ghost(ghost_type="basic", points_per_ghost=150,
-                      respawn_time=5.0)
+                Ghost(points_per_ghost=150,
+                      respawn_time=5.0,
+                      move_interval=0.75)
                 for _ in range(4)])
 
     @staticmethod
     def default_ghost() -> Ghost:
-        return Ghost(ghost_type="basic", points_per_ghost=150,
-                     respawn_time=5.0)
+        return Ghost(points_per_ghost=150,
+                     respawn_time=5.0,
+                     move_interval=0.75)
 
     @field_validator("ghosts", mode="before")
     def fix_invalid_ghosts(cls, v: Any, info: ValidationInfo) -> Any:
@@ -69,7 +71,7 @@ class Config(StrictModel):
     levels: list[Level]
     lives: int = Field(default=3, gt=0)
     seed: int = Field(default=42)
-    level_max_time: int = Field(default=90, gt=0)
+    level_max_time: int = Field(default=120, gt=0)
 
     @field_validator("*", mode='wrap')
     def default_if_invalid(cls,
@@ -94,9 +96,9 @@ class Config(StrictModel):
             height=16,
             points_per_pacgum=10,
             points_per_super_pacgum=50,
-            ghosts=[Ghost(ghost_type="basic",
-                          points_per_ghost=200,
-                          respawn_time=20.0)] * 4,
+            ghosts=[Ghost(points_per_ghost=150,
+                          respawn_time=5.0,
+                          move_interval=0.75)] * 4,
             )])
 
 

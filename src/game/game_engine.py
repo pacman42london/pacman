@@ -69,8 +69,10 @@ def build_world(conf: "Config", level: int) -> World:
     corners: list[tuple[int, int]] = find_corners(grid)
     player = Player(spawn, spawn, Direction.WEST, 0.25, 0.0)
     g_meta_d = [dict(ghost) for ghost in lvl.ghosts]
-    ghosts = [Ghost(c, c, Direction.NORTH, 1, 0.0, personality, home=c)
-              for (personality, c) in zip(PERSONALITY_TARGETS, corners)]
+    ghosts = [Ghost(c, c, Direction.NORTH,
+                    ghost['move_interval'], 0.0, personality, home=c)
+              for (ghost, personality, c) in
+              zip(g_meta_d, PERSONALITY_TARGETS, corners)]
     for ghost, meta in zip(ghosts, g_meta_d):
         for k, v in meta.items():
             setattr(ghost, k, v)
