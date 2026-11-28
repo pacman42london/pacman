@@ -59,8 +59,11 @@ def build_world(conf: "Config", level: int) -> World:
     pacgums set, super_pacgums set and time left set to 90 seconds.
     """
     by_lvl = {ele.level: ele for ele in conf.levels}
+    lvl = by_lvl.get(level, None)
+    if lvl is None:
+        print("Level passed is not listed in the config. Using default level")
+        lvl = by_lvl.get(conf.levels[-1].level)
 
-    lvl = by_lvl[level]
     maze_gen = MazeGenerator(size=(lvl.width,
                                    lvl.height),
                              seed=conf.seed)
