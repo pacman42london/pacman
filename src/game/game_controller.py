@@ -51,10 +51,13 @@ class GameController:
         session = self.session
         clock = pygame.time.Clock()
         while session.state in (GameState.PLAYING,
-                                GameState.CHEAT_MODE):
+                                GameState.CHEAT_MODE,
+                                GameState.PAUSED):
             dt = clock.tick(60) / 1000
             handle_keystroke(session, pygame.event.get())
-            if session.legend:
+            if session.state == GameState.PAUSED:
+                continue
+            elif session.legend and session.state != GameState.PAUSED:
                 self.lr.render("Legend")
             else:
                 self.gr.render_game(session)
