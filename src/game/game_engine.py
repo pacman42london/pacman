@@ -263,6 +263,18 @@ def choose_ghost_move(ghost: Ghost,
                       world: World,
                       available_moves: list[Direction]
                       ) -> Direction:
+    """
+    Pick ghost move based on euclidean distance to target cell.
+
+    Args:
+        ghost: Ghost for which to select move.
+        world: World status to get info like pac-man and ghost positions.
+        available_moves: Directions in which ghost can move.
+
+    Returns:
+        Direction in which ghost should move.
+    """
+
     target_cell = PERSONALITY_TARGETS[ghost.personality](world)
     return min(available_moves, key=lambda d:
                ((target_cell[0] - d.apply(ghost.cell)[0]) ** 2 +
@@ -312,21 +324,57 @@ def update(session: Session, dt: float) -> None:
 
 
 def blinky_target(world: World) -> tuple[int, int]:
+    """
+    Get Blinky's target cell (pacman position).
+
+    Args:
+        world: World status including character positions.
+
+    Returns:
+        Blinky's target cell.
+    """
     return world.player.cell
 
 
 def pinky_target(world: World) -> tuple[int, int]:
+    """
+    Get Pinky's target cell (4 cells in front of Pac-man's cell).
+
+    Args:
+        world: World status including character positions.
+
+    Returns:
+        Pinky's target cell.
+    """
     return (world.player.direction.apply(
         world.player.cell, steps=4))
 
 
 def inky_target(world: World) -> tuple[int, int]:
+    """
+    Get Inky's target cell (between Blinky and 2 cells in front of Pac-man).
+
+    Args:
+        world: World status including character positions.
+
+    Returns:
+        Inky's target cell.
+    """
     x1, y1 = world.player.direction.apply(world.player.cell, steps=2)
     x2, y2 = world.ghosts[1].cell
     return ((x1 + x2) // 2, (y1 + y2) // 2)
 
 
 def clyde_target(world: World) -> tuple[int, int]:
+    """
+    Get Clyde's target cell (Pac-man or Clyde's corner if Pac-man within 8).
+
+    Args:
+        world: World status including character positions.
+
+    Returns:
+        Clyde's target cell.
+    """
     if ((world.player.cell[0] - world.ghosts[2].cell[0]) ** 2 +
             (world.player.cell[1] - world.ghosts[2].cell[1]) ** 2) ** 0.5 > 8:
         return world.player.cell
@@ -334,6 +382,7 @@ def clyde_target(world: World) -> tuple[int, int]:
         return world.ghosts[2].home
 
 
+# Maps Personalities to their corresponding target_cell functions.
 PERSONALITY_TARGETS = {
     Personality.PINKY: pinky_target,
     Personality.BLINKY: blinky_target,
