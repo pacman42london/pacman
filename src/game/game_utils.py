@@ -59,6 +59,8 @@ class Grid:
         return self.maze.height
 
     def can_move(self, x: int, y: int, d: Direction) -> bool:
+        if not (x >= 0 and x < self.width and y >= 0 and y < self.height):
+            return False
         c = self.maze.cells[y][x]
         return not {Direction.NORTH: c.north, Direction.EAST: c.east,
                     Direction.SOUTH: c.south, Direction.WEST: c.west}[d]
