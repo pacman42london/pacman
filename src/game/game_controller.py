@@ -54,6 +54,15 @@ class GameController:
             self.gr.render_game(session)
         return session.state
 
+    def _confirm(self, prompt) -> bool:
+        answer = None
+        while answer is None:
+            self.return_screen.render_confirm_return(prompt)
+            answer = self.return_screen.handle_keystroke_return(
+                                pygame.event.get(), None, True, False)
+        print("answer ", answer)
+        return answer
+
     def game_loop(self) -> ProgramState:
         if self.session.animation_on:
             self.gr.countdown_game(self.session)
@@ -64,9 +73,14 @@ class GameController:
                                                     self.m_options,
                                                     choice=0).run()
                 if state == ProgramState.MAIN_MENU:
+                    if self._confirm("return to the main menu?"):
+                        return ProgramState.MAIN_MENU
+                    continue
+
+                    """
                     state = GameState.CONFIRM_RET_MM
                     while state == GameState.CONFIRM_RET_MM:
-                        self.return_screen.render_confirm_return(
+        <F13>                self.return_screen.render_confirm_return(
                             "return to the main menu?")
                         state = self.return_screen.handle_keystroke_return(
                                 pygame.event.get(),
@@ -75,6 +89,7 @@ class GameController:
                                 GameState.MENU)
                     self.session.state = state
                     continue
+                    """
                 if state == GameState.QUIT:
                     state = GameState.CONFIRM_QUIT
                     while state == GameState.CONFIRM_QUIT:
