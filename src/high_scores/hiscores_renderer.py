@@ -36,7 +36,7 @@ class HiscoresRenderer:
     def render_entry_page(self, name: str,
                           score: int) -> None:
         """
-        Renders the high scores entry page.
+        Render the high scores entry page.
 
         Displays finished game's score and option to enter
         name to save to hiscores.
@@ -71,7 +71,7 @@ class HiscoresRenderer:
     def render_leaderboard(self, leaderboard: list[dict[str, str | int]],
                            page: int) -> None:
         """
-        Renders the high scores leaderboard.
+        Render the high scores leaderboard.
 
         Displays 10 entries at a time of the high scores (one page),
         with rank, name and score headers and values.
