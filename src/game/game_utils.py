@@ -1,5 +1,5 @@
 import pygame
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional
 from preprocessors import Maze
@@ -128,6 +128,10 @@ class Ghost(Character):
     points_per_ghost: int = 50
     respawn_left: float = 0
     exposed_left: float = 0
+    base_move_interval: float = field(init=False)
+
+    def __post_init__(self) -> None:
+        self.base_move_interval = self.move_interval
 
 
 @dataclass
