@@ -21,7 +21,6 @@ def world(config):
     return build_world(config, 2)
 
 
-
 def test_player_starts_at_spawn(world):
     assert world.player.cell == SPAWN
     assert world.player.prev_cell == SPAWN
@@ -36,11 +35,37 @@ def test_ghosts_start_at_home_in_corners(world):
     for g in world.ghosts:
         assert g.cell == g.prev_cell == g.home
 
+def test_super_pacgums_are_the_corners(world):
+    assert world.super_pacgums == CORNERS
 
+def test_pacgums_placement(world):
+    assert SPAWN not in world.pacgums
+    assert world.pacgums.isdisjoint(world.super_pacgums)
 
+def test_scoring_timer_come_from_config(world, config):
+    d = dict(config)
+    level_dict = {l.level: l for l in d["levels"]}
+    assert world.pt_per_pacgum == level_dict[2].points_per_pacgum
+    assert world.pt_per_s_pacgum == level_dict[2].points_per_super_pacgum
+    assert world.time_left == d["level_max_time"]
+    assert world.level_score == 0
+
+@pytest.mark.parametrize("level", [1, 2, 3])
+def test_level_is_passed(config, level):
+    assert build_world(config, level).level == level
+
+@pytest.mark.parametrize("bad_level", [-1, 0, 9999])
+def test_reject_invalid_level(config, capsys, bad_level):
+    world = build_world(config, bad_level)
+    out = capsys.readouterr().out
+    assert "not listed in the config" in out
+    default = config.levels[-1]
+    assert world.pt_per_pacgum == default.points_per_pacgum
+    assert world.pt_per_s_pacgum == default.points_per_super_pacgum
 
 """
-if __name__ == "__main__":
-    print(f"WORLD 1: {world}\n")
-    print(f"WORLD 2: {build_world(config, 2)}")
+def test_show_config(config):
+    level_dict = {l.level: l for l in dict(config)["levels"]}
+    print(level_dict.get(2))
+    print(type(config))
 """
