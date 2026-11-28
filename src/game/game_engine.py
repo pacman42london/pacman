@@ -208,7 +208,7 @@ def step_player(session: Session) -> None:
             if ghost.mode != GhostMode.EATEN:
                 ghost.mode = GhostMode.EXPOSED
                 ghost.previous_mode = GhostMode.CHASE
-                ghost.move_interval *= 1.5
+                ghost.move_interval = 1.5 * ghost.base_move_interval
                 ghost.exposed_left = ghost.exposed_time
     if not pacgums and not super_pacgums:
         session.score += session.world.level_score
@@ -249,7 +249,8 @@ def step_ghost(session: Session, ghost) -> None:
             if safe_moves:
                 available_moves = safe_moves
         else:
-            available_moves = [opposite_direction]
+            if opposite_direction in available_moves:
+                available_moves = [opposite_direction]
             ghost.previous_mode = GhostMode.EXPOSED
     if available_moves:
         ghost.direction = choose_ghost_move(ghost,
@@ -281,12 +282,13 @@ def update(session: Session, dt: float) -> None:
         if ghost.mode == GhostMode.EXPOSED:
             ghost.exposed_left -= dt
             if ghost.exposed_left <= 0:
-                ghost.move_interval /= 1.5
+                ghost.move_interval = ghost.base_move_interval
                 ghost.mode = GhostMode.CHASE
                 ghost.previous_mode = ghost.mode
         elif ghost.mode == GhostMode.EATEN:
             ghost.respawn_left -= dt
             if ghost.respawn_left <= 0:
+                ghost.move_interval = ghost.base_move_interval
                 ghost.mode = GhostMode.CHASE
                 ghost.previous_mode = ghost.mode
                 ghost.acc = 0.0

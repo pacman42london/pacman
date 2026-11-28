@@ -1,5 +1,5 @@
 import pygame
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional
 from preprocessors import Maze
@@ -59,6 +59,8 @@ class Grid:
         return self.maze.height
 
     def can_move(self, x: int, y: int, d: Direction) -> bool:
+        if not (x >= 0 and x < self.width and y >= 0 and y < self.height):
+            return False
         c = self.maze.cells[y][x]
         return not {Direction.NORTH: c.north, Direction.EAST: c.east,
                     Direction.SOUTH: c.south, Direction.WEST: c.west}[d]
@@ -128,6 +130,10 @@ class Ghost(Character):
     points_per_ghost: int = 50
     respawn_left: float = 0
     exposed_left: float = 0
+    base_move_interval: float = field(init=False)
+
+    def __post_init__(self) -> None:
+        self.base_move_interval = self.move_interval
 
 
 @dataclass
