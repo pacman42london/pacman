@@ -3,7 +3,10 @@ from .game_renderer import GameRenderer
 from .game_utils import GameState, Session
 from .game_engine import build_world, handle_keystroke, update
 from menu import MenuRenderer, MenuLoop, RESUME_MENU_OPTIONS
-from shared_utils import ProgramState, DisplayOptions, ReturnScreen, LegendRenderer
+from shared_utils import (ProgramState,
+                          DisplayOptions,
+                          ReturnScreen,
+                          LegendRenderer)
 import pygame
 
 
