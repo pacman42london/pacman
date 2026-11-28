@@ -30,7 +30,7 @@ def step_player(mocker):
 def step_ghost(mocker):
     return mocker.patch("game.game_engine.step_ghost")
 
-def test_game_over_when_no_time_left(session):
+def test_game_over_when_no_time_left(session, step_player, step_ghost):
     session.world.time_left = 0.1
     update(session, 1.0)
     assert session.world.time_left <= 0
@@ -54,7 +54,7 @@ def test_eaten_ghost_respawns(session, step_player, step_ghost):
     update(session, DT)
     assert ghost.mode == GhostMode.CHASE
 
-def test_mixed_ghosts_modes(session):
+def test_mixed_ghosts_modes(session, step_player, step_ghost):
     g = session.world.ghosts
     g[0].mode, g[0].respawn_left = GhostMode.EATEN, DT / 2
     g[1].mode, g[1].respawn_left = GhostMode.EATEN, 5.0
@@ -64,3 +64,18 @@ def test_mixed_ghosts_modes(session):
     assert [x.mode for x in g] == [
             GhostMode.CHASE, GhostMode.EATEN, GhostMode.CHASE, GhostMode.EXPOSED,
             ]
+
+def test_player_steps_once_per_interval(session, step_player, step_ghost):
+    player = session.world.player
+    player.acc = player.move_interval * 2.5
+    update(session, 0)
+    assert step_player.call_count == 2
+    assert player.acc == pytest.approx(player.move_interval * 0.5)
+
+def test_nothing_ticks_when_not_playing(session, step_player, step_ghost):
+    session.state = GameState.PAUSED
+    session.world.time_left = 10.0
+    update(session, DT)
+
+    assert session.world.time_left == 10.0
+    step_player.assert_not_called()
