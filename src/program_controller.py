@@ -11,10 +11,36 @@ import pygame
 
 class ProgramController:
     """
-    This will be where the main controller loop is.
-    Depending on the state, launch corresponding controller
+    Provide methods for running the program loop at highest level.
+
+    Directs the program to different controllers depending on ProgramState.
+
+    Attributes:
+        screen: The main Pygame surface used to display the program.
+        display_options: Configuration options for the display.
+        clock: The Pygame clock to keep track of game ticks.
+        program_state: Current ProgramState, intialised as TITLE_SCREEN.
+
+        ts: TitleScreen controller.
+        mr: MenuRenderer for the program that gets reused for menus.
+
+        score: Player's current score, initialised = 0.
+        m_options: Main menu options.
+        set_options: Setting menu options.
+        t_options: Theme menu options.
     """
+
     def __init__(self) -> None:
+        """
+        Initialise ProgramController instance.
+
+        Args:
+            None
+
+        Returns:
+            None
+        """
+
         self.display_options = DARK_THEME
         pygame.init()
         self.screen = pygame.display.set_mode(
@@ -31,6 +57,16 @@ class ProgramController:
         self.t_opts = THEME_OPTIONS
 
     def program_loop(self) -> None:
+        """
+        Run the main program loop i.e. the entire program/game.
+
+        Args:
+            None
+
+        Returns:
+            None
+        """
+
         state = self.program_state
         while self.program_state != ProgramState.QUIT:
             if state == ProgramState.TITLE_SCREEN:
