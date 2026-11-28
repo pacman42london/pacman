@@ -1,6 +1,6 @@
 import pytest
-from preprocessors import MazeGenerator, MazeAdapter
-from game import build_world, Grid, World
+from preprocessors import MazeGenerator, MazeAdapter, Parser
+from game import build_world, Grid, World, Player, Ghost, Direction, PERSONALITY_TARGETS
 
 
 """
@@ -8,31 +8,28 @@ Run with
 uv run pytest testing/game/game_engine/test_build_world.py -v -s
 to show individual tests (-v) and output (-s)
 """
-
+CONFIG_PATH = "testing/game/game_engine/test_config.json"
+SPAWN = (7, 6)
+CORNERS = {(0, 0), (15, 0), (0, 11), (15, 11)}
 
 @pytest.fixture
-def engine() -> World:
-    return build_world(config, 1)
+def config():
+    return Parser().parse_config(CONFIG_PATH)
+
+@pytest.fixture
+def world(config):
+    return build_world(config, 2)
 
 
-@pytest.mark.parametrize(
-    "config",
-    [
-        ([("play1", 100),
-          ("play2", 200)]),
-        ([("play3", 340),
-          ("play4", 0),
-          ("play5", 90),
-          ("play6", 970),
-          ("play7", 260),
-          ("play8", 480),
-          ("play9", 805),
-          ("play10", 620)])
-    ])
-def test_save_and_sort(engine: HiscoresEngine,
-                       scores: list[tuple[str, int]]) -> None:
-    for score in scores:
-        engine.save_score(score[0], score[1])
-    print(engine.hiscores)
-    engine.sort_scores()
-    print(engine.hiscores)
+
+def test_player_starts_at_spawn(world):
+    assert world.player.cell == SPAWN
+    assert world.player.prev_cell == SPAWN
+    assert world.player.direction is Direction.WEST
+
+
+"""
+if __name__ == "__main__":
+    print(f"WORLD 1: {world}\n")
+    print(f"WORLD 2: {build_world(config, 2)}")
+"""
