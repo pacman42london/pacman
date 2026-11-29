@@ -82,3 +82,22 @@ This is a diagram we used when planning the software architecture:
 ![MVC structure of the project](MVC.png)
 
 # Project Management
+
+## Stages
+
+### Planning
+<img alt="Model View Controller" src="resources/MVC.png"/>
+<img alt="Escalidraw project structure" src="resources/escalidraw_project_structure.png"/>
+
+### Sprint 1
+<img alt="Github projects backlog view" src="resources/Backlog_view_w1.png"/>
+<img alt="Github projects sprint view" src="resources/Sprint_view_w1.png"/>
+
+### Sprint 2
+<img alt="Github projects backlog view" src="resources/backlog_view_w2.png"/>
+<img alt="Github projects sprint view" src="resources/Sprint_view_w2.png"/>
+
+### Sprint 3
+<img alt="Github projects backlog view" src="resources/Backlog_view_w3.png"/>
+<img alt="Github projects sprint view" src="resources/sprint_view_w3.png"/>
+<img alt="Github final contribution graph" src="resources/contribution_graph.png"/>
