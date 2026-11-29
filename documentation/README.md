@@ -1,10 +1,25 @@
-*This project has been created as part of the 42 curriculum by asmolna and jwheatin.*
+_This project has been created as part of the 42 curriculum by asmolna and jwheatin._
+
+## Table of Contents
+
+1. [Description](#Description)
+2. [Instructions](#Instructions)
+3. [Resources](#Resources)
+4. [Configuration](#Configuration)
+5. [High Scores](#High-Scores)
+6. [Maze Generation](#Maze-Generation)
+7. [Implementation](#Implementation)
+8. [General Software Architecture](#General-Software-Architecture)
+9. [Project Management](#Project-Management)
+
+  <br>
 
 # Description
 
 The aim of the project was to create a playable Pac-Man game in Python, with modular components and simple graphical components (similar to MLX).
 
 The project supports:
+
 - Custom configuration via a JSON file to set game parameters.
 - Robust error handling.
 - Level generation from an external maze generator package.
@@ -29,6 +44,7 @@ Config format example here?
 # High Scores
 
 The high scores for the project are stored in the hiscores.json file, with name and score fields. The player name can be up to 5 characters, which have to be alphanumeric. For example:
+
 ```
 [
     {
@@ -66,3 +82,48 @@ This is a diagram we used when planning the software architecture:
 ![MVC structure of the project](MVC.png)
 
 # Project Management
+
+## Stages
+
+### Planning
+<br>
+Description goes here...
+
+| Model View Controller |
+| :---: |
+| <a href="resources/MVC.png"><img alt="Model View Controller" src="resources/MVC.png" width="350"/></a> |
+
+| Escalidraw Project Structure |
+| :---: |
+| <a href="resources/escalidraw_project_structure.png"><img alt="Escalidraw Project Structure" src="resources/escalidraw_project_structure.png" height="350"/></a> |
+
+### Sprint 1
+<br>
+Description goes here...
+
+
+| Github projects backlog | Github projects sprint |
+| :---: | :---: |
+| <a href="resources/Backlog_view_w1.png"><img alt="Github projects backlog view" src="resources/Backlog_view_w1.png" width="350"/></a> | <a href="resources/Sprint_view_w1.png"><img alt="Github projects sprint view" src="resources/Sprint_view_w1.png" width="350"/></a> |
+
+
+### Sprint 2
+<br>
+Description goes here...
+
+| Github projects backlog | Github projects sprint |
+| :---: | :---: |
+| <a href="resources/backlog_view_w2.png"><img alt="Github projects backlog view" src="resources/backlog_view_w2.png" width="350"/></a> | <a href="resources/Sprint_view_w2.png"><img alt="Github projects sprint view" src="resources/Sprint_view_w2.png" width="350"/></a> |
+
+### Sprint 3
+<br>
+Description goes here...
+
+| Github projects backlog | Github projects sprint |
+| :---: | :---: |
+| <a href="resources/Backlog_view_w3.png"><img alt="Github projects backlog view" src="resources/Backlog_view_w3.png" width="350"/></a> | <a href="resources/sprint_view_w3.png"><img alt="Github projects sprint view" src="resources/sprint_view_w3.png" width="350"/></a> |
+
+
+| Github Contribution Graph |
+| :---: |
+| <a href="resources/contribution_graph.png"><img alt="Final Contribution Graph" src="resources/contribution_graph.png" width="350"/></a> |
