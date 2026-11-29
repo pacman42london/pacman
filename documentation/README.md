@@ -62,4 +62,7 @@ The MazeAdapter class created for this project checks the output of maze adapter
 
 A modular approach was taken to the program architecture. We had a main pacman.py script that creates a ProgramController instance and then runs ProgramController loop, which is responsible for running the entire game at a high level. Beneath this, there are then sub parts, generally structured in an MVC (Model View Controller) layout, with additional utils. The three main MVC sub modules are the game, the menus and the high scores. In each, the model is the engine, which is responsible for providing methods for changing states, the view is the renderer, responsible for displaying each screen, and the controller runs the sub module (calling the engine and renderer) and returns a ProgramState for the ProgramController to change to direct the program to another MVC if neeeded.
 
+This is a diagram we used when planning the software architecture:
+![MVC structure of the project](MVC.png)
+
 # Project Management
