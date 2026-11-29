@@ -21,6 +21,16 @@ class GameController:
                  screen: pygame.Surface,
                  display_options: DisplayOptions,
                  mode: ProgramState = ProgramState.GAME) -> None:
+        """Parse the config, build the first lvl & set up renderers.
+
+        ARGS:
+            - config_file: Path to the game config.json.
+            - screen: Surface everything is drawn on.
+            - display_options: Display settings shared by all renderers
+            - mode: Program state the game is launched from.
+            CHEAT_MODE starts the session in cheat mode, anything else
+            in normal play.
+        """
         self.config = Parser().parse_config(config_file)
         self.num_lvl = len(self.config.levels)
         self.mode = (
@@ -40,6 +50,15 @@ class GameController:
         self.return_screen = ReturnScreen(screen, display_options)
 
     def load_level(self, level: int, state) -> None:
+        """
+        Replace the current world with given level and start it.
+        Rebuilds the world and the maze rendering, sets the session state,
+        and plays the countdown if animations are on.
+
+        ARGS:
+            - level: Number of the level to load, starting at 1.
+            - state: Game state to resume in (PLAYING or CHEAT_MODE)
+        """
         self.level = level
         self.session.world = build_world(self.config, level)
         self.session.state = state
@@ -48,6 +67,15 @@ class GameController:
             self.gr.countdown_game(self.session)
 
     def run(self) -> GameState:
+        """
+        Run the fram loop for the current level.
+        Each frame handles keyboared input, then depending on the state
+        eithr does nothing (paused), renders the legend, or renders the game
+        and advances the simulation.
+
+        RETURNS:
+        The state that ended the loop: MENU, LEVEL_COMPLETE or GAME_OVER.
+        """
         session = self.session
         clock = pygame.time.Clock()
         while session.state in (GameState.PLAYING,
@@ -66,6 +94,15 @@ class GameController:
         return session.state
 
     def game_loop(self) -> ProgramState:
+        """
+        Run the whole game, from the first countdown to the final scene.
+        Repeatedly calls run() and reacts to the state it ends in.
+
+        RETURNS:
+            HIGH_SCORES if a normal game ended with the score above 0,
+            QUIT if the player confirmed quitting,
+            MAIN_MENU otherwise.
+        """
         if self.session.animation_on:
             self.gr.countdown_game(self.session)
         while True:
