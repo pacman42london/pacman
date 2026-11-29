@@ -24,6 +24,8 @@ Ghost behaviour and game mechanics: https://pacman.fandom.com/wiki
 
 # Configuration
 
+Config format example here?
+
 # High Scores
 
 The high scores for the project are stored in the hiscores.json file, with name and score fields. The player name can be up to 5 characters, which have to be alphanumeric. For example:
