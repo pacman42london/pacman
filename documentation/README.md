@@ -86,18 +86,35 @@ This is a diagram we used when planning the software architecture:
 ## Stages
 
 ### Planning
-<img alt="Model View Controller" src="resources/MVC.png"/>
-<img alt="Escalidraw project structure" src="resources/escalidraw_project_structure.png"/>
+<br>
+
+| Model View Controller | Project structure |
+| :---: | :---: |
+| <a href="resources/MVC.png"><img alt="Model View Controller" src="resources/MVC.png" width="350"/></a> | <a href="resources/escalidraw_project_structure.png"><img alt="Excalidraw project structure" src="resources/escalidraw_project_structure.png" width="350"/></a> |
 
 ### Sprint 1
-<img alt="Github projects backlog view" src="resources/Backlog_view_w1.png"/>
-<img alt="Github projects sprint view" src="resources/Sprint_view_w1.png"/>
+<br>
+
+| Github projects backlog | Github projects sprint |
+| :---: | :---: |
+| <a href="resources/Backlog_view_w1.png"><img alt="Github projects backlog view" src="resources/Backlog_view_w1.png" width="350"/></a> | <a href="resources/Sprint_view_w1.png"><img alt="Github projects sprint view" src="resources/Sprint_view_w1.png" width="350"/></a> |
+
 
 ### Sprint 2
-<img alt="Github projects backlog view" src="resources/backlog_view_w2.png"/>
-<img alt="Github projects sprint view" src="resources/Sprint_view_w2.png"/>
+<br>
+
+| Github projects backlog | Github projects sprint |
+| :---: | :---: |
+| <a href="resources/backlog_view_w2.png"><img alt="Github projects backlog view" src="resources/backlog_view_w2.png" width="350"/></a> | <a href="resources/Sprint_view_w2.png"><img alt="Github projects sprint view" src="resources/Sprint_view_w2.png" width="350"/></a> |
 
 ### Sprint 3
-<img alt="Github projects backlog view" src="resources/Backlog_view_w3.png"/>
-<img alt="Github projects sprint view" src="resources/sprint_view_w3.png"/>
-<img alt="Github final contribution graph" src="resources/contribution_graph.png"/>
+<br>
+
+| Github projects backlog | Github projects sprint |
+| :---: | :---: |
+| <a href="resources/Backlog_view_w3.png"><img alt="Github projects backlog view" src="resources/Backlog_view_w3.png" width="350"/></a> | <a href="resources/sprint_view_w3.png"><img alt="Github projects sprint view" src="resources/sprint_view_w3.png" width="350"/></a> |
+
+
+| Github Contribution Graph |
+| :---: |
+| <a href="resources/contribution_graph.png"><img alt="Final Contribution Graph" src="resources/contribution_graph.png" width="350"/></a> |
