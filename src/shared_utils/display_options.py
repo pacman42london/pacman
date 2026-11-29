@@ -4,6 +4,13 @@ from pygame import font
 
 RGB = tuple[int, int, int]
 FONT_PATH = "PressStart2P-Regular.ttf"
+LEGEND: list[tuple[str, str]] = [
+        ("Arrows / a w z s", "Move"),
+        ("h", "Help"),
+        ("tab", "Skip animations"),
+        ("space", "Pause game"),
+        ("esc", "Mid-game menu"),
+        ]
 font.init()
 
 

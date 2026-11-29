@@ -1,14 +1,6 @@
 import pygame
-from .display_options import DisplayOptions
+from .display_options import DisplayOptions, LEGEND
 from .render_utils import render_text
-
-LEGEND: list[tuple[str, str]] = [
-        ("Arrows / a w z s", "Move"),
-        ("h", "Help"),
-        ("tab", "Skip animations"),
-        ("space", "Pause game"),
-        ("esc", "Mid-game menu"),
-        ]
 
 
 class LegendRenderer():
