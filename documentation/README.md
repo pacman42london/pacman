@@ -47,6 +47,10 @@ Upon either game completion or game over, the user is prompted to enter their na
 
 # Maze Generation
 
+The mazegenerator package provided is used to generate the maze for the program. This is initially installed as a package inside the virtual environment managed by uv. The MazeGenerator class is imported into the game engine and provides the generate method which is used to generate an imperfect maze (pefect=False by default). Braiding is used within MazeGenerator to create an imperfect maze suitable for Pac-Man.
+
+The MazeAdapter class created for this project checks the output of maze adapter and converts it to a format more suitable for the rest of the code, whereby the walls are represented by cardinal directions in Cell class, with cardinal directions being bools. The Maze class in this project contains a 2D array of Cells which represents all of the maze walls in an xy-coordinate system.
+
 # Implementation
 
 # General Software Architecture
