@@ -2,8 +2,16 @@ from dataclasses import dataclass
 from pygame import font
 
 
-RGB = tuple[int, int, int]  # represents an RGB colour
-FONT_PATH = "PressStart2P-Regular.ttf"  # arcade style font
+RGB = tuple[int, int, int]
+FONT_PATH = "PressStart2P-Regular.ttf"
+LEGEND: list[tuple[str, str]] = [
+        ("Arrows / WASD", "Move"),
+        ("h", "Help"),
+        ("n", "Skip level (cheat mode)"),
+        ("tab", "Skip animations"),
+        ("space", "Pause game"),
+        ("esc", "Mid-game menu"),
+        ]
 font.init()
 
 
