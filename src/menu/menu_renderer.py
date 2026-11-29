@@ -9,11 +9,25 @@ class MenuRenderer():
     """
     def __init__(self, screen: pygame.Surface,
                  display_options: DisplayOptions) -> None:
+        """Stores the surface and display settings used for drawing.
+
+        ARGS:
+            - screen: Surface the menu is drawn on.
+            - display_options: Colours, fonts and sizes to draw with."""
         self.screen = screen
         self.display_options = display_options
         self.font = display_options.menu_font
 
     def render(self, menu: Menu) -> None:
+        """Draw a menu and update the display.
+
+        Clears the screen, draws the title near the top.
+        The selected field is drawn in the main text colour
+        and the others in the unselected colour.
+
+        ARGS:
+            - menu: menu to draw.
+        """
         disp_opt = self.display_options
         self.screen.fill(pygame.Color(disp_opt.background_colour))
         render_text(menu.title,
@@ -31,9 +45,3 @@ class MenuRenderer():
                         disp_opt.menu_font, colour,
                         self.screen, alignment="center")
         pygame.display.flip()
-
-
-"""
-if __name__ == "__main__":
-    MenuRenderer().render_menu()
-"""

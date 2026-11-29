@@ -7,16 +7,27 @@ from pydantic_core import PydanticUseDefault
 
 
 class StrictModel(BaseModel):
+    """Base for all config models.
+    Unknown keys in the input are ignored and instances are immutable
+    when created
+    """
     model_config = ConfigDict(extra="ignore", frozen=True)
 
 
 class Ghost(StrictModel):
+    """Configuration of a single ghost."""
     points_per_ghost: int = Field(default=150, gt=0)
     respawn_time: float = Field(default=15.0, ge=0)
     move_interval: float = Field(default=0.75, gt=0)
 
 
 class Level(StrictModel):
+    """Configuration for a single level.
+
+    Invalid values do not reject the level. Each invalid field falls
+    back to its default, and each invalid ghost is replaced by a default
+    ghost, with a message printe for every fix.
+    """
     level: int = Field(default=1, gt=0)
     width: int = Field(default=16, gt=5)
     height: int = Field(default=16, gt=5)
@@ -31,12 +42,24 @@ class Level(StrictModel):
 
     @staticmethod
     def default_ghost() -> Ghost:
+        """Build the ghost used in place of an invalid one."""
         return Ghost(points_per_ghost=150,
                      respawn_time=5.0,
                      move_interval=0.75)
 
     @field_validator("ghosts", mode="before")
     def fix_invalid_ghosts(cls, v: Any, info: ValidationInfo) -> Any:
+        """Validate ghosts one by one, replacing nvalid ones with a default
+        Runs before the standard validation so that one bad ghost does
+        not invalidate the whole list.
+
+        ARGS:
+            - v: raw value of the field.
+            - info: Validation context, used to read the level number.
+        RETURNS:
+            The list with every invalid ghost repalced, or
+            the raw value unchanged.
+        """
         if not isinstance(v, list):
             return v
         fixed = []
@@ -59,6 +82,18 @@ class Level(StrictModel):
                            handler: ValidatorFunctionWrapHandler,
                            info: ValidationInfo
                            ) -> Any:
+        """Fall back to a field's default when its value is invalid.
+
+        ARGS:
+            - v: raw value of the field.
+            - handler: Standard validation for the field.
+            - info: Validation context, used to read the level number.
+        RETURNS:
+            The validated value.
+        RAISES:
+            PydanticUseDefault: If validation fails, telling pydantic
+            to use the field's default instead.
+        """
         try:
             return handler(v)
         except ValidationError:
@@ -68,6 +103,14 @@ class Level(StrictModel):
 
 
 class Config(StrictModel):
+    """Full game configuration.
+
+    ATTRIBUTES:
+        - levels: Levels of the game, in play order.
+        - lives: Lives the player starts with.
+        - seed: Seed for random generation.
+        - level_max_time: Time limit of a level, in seconds.
+    """
     levels: list[Level]
     lives: int = Field(default=3, gt=0)
     seed: int = Field(default=42)
@@ -79,6 +122,23 @@ class Config(StrictModel):
                            handler: ValidatorFunctionWrapHandler,
                            info: ValidationInfo
                            ) -> Any:
+        """Fall back to a field's default when its value is invalid.
+
+        Applied to every field of the config. Each error is printed
+        with the name of the field.
+
+        ARGS:
+            - v: Raw value of the field.
+            - handler: Standard validation for the field.
+            - info: Validation context, used to read the field name.
+
+        RETURNS:
+            The validated value.
+
+        RAISES:
+            PydanticUseDefault: If validation fails, telling pydantic
+                to use the field's default instead.
+        """
         try:
             return handler(v)
         except ValidationError as e:
@@ -90,6 +150,11 @@ class Config(StrictModel):
 
     @classmethod
     def default(cls) -> "Config":
+        """Build the config used when the file is missing or unreadable.
+
+        RETURNS:
+            A config with a single 16x16 level and four default ghosts.
+        """
         return cls(levels=[Level(
             level=1,
             width=16,
@@ -103,7 +168,14 @@ class Config(StrictModel):
 
 
 class Parser:
+    """Loads the game configuration from a JSON file"""
     def parse_config(self, filepath: str) -> Config:
+        """Read, clean and validate a config file.
+        ARGS:
+            - filepath: Path to the JSON config file.
+        RETURNS:
+            The validated config, or the default config on failure.
+        """
         try:
             with open(filepath, "r") as f:
                 lines = f.read().split("\n")
@@ -122,6 +194,12 @@ class Parser:
         return Config()
 
     def validate_config(self, config_dict: dict[str, Any]) -> Config:
+        """Turn parsed JSON data into validated config.
+        ARGS:
+            - config_dict: Config data as loaded from JSON.
+        RETURNS:
+            The validated config.
+        """
         return Config.model_validate(config_dict)
 
 
