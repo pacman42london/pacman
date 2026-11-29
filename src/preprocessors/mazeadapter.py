@@ -2,12 +2,24 @@ from .maze_types import Cell, Maze
 
 
 class MazeAdapter:
+    """
+    Convert maze wall representations from maze_generator to useful format.
+    """
 
     def output_maze_walls(self, maze_grid: list[list[int]]) -> Maze:
         """
-        Converts wall representation from int to list of bools,
-        creates cells and maze
+        Convert maze wall representations from maze_generator.
+
+        Converts 2D list of ints to Maze object.
+
+        Args:
+            maze_grid: hexadecimal representation of maze walls from maze_gen.
+
+        Returns:
+            Maze object which has cells, which have wall bool attributes
+            in cardinal direcitons.
         """
+
         maze_walls = []
 
         if len(maze_grid) == 0:

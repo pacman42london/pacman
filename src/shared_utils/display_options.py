@@ -18,8 +18,38 @@ font.init()
 @dataclass(frozen=True)
 class DisplayOptions:
     """
-    Default is dark theme
+    Stores display configuration options for the game.
+
+    Provides default screen dimensions, font and colour
+    settings for a dark theme.
+    Can be customised to create different colour themes.
+
+    Attributes:
+        screen_width: Width of the game window in pixels.
+        screen_height: Height of the game window in pixels.
+        min_dim: Smaller of the screen dimensions, used for scaling.
+        border_size: Border spacing used for game dispay.
+        hs_border_size: Border spacing used on hiscores screens.
+
+        menu_font: Font used for menu text.
+        title_font: Font used for screen titles.
+        title_screen_font: Font used for the main title screen.
+        announce_font: Font for game announcements e.g. countdown, game over.
+        score_font: Font used for scores.
+        hud_font: Font used for the in-game hud.
+
+        background_colour: Background RGB colour.
+        draw_colour: Colour used for maze walls.
+        pacman_colour: Pac-Man's RGB colour.
+        text_colour: Default text RGB colour.
+        text_unselected_colour: Text colour for unselected menu options.
+        pacgum_colour: Colour used for pacgums.
+        ghost_colours: RGB colours of the four ghosts.
+        ghost_eyes: Default ghost eye colour.
+        ghost_colour_scared: Ghost colour when scared.
+        ghost_eyes_scared: Ghost eye colour when scared.
     """
+
     screen_width: int = 1280
     screen_height: int = 720
     min_dim: int = min(screen_width, screen_height)
@@ -49,9 +79,10 @@ class DisplayOptions:
     ghost_eyes_scared: RGB = (210, 210, 210)
 
 
+# Dark theme based on OG Pac-Man uses default options of DisplayOptions.
 DARK_THEME = DisplayOptions()
 
-
+# Light theme with lighter background and dark text. Pac-man and ghosts OG-ish
 LIGHT_THEME = DisplayOptions(background_colour=(253, 251, 247),
                              draw_colour=(29, 53, 87),
                              pacman_colour=(245, 158, 11),
@@ -68,6 +99,7 @@ LIGHT_THEME = DisplayOptions(background_colour=(253, 251, 247),
                              ghost_colour_scared=(15, 76, 158),
                              ghost_eyes_scared=(210, 210, 210))
 
+# Greyscale theme. Shades of grey!
 GREYSCALE = DisplayOptions(background_colour=(190, 190, 190),
                            draw_colour=(45, 50, 60),
                            pacman_colour=(45, 50, 60),

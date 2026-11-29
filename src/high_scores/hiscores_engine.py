@@ -1,4 +1,4 @@
-from .hiscores_states import HiscoresState, HiscoresReturnState
+from .hiscores_states import HiscoresState
 import pygame
 import json
 from preprocessors import HiscoresParser
@@ -8,36 +8,85 @@ from math import ceil
 class HiscoresEngine:
     """
     Backend of hiscores.
-    Methods to enter new scores, view scores, handle kb inputs,
-    output and parse hiscores json file.
+
+    Provide methods to manage scores, handle keyboard inputs in high scores
+    and output high scores json file. Also can call high scores json parser.
+
+    Attributes:
+        state: Current HiscoresState, initialises to entry page.
+        prev_state: Previous HiscoresState, initialises = state.
+        hiscores_file: Filepath to the high scores json file location.
+        hiscores: Parsed high scores stores in a dictionary with rank,
+        name and score info.
+        pages: The number of 10 entry pages in hiscores.
+        currrent_page: Current page of hiscores, initialised to 1.
+        current_name: Name of current player, intialised empty.
     """
-    def __init__(self, filepath: str) -> None:
+
+    def __init__(self, hiscores_file: str) -> None:
+        """
+        Initialise HiscoresEngine instance with states, and call parser.
+        Store resulting high scores.
+
+        Args:
+            hiscores_file: Filepath to the high scores json file location.
+
+        Returns:
+            None
+        """
+
         self.state = HiscoresState.ENTER_SCORE
-        self.return_state = HiscoresReturnState.YES
         self.prev_state = HiscoresState.ENTER_SCORE
-        self.filepath = filepath
+        self.hiscores_file = hiscores_file
         self.hiscores: list[dict[str, str | int]] = (
-            HiscoresParser().parse_hiscores_file(filepath))
+            HiscoresParser().parse_hiscores_file(hiscores_file))
         self.pages = ceil(len(self.hiscores) / 10)
         self.curent_page = 1
         self.current_name = ""
 
     def enter_new_score(self, score: int) -> None:
-        # self.current_name = ""
+        """
+        Enter new score.
+
+        Args:
+            score: Score of the player's current game.
+
+        Returns:
+            None
+        """
+
         self.score = score
 
     def save_score(self, name: str, score: int) -> None:
         """
-        Write self.hiscores to self.file in json
+        Write hiscores to hiscores_file in json format with current score.
+
+        Args:
+            name: The current player's name.
+            score: Score of the player's current game.
+
+        Returns:
+            None
         """
+
         self.hiscores.append({
             "name": name,
             "score": score})
 
-        with open(self.filepath, "w") as f:
+        with open(self.hiscores_file, "w") as f:
             json.dump(self.hiscores, f, indent=4)
 
     def sort_scores(self) -> None:
+        """
+        Sort stored hiscores into descending order.
+
+        Args:
+            None
+
+        Returns:
+            None
+        """
+
         sorted_scores = sorted(self.hiscores,
                                key=lambda entry: entry['score'],
                                reverse=True)
@@ -45,6 +94,19 @@ class HiscoresEngine:
 
     def handle_keystroke_enter(self, events: list[pygame.event.Event]
                                ) -> HiscoresState:
+        """
+        Handle keyboard inputs in entering name for current score.
+
+        ESCAPE to go to return to main menu confirm screen, RETURN to save,
+        accepts alphanumeric chars for name.
+
+        Args:
+            events: Keyboard inputs from pygame.event.get().
+
+        Returns:
+            HiscoresState which determines which screen to go to next.
+        """
+
         if events and events[0].type == pygame.KEYDOWN:
             event = events[0]
             if event.key == pygame.K_RETURN and len(self.current_name) > 0:
@@ -65,6 +127,18 @@ class HiscoresEngine:
 
     def handle_keystroke_view(self, events: list[pygame.event.Event]
                               ) -> HiscoresState:
+        """
+        Handle keyboard inputs in viewing high scores leaderboard.
+
+        ESCAPE to go to return to main menu confirm screen,
+        up or down to move a page up or down.
+
+        Args:
+            events: Keyboard inputs from pygame.event.get().
+
+        Returns:
+            HiscoresState which determines which screen to go to next.
+        """
         if events and events[0].type == pygame.KEYDOWN:
             event = events[0]
             if event.key == pygame.K_ESCAPE:

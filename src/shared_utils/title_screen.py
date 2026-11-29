@@ -6,12 +6,43 @@ import math
 
 
 class TitleScreen:
+    """
+    Provide methods to run and display the title (startup) screen.
+
+    Attributes:
+        screen: The main Pygame surface used to display the program.
+        display_options: Configuration options for the display.
+    """
+
     def __init__(self, screen: pygame.Surface,
                  display_options: DisplayOptions) -> None:
+        """
+        Initialise TitleScreen instance.
+
+        Args:
+            screen: The main Pygame surface used to display the program.
+            display_options: Configuration options for the display.
+
+        Returns:
+            None.
+        """
+
         self.display_options = display_options
         self.screen = screen
 
-    def run_title_page(self) -> ProgramState:
+    def run_title_screen(self) -> ProgramState:
+        """
+        Run title screen loop. Handle keyboard inputs and call render.
+
+        ESCAPE to quit, SPACE to continue.
+
+        Args:
+            None
+
+        Returns:
+            ProgramState which determines program next action/screen.
+        """
+
         while True:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -21,9 +52,19 @@ class TitleScreen:
                         return ProgramState.MAIN_MENU
                     elif event.key == pygame.K_ESCAPE:
                         return ProgramState.QUIT
-            self.render_title_page()
+            self.render_title_screen()
 
-    def render_title_page(self) -> None:
+    def render_title_screen(self) -> None:
+        """
+        Render the title screen. Displays Pac-Man and prompt to continue.
+
+        Args:
+            None
+
+        Returns:
+            None
+        """
+
         disp_opt = self.display_options
         x_centre = disp_opt.screen_width / 2
         y_centre = disp_opt.screen_height / 2
