@@ -2,7 +2,6 @@ NAME = pac_man
 
 VENV_NAME = .venv
 VENV_BIN = $(VENV_NAME)/bin
-PYTHON = $(VENV_BIN)/python
 
 MAZE_ZIP = mazegenerator-00001.zip
 MAZE_WHEEL = mazegenerator-2.1.0-py3-none-any.whl
@@ -40,10 +39,10 @@ $(STAMP): $(VENV_NAME) $(MAZE_WHEEL) pyproject.toml uv.lock
 install: $(STAMP)
 
 run: $(STAMP)
-	$(PYTHON) $(MAIN_SCRIPT) $(CONFIG)
+	uv run python $(MAIN_SCRIPT) $(CONFIG)
 
 debug: $(STAMP)
-	$(PYTHON) -m pdb $(MAIN_SCRIPT) $(CONFIG)
+	uv run python -m pdb $(MAIN_SCRIPT) $(CONFIG)
 
 lint: install
 	$(VENV_BIN)/flake8 .

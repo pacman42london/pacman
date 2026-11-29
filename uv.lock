@@ -251,7 +251,7 @@ wheels = [
 [[package]]
 name = "mazegenerator"
 version = "2.1.0"
-source = { path = "/home/jack/42/common_core/M4/pacman/mazegenerator-2.1.0-py3-none-any.whl" }
+source = { path = "mazegenerator-2.1.0-py3-none-any.whl" }
 wheels = [
     { filename = "mazegenerator-2.1.0-py3-none-any.whl", hash = "sha256:98e12f7e989cef03dd4411657d7bee12653804aee87a568eddfaf21436ffd4aa" },
 ]
@@ -349,7 +349,7 @@ wheels = [
 [[package]]
 name = "pacman"
 version = "1.0.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "annotated-types" },
     { name = "ast-serialize" },
@@ -405,7 +405,7 @@ requires-dist = [
     { name = "identify", specifier = "==2.6.20" },
     { name = "iniconfig", specifier = "==2.3.1" },
     { name = "librt", specifier = "==0.16.0" },
-    { name = "mazegenerator", path = "/home/jack/42/common_core/M4/pacman/mazegenerator-2.1.0-py3-none-any.whl" },
+    { name = "mazegenerator", path = "mazegenerator-2.1.0-py3-none-any.whl" },
     { name = "mccabe", specifier = "==0.7.0" },
     { name = "mypy", specifier = "==2.4.1" },
     { name = "mypy", marker = "extra == 'dev'" },

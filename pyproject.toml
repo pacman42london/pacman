@@ -43,8 +43,13 @@ dependencies = [
     "virtualenv==21.15.6",
 ]
 
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
 [tool.setuptools]
 package-dir = {"" = "src"}
+py-modules = ["program_controller"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
