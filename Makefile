@@ -64,7 +64,7 @@ clean:
 	rm -rf .pytest_cache */.pytest_cache */*/.pytest_cache
 	rm -rf build dist *.egg-info
 	rm -f uv.lock
-	rm -rf build dist pacman.spec pacman-linux.zip
+	rm -rf build dist pacman.spec pacman-linux.tar.gz
 
 package: $(STAMP)
 	uv run --with pyinstaller pyinstaller \
@@ -72,7 +72,7 @@ package: $(STAMP)
 		--add-data "PressStart2P-Regular.ttf:." \
 		--add-data "config.json:." \
 	pacman.py
-	zip -j pacman-linux.zip dist/pacman
+	tar -czvf pacman-linux.tar.gz -C dist pacman
 
 
 

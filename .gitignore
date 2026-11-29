@@ -11,4 +11,4 @@ hiscores_test*.json
 build/
 dist/
 *.spec
-*.zip
+*.tar.gz
