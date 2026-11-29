@@ -2,6 +2,12 @@ from enum import Enum
 
 
 class ProgramState(Enum):
+    """
+    Defines the possible states of the ProgramController.
+
+    These are the highest level program states.
+    """
+
     TITLE_SCREEN = "title_screen"
     MAIN_MENU = "main_menu"
     GAME = "game"

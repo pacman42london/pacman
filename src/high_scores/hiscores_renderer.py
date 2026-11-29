@@ -6,10 +6,28 @@ from shared_utils import render_text
 class HiscoresRenderer:
     """
     Frontend for hiscores.
-    Renders entry page, view page and confirm return to main menu.
+
+    Provide methods for rendering the name entry page and
+    high scores leaderboard using the configured display options.
+
+    Attributes:
+        screen: The main Pygame surface used to display the program.
+        display_options: Configuration options for the display.
     """
+
     def __init__(self, screen: pygame.Surface,
                  display_options: DisplayOptions) -> None:
+        """
+        Initialise the high scores renderer.
+
+        Args:
+            screen: The main Pygame surface used to display the program.
+            display_options: Configuration options for the display.
+
+        Returns:
+            None.
+        """
+
         self.screen = screen
         self.display_options = display_options
         self.x_centre = display_options.screen_width / 2
@@ -17,6 +35,19 @@ class HiscoresRenderer:
 
     def render_entry_page(self, name: str,
                           score: int) -> None:
+        """
+        Render the high scores entry page.
+
+        Displays finished game's score and option to enter
+        name to save to hiscores.
+
+        Args:
+            name: The current player's name.
+            score: The current player's score.
+
+        Returns:
+            None
+        """
 
         disp_opt = self.display_options
         self.screen.fill(disp_opt.background_colour)
@@ -39,6 +70,19 @@ class HiscoresRenderer:
 
     def render_leaderboard(self, leaderboard: list[dict[str, str | int]],
                            page: int) -> None:
+        """
+        Render the high scores leaderboard.
+
+        Displays 10 entries at a time of the high scores (one page),
+        with rank, name and score headers and values.
+
+        Args:
+            leaderboard: all of the high scores entries.
+            page: the page of the high scores to display (1 page is 10 values).
+
+        Returns:
+            None
+        """
 
         disp_opt = self.display_options
         self.screen.fill(disp_opt.background_colour)
