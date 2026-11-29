@@ -17,7 +17,10 @@ The project supports:
 
 # Resources
 
-
+Package discovery: https://setuptools.pypa.io/en/latest/userguide/package_discovery.html
+mypy configuration: https://mypy.readthedocs.io/en/stable/config_file.html
+Pygame documentation: https://www.pygame.org/docs/ref/pygame.html
+Ghost behaviour and game mechanics: https://pacman.fandom.com/wiki
 
 # Configuration
 
