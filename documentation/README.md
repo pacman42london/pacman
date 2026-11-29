@@ -87,13 +87,20 @@ This is a diagram we used when planning the software architecture:
 
 ### Planning
 <br>
+Description goes here...
 
-| Model View Controller | Project structure |
-| :---: | :---: |
-| <a href="resources/MVC.png"><img alt="Model View Controller" src="resources/MVC.png" width="350"/></a> | <a href="resources/escalidraw_project_structure.png"><img alt="Excalidraw project structure" src="resources/escalidraw_project_structure.png" width="350"/></a> |
+| Model View Controller |
+| :---: |
+| <a href="resources/MVC.png"><img alt="Model View Controller" src="resources/MVC.png" width="350"/></a> |
+
+| Escalidraw Project Structure |
+| :---: |
+| <a href="resources/escalidraw_project_structure.png"><img alt="Escalidraw Project Structure" src="resources/escalidraw_project_structure.png" height="350"/></a> |
 
 ### Sprint 1
 <br>
+Description goes here...
+
 
 | Github projects backlog | Github projects sprint |
 | :---: | :---: |
@@ -102,6 +109,7 @@ This is a diagram we used when planning the software architecture:
 
 ### Sprint 2
 <br>
+Description goes here...
 
 | Github projects backlog | Github projects sprint |
 | :---: | :---: |
@@ -109,6 +117,7 @@ This is a diagram we used when planning the software architecture:
 
 ### Sprint 3
 <br>
+Description goes here...
 
 | Github projects backlog | Github projects sprint |
 | :---: | :---: |
