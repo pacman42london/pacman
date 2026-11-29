@@ -99,7 +99,10 @@ def handle_keystroke(session: Session, events: pygame.event.Event) -> None:
     """
     Processes keyboard input and updates session state and player intent.
 
-    KEYDOWN events are handled depending on the current state, so direction keys set the player's wanted directions, SPACE toggles pause, H toggles legend, ESC opens the menu, N skips the lvl and TAB toggles the animation.
+    KEYDOWN events are handled depending on the current state,
+    so direction keys set the player's wanted directions,
+    SPACE toggles pause, H toggles legend, ESC opens the menu,
+    N skips the lvl and TAB toggles the animation.
 
     ARGS:
     - session: Current game session
@@ -175,8 +178,11 @@ def check_ghost_status(session: Session) -> None:
     """
     Detect and resolve conllisions between player and ghosts.
 
-    A collision occurs when a ghost shares the player's cell, or when the two swapped cells during the last step (passed through each other)
-    An EXPOSED ghost is eaten: it returns home, starts its respawn time and player gets its points.
+    A collision occurs when a ghost shares the player's cell, or
+    when the two swapped cells during the last step (passed through
+    each other)
+    An EXPOSED ghost is eaten: it returns home, starts its
+    respawn time and player gets its points.
     A CHASE ghost costs the player a life, unless cheat mode is active.
     EATEN ghosts are ignored.
 
@@ -210,8 +216,12 @@ def check_ghost_status(session: Session) -> None:
 def step_player(session: Session) -> None:
     """Advance the player one cell at the time and resolve what they land on.
 
-    Moves the player in the wanted direction if the grid allows it (unless, the game is in CHEAT_MODE)
-    Eating a pacgum adds to the lvl score; eating a super pacgum also puts every non-eaten ghost into EXPOSED mode, slows it down and start its exposed timer. When no pacgum of either type is left, the level score is banked and the state swtiches to LEVEL_COMPLETE.
+    Moves the player in the wanted direction if the grid allows it (unless,
+    the game is in CHEAT_MODE)
+    Eating a pacgum adds to the lvl score; eating a super pacgum
+    also puts every non-eaten ghost into EXPOSED mode, slows it down
+    and start its exposed timer. When no pacgum of either type is left,
+    the level score is banked and the state swtiches to LEVEL_COMPLETE.
 
     ARGS:
         - session: Current game session, modified in place"""
@@ -260,7 +270,8 @@ def danger_cells(g_loc, p_loc):
         - p_loc: Player position as an (x, y) cell.
 
     RETURNS:
-        Cells from the ghost to th eplayer, both ends included, if they share a row or column. Empty list otherwise.
+        Cells from the ghost to th eplayer, both ends included, if
+        they share a row or column. Empty list otherwise.
     """
     gx, gy = g_loc
     px, py = p_loc
@@ -336,7 +347,10 @@ def update(session: Session, dt: float) -> None:
     Advance the game simulation by one frame.
 
     Does nothing unless the state is PLAYING or CHEAT_MODE.
-    The time step is capped at MAX_DT to avoid large jumps after a stall. If the lvl timer has run out, the level score is banked and the game state switches to GAME_OVER; otherwise the timer is decremented and the entities are stepped.
+    The time step is capped at MAX_DT to avoid large jumps after
+    a stall. If the lvl timer has run out, the level score is banked
+    and the game state switches to GAME_OVER;
+    otherwise the timer is decremented and the entities are stepped.
 
     ARGS:
         - session: Current game session, modified in place.
