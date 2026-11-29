@@ -64,5 +64,16 @@ clean:
 	rm -rf .pytest_cache */.pytest_cache */*/.pytest_cache
 	rm -rf build dist *.egg-info
 	rm -f uv.lock
+	rm -rf build dist pacman.spec pacman-linux.zip
 
-.PHONY: all ensure-uv install run debug lint lint-strict clean
+package: $(STAMP)
+	uv run --with pyinstaller pyinstaller \
+		--onefile --windowed --paths src \
+		--add-data "PressStart2P-Regular.ttf:." \
+		--add-data "config.json:." \
+	pacman.py
+	zip -j pacman-linux.zip dist/pacman
+
+
+
+.PHONY: all ensure-uv install run debug lint lint-strict clean package
