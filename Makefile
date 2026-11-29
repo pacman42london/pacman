@@ -32,10 +32,8 @@ $(MAZE_WHEEL): $(MAZE_ZIP)
 $(MAZE_SRC): $(MAZE_WHEEL)
 	unzip -o $(MAZE_WHEEL) -d 'src/preprocessors'/$(MAZE_DIR)
 
-$(STAMP): $(VENV_NAME) $(MAZE_WHEEL) $(MAZE_SRC)
-	uv pip install flake8 mypy pygame pre-commit pydantic pytest pytest-mock
-	uv pip install $(MAZE_WHEEL)
-	uv pip install -e .
+$(STAMP): $(VENV_NAME) $(MAZE_WHEEL) pyproject.toml uv.lock
+	uv sync
 	$(VENV_BIN)/pre-commit install
 	touch $@
 
@@ -56,13 +54,13 @@ lint-strict: install
 	$(VENV_BIN)/mypy . --strict
 
 clean:
+	rm -rf $(STAMP)
 	rm -rf $(VENV_NAME)
 	rm -rf $(MAZE_WHEEL)
-	rm -rf 'preprocessors'/$(MAZE_DIR)
+	rm -rf 'src/preprocessors'/$(MAZE_DIR)
 	rm -rf __pycache__ */__pycache__ */*/__pycache__
 	rm -rf .mypy_cache */.mypy_cache */*/.mypy_cache
 	rm -rf .pytest_cache */.pytest_cache */*/.pytest_cache
 	rm -rf build dist *.egg-info
-	rm -f uv.lock
 
 .PHONY: all ensure-uv install run debug lint lint-strict clean
