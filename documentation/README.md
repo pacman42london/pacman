@@ -1,10 +1,25 @@
-*This project has been created as part of the 42 curriculum by asmolna and jwheatin.*
+_This project has been created as part of the 42 curriculum by asmolna and jwheatin._
+
+## Table of Contents
+
+1. [Description](#Description)
+2. [Instructions](#Instructions)
+3. [Resources](#Resources)
+4. [Configuration](#Configuration)
+5. [High Scores](#High-Scores)
+6. [Maze Generation](#Maze-Generation)
+7. [Implementation](#Implementation)
+8. [General Software Architecture](#General-Software-Architecture)
+9. [Project Management](#Project-Management)
+
+  <br>
 
 # Description
 
 The aim of the project was to create a playable Pac-Man game in Python, with modular components and simple graphical components (similar to MLX).
 
 The project supports:
+
 - Custom configuration via a JSON file to set game parameters.
 - Robust error handling.
 - Level generation from an external maze generator package.
@@ -29,6 +44,7 @@ Config format example here?
 # High Scores
 
 The high scores for the project are stored in the hiscores.json file, with name and score fields. The player name can be up to 5 characters, which have to be alphanumeric. For example:
+
 ```
 [
     {
