@@ -12,7 +12,7 @@ to show individual tests (-v) and output (-s)
 
 @pytest.fixture
 def engine() -> HiscoresEngine:
-    hse = HiscoresEngine("hiscores_test.json")
+    hse = HiscoresEngine("testing/hiscores/hiscores_test.json")
     hse.enter_new_score(500)
     return hse
 

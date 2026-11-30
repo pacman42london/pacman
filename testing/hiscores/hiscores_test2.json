@@ -1,0 +1,18 @@
+[
+    {
+        "name": "alice",
+        "score": 970
+    },
+    {
+        "name": "bob",
+        "score": 500
+    },
+    {
+        "name": "char",
+        "score": 250
+    },
+    {
+        "name": "dave",
+        "score": 100
+    }
+]
