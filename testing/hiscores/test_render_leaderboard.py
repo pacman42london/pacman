@@ -78,7 +78,7 @@ def test_render_leaderboard(renderer: HiscoresRenderer,
 
 
 SAMPLE_LEADERBOARD = [
-    {"name": f"player{i}", "score": score}
+    {"name": f"pla{i}", "score": score}
     for i, score in enumerate(
         (
             970, 850, 720, 650, 580, 500, 430, 390, 340, 300,
@@ -94,11 +94,11 @@ SAMPLE_LEADERBOARD = [
     "leaderboard, page, expected_names",
     [
         pytest.param(SAMPLE_LEADERBOARD, 1,
-                     ["player1", "player10"], id="page_1"),
+                     ["pla1", "pla10"], id="page_1"),
         pytest.param(SAMPLE_LEADERBOARD, 2,
-                     ["player11", "player20"], id="page_2"),
+                     ["pla11", "pla20"], id="page_2"),
         pytest.param(SAMPLE_LEADERBOARD, 3,
-                     ["player21", "player22", "player23"],
+                     ["pla21", "pla22", "pla23"],
                      id="page_3_partial"),
         pytest.param([], 1, [], id="empty_leaderboard"),
     ],
