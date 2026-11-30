@@ -31,6 +31,42 @@ The aim of the project was to create a playable Pac-Man game in Python, with mod
 
 # Instructions
 
+## Makefile Commands
+
+A mazegenerator zip file needs to be used in order to successfully generate the maze. The zip file supplied is *mazegenerator-00001.zip* and this is the file name allowed for in the Makefile, so if a differently named one is used, the MAZE_ZIP in the Makefile needs to be changed accordingly.
+
+After ensuring this is present, the program can be run immediately using:
+```
+make run
+```
+This resolves and installs all necessary dependencies, including unzipping and installing the mazegenerator package using uv and then runs the game inside a uv virtual environment. The *pyproject.toml* files provides the dependencies list. This command uses `uv run python config.json` by default, but another config file can be supplied according to the structure in the config section and changed in the Makefile as needed.
+
+`make clean` can be used to clean files used for install, including the virtual environment, so that a clean reinstall can be carried out.
+
+`make package` is suitable for use on a Linux OS creates a single executable file that is bundled with the provided `config.json`. It also creates a zipfile that can be uploaded to itch.io.
+
+Other make rules include `install`, `debug`, `lint`, `lint-strict`.
+
+## Startup Screen and Main Menu
+
+Upon game startup, a title screen appears with a prompt to press space to continue.
+
+After this, the player is taken to a main menu screen with play, settings, high scores and quit options. All menus in the game can be navigated using arrow keys and enter to select option.
+
+Settings leads to options to change the colour theme of the game and start the game in cheat mode, where Pac-Man is invincible, can move through walls, and levels can be skipped using the `N` key.
+
+### Playing the Game
+
+The player controls Pac-Man, who can be controlled using the arrow keys or WASD to move. The rules of the game are the same as the original Pac-Man:
+- Eat all pacgums in a level before the time runs out and you run out of lives.
+- Don't get caught by the ghosts.
+- You can eat the ghosts for a short period after eating one of the super pacgums in the corners of the maze.
+
+The `ESC` key can be used to access the pause menu, `h` to pause and show in-game controls, `SPACE` to pause the game and `TAB` to toggle animations on and off.
+
+### High Scores
+
+Upon running out of time, losing all of your lives or completing all of the levels (10 by default), you can enter a name for your to be saved in the high scores. Names can be up to 5 alphanumeric characters (short like traditional arcade names). You can then view the high scores to see where you rank! You can't enter a high score on cheat mode.
 
 # Configuration
 
