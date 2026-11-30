@@ -12,7 +12,6 @@ LEGEND: list[tuple[str, str]] = [
         ("space", "Pause game"),
         ("esc", "Mid-game menu"),
         ]
-font.init()
 
 
 @dataclass(frozen=True)
@@ -89,6 +88,7 @@ class DisplayOptions:
             None
         """
 
+        font.init()
         object.__setattr__(self, "menu_font",
                            font.Font(FONT_PATH, self.min_dim // 12))
         object.__setattr__(self, "title_font",
