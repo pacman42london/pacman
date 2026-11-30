@@ -1,9 +1,10 @@
 from dataclasses import dataclass
 from pygame import font
+from .resource_paths import resource_path
 
 
 RGB = tuple[int, int, int]
-FONT_PATH = "PressStart2P-Regular.ttf"
+FONT_PATH = resource_path("PressStart2P-Regular.ttf")
 LEGEND: list[tuple[str, str]] = [
         ("Arrows / WASD", "Move"),
         ("h", "Help"),

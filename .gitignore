@@ -8,3 +8,7 @@ __pycache__
 mazegenerator/
 *.pyc
 hiscores_test*.json
+build/
+dist/
+*.spec
+*.tar.gz
