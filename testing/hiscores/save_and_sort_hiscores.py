@@ -35,4 +35,4 @@ def test_save_and_sort(engine: HiscoresEngine,
         engine.save_score(score[0], score[1])
     print(engine.hiscores)
     engine.sort_scores()
-    print(engine.hiscores)
+    assert engine.hiscores

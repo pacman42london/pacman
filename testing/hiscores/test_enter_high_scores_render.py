@@ -3,6 +3,7 @@ from high_scores import HiscoresRenderer
 import pygame
 import time
 from shared_utils import DisplayOptions
+# import capsys
 
 
 """
@@ -30,6 +31,11 @@ def renderer() -> HiscoresRenderer:
     ])
 def test_render_entry_page(renderer: HiscoresRenderer,
                            name: str, score: int) -> None:
-    renderer.render_entry_page(name, score)
+    render_obj = renderer.render_entry_page(name, score)
+    print(render_obj)
+    print(type(render_obj))
+    print(dir(render_obj))
+    print(renderer.__doc__)
+    # out = capsys.readouterr().out
     time.sleep(3)
     pygame.quit()
