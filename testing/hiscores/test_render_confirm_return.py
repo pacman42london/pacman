@@ -1,7 +1,7 @@
 import pytest
 import pygame
 import time
-from shared_utils import DisplayOptions, ReturnScreen
+from shared_utils import DisplayOptions, ReturnScreen, ReturnState
 
 
 """
@@ -23,10 +23,12 @@ def renderer() -> ReturnScreen:
 @pytest.mark.parametrize(
     "return_state",
     [
-        (),
-        ()
+        (ReturnState.NO),
+        # (ReturnState.YES)
     ])
-def test_render_leaderboard(renderer: ReturnScreen) -> None:
+def test_render_confirm_return(renderer: ReturnScreen,
+                               return_state: ReturnState) -> None:
+    renderer.return_state = return_state
     renderer.render_confirm_return("return to mm")
-    time.sleep(3)
+    time.sleep(2)
     pygame.quit()
