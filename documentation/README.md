@@ -240,3 +240,9 @@ A game has too many small interacting details for ad-hoc checks, so we needed re
 ******************
 
 </details>
+
+<br>
+
+🏃‍♂️ [Jump back to the Table of Contents](#Table-of-Contents)
+
+<br>
