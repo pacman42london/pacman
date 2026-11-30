@@ -116,9 +116,21 @@ During planning we designed the data structures needed for both sides of the dev
 | :---: |
 | <a href="resources/escalidraw_project_structure.png"><img alt="Escalidraw Project Structure" src="resources/escalidraw_project_structure.png" height="350"/></a> |
 
-### Sprint 1
+### Sprint 1 - MVP
 <br>
-Description goes here...
+
+
+**Overview:** a simple, walkable game.
+
+**Highlights**
+
+- Fully rendered maze with a pattern, ghosts, pacgums, Pac-Man and a stats HUD
+- Simple keyboard controls
+- Ghost movement
+- Pacgum and super-pacgum consumption
+- Game over on timeout
+
+**Challenges**
 
 
 | Github projects backlog | Github projects sprint |
@@ -126,17 +138,45 @@ Description goes here...
 | <a href="resources/Backlog_view_w1.png"><img alt="Github projects backlog view" src="resources/Backlog_view_w1.png" width="350"/></a> | <a href="resources/Sprint_view_w1.png"><img alt="Github projects sprint view" src="resources/Sprint_view_w1.png" width="350"/></a> |
 
 
-### Sprint 2
+### Sprint 2 - Architecture and game flow
 <br>
-Description goes here...
+
+**Overview:** early in this sprint we decided the architecture should be
+inspired by MVC (Model–View–Controller).
+
+
+**Highlights**
+
+- One-day challenge: each of us restructured the project to follow MVC in a separate branch. Jack's proposal was adopted, combined with Ola's internal design.
+- High Scores view and menu rendering
+- Multiple levels
+- High Scores test suite (Jack)
+- Animations: countdown, game over, level complete
+
+**Challenges**
+
 
 | Github projects backlog | Github projects sprint |
 | :---: | :---: |
 | <a href="resources/backlog_view_w2.png"><img alt="Github projects backlog view" src="resources/backlog_view_w2.png" width="350"/></a> | <a href="resources/Sprint_view_w2.png"><img alt="Github projects sprint view" src="resources/Sprint_view_w2.png" width="350"/></a> |
 
-### Sprint 3
+### Sprint 3 - features and polish
 <br>
-Description goes here...
+
+**Overview:** with the core game complete, this sprint shifted from building to refining. We extended the gameplay with bonus features, the focused on making the codebase reliable and easy to maintain.
+
+
+**Highlights**
+
+- Cheat mode
+- Extended keyboard controls: pause the game, skip animations
+- Varied ghost behaviour
+- High scores enhancement
+- Testing
+
+
+**Challenges**
+
 
 | Github projects backlog | Github projects sprint |
 | :---: | :---: |
