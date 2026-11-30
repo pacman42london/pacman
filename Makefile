@@ -2,6 +2,7 @@ NAME = pac_man
 
 VENV_NAME = .venv
 VENV_BIN = $(VENV_NAME)/bin
+PYTHON = $(VENV_BIN)/python
 
 MAZE_ZIP = mazegenerator-00001.zip
 MAZE_WHEEL = mazegenerator-2.1.0-py3-none-any.whl
@@ -31,18 +32,20 @@ $(MAZE_WHEEL): $(MAZE_ZIP)
 $(MAZE_SRC): $(MAZE_WHEEL)
 	unzip -o $(MAZE_WHEEL) -d 'src/preprocessors'/$(MAZE_DIR)
 
-$(STAMP): $(VENV_NAME) $(MAZE_WHEEL) pyproject.toml uv.lock
-	uv sync
+$(STAMP): $(VENV_NAME) $(MAZE_WHEEL) $(MAZE_SRC)
+	uv pip install flake8 mypy pygame pre-commit pydantic pytest pytest-mock
+	uv pip install $(MAZE_WHEEL)
+	uv pip install -e .
 	$(VENV_BIN)/pre-commit install
 	touch $@
 
 install: $(STAMP)
 
 run: $(STAMP)
-	uv run python $(MAIN_SCRIPT) $(CONFIG)
+	$(PYTHON) $(MAIN_SCRIPT) $(CONFIG)
 
 debug: $(STAMP)
-	uv run python -m pdb $(MAIN_SCRIPT) $(CONFIG)
+	$(PYTHON) -m pdb $(MAIN_SCRIPT) $(CONFIG)
 
 lint: install
 	$(VENV_BIN)/flake8 .
@@ -53,13 +56,24 @@ lint-strict: install
 	$(VENV_BIN)/mypy . --strict
 
 clean:
-	rm -rf $(STAMP)
 	rm -rf $(VENV_NAME)
 	rm -rf $(MAZE_WHEEL)
-	rm -rf 'src/preprocessors'/$(MAZE_DIR)
+	rm -rf 'preprocessors'/$(MAZE_DIR)
 	rm -rf __pycache__ */__pycache__ */*/__pycache__
 	rm -rf .mypy_cache */.mypy_cache */*/.mypy_cache
 	rm -rf .pytest_cache */.pytest_cache */*/.pytest_cache
 	rm -rf build dist *.egg-info
+	rm -f uv.lock
+	rm -rf build dist pacman.spec pacman-linux.tar.gz
 
-.PHONY: all ensure-uv install run debug lint lint-strict clean
+package: $(STAMP)
+	uv run --with pyinstaller pyinstaller \
+		--onefile --windowed --paths src \
+		--add-data "PressStart2P-Regular.ttf:." \
+		--add-data "config.json:." \
+	pacman.py
+	tar -czvf pacman-linux.tar.gz -C dist pacman
+
+
+
+.PHONY: all ensure-uv install run debug lint lint-strict clean package
