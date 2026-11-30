@@ -20,9 +20,10 @@ ALL_INVALID_CONFS = [CONF_1_PATH, CONF_2_PATH, CONF_3_PATH, CONF_4_PATH,
 INVALID_IDS = ["empty_ghosts_list", "empty_levels_list", "empty_json",
                "no_levels_key", "ghost_misses_field", "ghost_invalid_field",
                "config_with_#", "empty_file"]
-# @pytest.fixture(scope="module")
-# def config():
-#    return Parser().parse_config(CONF_1_PATH)
+
+@pytest.fixture
+def config():
+    return Parser().parse_config(CONF_2_PATH)
 
 
 @pytest.fixture(params=ALL_INVALID_CONFS,
@@ -35,9 +36,13 @@ def test_evaluate_configs(config_path):
     config = Parser().parse_config(config_path)
     assert config
 
+def test_evaluate_empty_levels(config):
+    assert len(config.levels) > 0
 
+"""
 def test_show_config(config_path):
     config = Parser().parse_config(config_path)
     # print("\n\n", config_path)
     print("\n", config)
     # print("\n", config.model_dump_json(indent=2))
+"""
