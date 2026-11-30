@@ -1,0 +1,105 @@
+{
+    "levels": [
+        {
+            "level": 1,
+            "width": 16,
+            "height": 12,
+            "points_per_pacgum": 1,
+            "points_per_super_pacgum": 50,
+            "ghosts": [
+                {
+                "ghost_type": "basic",
+                "respawn_time": 5.0,
+                "exposed_time": 3.0
+                },
+                {
+                "ghost_type": "basic",
+                "points_per_ghost": 150,
+                "respawn_time": 5.0,
+                "exposed_time": 3.0
+                },
+                {
+                "ghost_type": "basic",
+                "points_per_ghost": 200,
+                "respawn_time": 5.0,
+                "exposed_time": 3.0
+                },
+                {
+                "ghost_type": "basic",
+                "points_per_ghost": 500,
+                "respawn_time": 5.0,
+                "exposed_time": 3.0
+                }
+            ]
+        },
+        {
+            "level": 2,
+            "width": 16,
+            "height": 12,
+            "points_per_pacgum": 7,
+            "points_per_super_pacgum": 42,
+            "ghosts": [
+                {
+                "ghost_type": "basic",
+                "points_per_ghost": 120,
+                "respawn_time": 5.0,
+                "exposed_time": 3.0
+                },
+                {
+                "ghost_type": "basic",
+                "points_per_ghost": 170,
+                "respawn_time": 5.0,
+                "exposed_time": 3.0
+                },
+                {
+                "ghost_type": "basic",
+                "points_per_ghost": 200,
+                "respawn_time": 5.0,
+                "exposed_time": 3.0
+                },
+                {
+                "ghost_type": "basic",
+                "points_per_ghost": 200,
+                "respawn_time": 5.0,
+                "exposed_time": 3.0
+                }
+            ]
+        },
+        {
+            "level": 3,
+            "width": 25,
+            "height": 25,
+            "points_per_pacgum": 1,
+            "points_per_super_pacgum": 50,
+            "ghosts": [
+                {
+                "ghost_type": "basic",
+                "points_per_ghost": 120,
+                "respawn_time": 5.0,
+                "exposed_time": 3.0
+                },
+                {
+                "ghost_type": "basic",
+                "points_per_ghost": 150,
+                "respawn_time": 5.0,
+                "exposed_time": 3.0
+                },
+                {
+                "ghost_type": "basic",
+                "points_per_ghost": 200,
+                "respawn_time": 5.0,
+                "exposed_time": 3.0
+                },
+                {
+                "ghost_type": "basic",
+                "points_per_ghost": 500,
+                "respawn_time": 5.0,
+                "exposed_time": 3.0
+                }
+            ]
+        }
+    ],
+    "lives": 3,
+    "seed": 42,
+    "level_max_time": 42
+}
