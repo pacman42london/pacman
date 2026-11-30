@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pygame import font
 
 
@@ -56,12 +56,12 @@ class DisplayOptions:
     border_size: int = 50
     hs_border_size: int = min_dim // 7
 
-    menu_font: font.Font = font.Font(FONT_PATH, min_dim // 12)
-    title_font: font.Font = font.Font(FONT_PATH, min_dim // 9)
-    title_screen_font: font.Font = font.Font(FONT_PATH, min_dim // 5)
-    announce_font: font.Font = font.Font(FONT_PATH, min_dim // 7)
-    score_font: font.Font = font.Font(FONT_PATH, min_dim // 18)
-    hud_font: font.Font = font.Font(FONT_PATH, min_dim // 36)
+    menu_font: font.Font = field(init=False)
+    title_font: font.Font = field(init=False)
+    title_screen_font: font.Font = field(init=False)
+    announce_font: font.Font = field(init=False)
+    score_font: font.Font = field(init=False)
+    hud_font: font.Font = field(init=False)
 
     background_colour: RGB = (24, 24, 28)
     draw_colour: RGB = (15, 76, 158)
@@ -77,6 +77,30 @@ class DisplayOptions:
     ghost_eyes: RGB = (33, 33, 255)
     ghost_colour_scared: RGB = (15, 76, 158)
     ghost_eyes_scared: RGB = (210, 210, 210)
+
+    def __post_init__(self) -> None:
+        """
+        Initialises the fonts scales to min dim.
+
+        Args:
+            None
+
+        Returns:
+            None
+        """
+
+        object.__setattr__(self, "menu_font",
+                           font.Font(FONT_PATH, self.min_dim // 12))
+        object.__setattr__(self, "title_font",
+                           font.Font(FONT_PATH, self.min_dim // 9))
+        object.__setattr__(self, "title_screen_font",
+                           font.Font(FONT_PATH, self.min_dim // 5))
+        object.__setattr__(self, "announce_font",
+                           font.Font(FONT_PATH, self.min_dim // 7))
+        object.__setattr__(self, "score_font",
+                           font.Font(FONT_PATH, self.min_dim // 18))
+        object.__setattr__(self, "hud_font",
+                           font.Font(FONT_PATH, self.min_dim // 36))
 
 
 # Dark theme based on OG Pac-Man uses default options of DisplayOptions.
