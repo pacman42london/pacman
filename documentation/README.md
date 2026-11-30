@@ -4,13 +4,13 @@ _This project has been created as part of the 42 curriculum by asmolna and jwhea
 
 1. [Description](#Description)
 2. [Instructions](#Instructions)
-3. [Resources](#Resources)
-4. [Configuration](#Configuration)
-5. [High Scores](#High-Scores)
-6. [Maze Generation](#Maze-Generation)
-7. [Implementation](#Implementation)
-8. [General Software Architecture](#General-Software-Architecture)
-9. [Project Management](#Project-Management)
+3. [Configuration](#Configuration)
+4. [High Scores](#High-Scores)
+5. [Maze Generation](#Maze-Generation)
+6. [Implementation](#Implementation)
+7. [General Software Architecture](#General-Software-Architecture)
+8. [Project Management](#Project-Management)
+9. [Resources](#Resources)
 
   <br>
 
@@ -18,7 +18,7 @@ _This project has been created as part of the 42 curriculum by asmolna and jwhea
 
 The aim of the project was to create a playable Pac-Man game in Python, with modular components and simple graphical components (similar to MLX).
 
-The project supports:
+**The project supports:**
 
 - Custom configuration via a JSON file to set game parameters.
 - Robust error handling.
@@ -28,14 +28,9 @@ The project supports:
 - A cheat mode.
 - Deployment to a Itch.io.
 
+
 # Instructions
 
-# Resources
-
-Package discovery: https://setuptools.pypa.io/en/latest/userguide/package_discovery.html
-mypy configuration: https://mypy.readthedocs.io/en/stable/config_file.html
-Pygame documentation: https://www.pygame.org/docs/ref/pygame.html
-Ghost behaviour and game mechanics: https://pacman.fandom.com/wiki
 
 # Configuration
 
@@ -78,8 +73,10 @@ The MazeAdapter class created for this project checks the output of maze adapter
 
 A modular approach was taken to the program architecture. We had a main pacman.py script that creates a ProgramController instance and then runs ProgramController loop, which is responsible for running the entire game at a high level. Beneath this, there are then sub parts, generally structured in an MVC (Model View Controller) layout, with additional utils. The three main MVC sub modules are the game, the menus and the high scores. In each, the model is the engine, which is responsible for providing methods for changing states, the view is the renderer, responsible for displaying each screen, and the controller runs the sub module (calling the engine and renderer) and returns a ProgramState for the ProgramController to change to direct the program to another MVC if neeeded.
 
+[More about MVC](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller)
+
 This is a diagram we used when planning the software architecture:
-![MVC structure of the project](MVC.png)
+![MVC structure of the project](resources/MVC.png)
 
 # Project Management
 
@@ -240,6 +237,18 @@ A game has too many small interacting details for ad-hoc checks, so we needed re
 ******************
 
 </details>
+
+
+# Resources
+
+- [Agile methodology](https://www.atlassian.com/agile)
+- [MVC architecture](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller)
+- [Package discovery](https://setuptools.pypa.io/en/latest/userguide/package_discovery.html)
+- [mypy configuration](https://mypy.readthedocs.io/en/stable/config_file.html)
+- [Pygame documentation](https://www.pygame.org/docs/ref/pygame.html)
+- [Ghost behaviour and game mechanics](https://pacman.fandom.com/wiki)
+- [Pydantic Validators](https://pydantic.dev/docs/validation/dev/concepts/validators/)
+- [Pytest Docs](https://docs.pytest.org/en/stable/how-to/fixtures.html)
 
 <br>
 
