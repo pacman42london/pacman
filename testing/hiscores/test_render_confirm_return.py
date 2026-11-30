@@ -1,8 +1,10 @@
 import pytest
 import pygame
-import time
+# import time
 from shared_utils import DisplayOptions, ReturnScreen, ReturnState
+import os
 
+os.environ["SDL_VIDEODRIVER"] = "dummy"
 
 """
 Run with
@@ -16,19 +18,23 @@ def renderer() -> ReturnScreen:
     pygame.init()
     screen_dims = (1280, 720)
     screen = pygame.display.set_mode(screen_dims)
-    hsr = ReturnScreen(screen, DisplayOptions())
-    return hsr
+    yield ReturnScreen(screen, DisplayOptions())
+    pygame.quit()
 
 
 @pytest.mark.parametrize(
     "return_state",
     [
         (ReturnState.NO),
-        # (ReturnState.YES)
+        (ReturnState.YES)
     ])
 def test_render_confirm_return(renderer: ReturnScreen,
                                return_state: ReturnState) -> None:
     renderer.return_state = return_state
-    renderer.render_confirm_return("return to mm")
-    time.sleep(2)
-    pygame.quit()
+    before = pygame.image.tobytes(renderer.screen, "RGB")
+    result = renderer.render_confirm_return("return to mm")
+    after = pygame.image.tobytes(renderer.screen, "RGB")
+
+    assert result is None
+    assert before != after
+    # time.sleep(1) # if want to display
