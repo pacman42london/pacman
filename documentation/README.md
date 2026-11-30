@@ -132,13 +132,19 @@ During planning we designed the data structures needed for both sides of the dev
 
 **Challenges**
 
+A structure that grew faster than we planned it. We split the work early, with Jack on the renderer and Ola on the engine, and both started coding in parallel as soon as the maze adapter existed. That got us moving quickly, but the repo had no agreed shape. Files landed wherever was convenient, responsibilities overlapped, and our commits started conflicting.
+
+Rather than patch it, we each built a restructuring proposal on a separate branch and compared them in code review. We kept Jack's skeleton (src/ layout, one-way dependencies, the `ProgramState`/`GameState` split) and combined it with Ola's per-screen pattern of state, engine, renderer and loop. Since we already had a natural engine/renderer division, the result is close to MVC: state is the model, the renderer is the view, and the engine and loop act as the controller. We ported the pieces over in small PRs instead of one big merge, because the file renames would have made that merge unmanageable.
+
+<br>
+
 
 | Github projects backlog | Github projects sprint |
 | :---: | :---: |
 | <a href="resources/Backlog_view_w1.png"><img alt="Github projects backlog view" src="resources/Backlog_view_w1.png" width="350"/></a> | <a href="resources/Sprint_view_w1.png"><img alt="Github projects sprint view" src="resources/Sprint_view_w1.png" width="350"/></a> |
 
 
-### Sprint 2 - Architecture and game flow
+### Sprint 2 - architecture and game flow
 <br>
 
 **Overview:** early in this sprint we decided the architecture should be
@@ -153,7 +159,14 @@ inspired by MVC (Model–View–Controller).
 - High Scores test suite (Jack)
 - Animations: countdown, game over, level complete
 
+
 **Challenges**
+
+Two clocks, one game. Once the game was playable, we saw stuttering movement, ghosts that teleported or waited at cell edges, and a pause that didn't really freeze anything. We first treated these as separate bugs, but they had one cause: the engine and the renderer were each keeping their own time. The engine stepped on wall-clock time, while the pygame side ran its own render tick, so the animation progress drifted ahead of the real game step and snapped back.
+
+We fixed it by giving the game a single source of time. The game loop owns one pygame clock, measures dt once per frame, and passes it into the engine's update(session, dt). The engine no longer reads the time itself, and every timer counts down in dt. Movement became smooth, per-ghost speeds work, and pause stops everything.
+
+<br>
 
 
 | Github projects backlog | Github projects sprint |
@@ -176,6 +189,12 @@ inspired by MVC (Model–View–Controller).
 
 
 **Challenges**
+
+Local testing wasn't enough. Up to this point each of us tested our own half locally: a playground script, sequential "brute force" tests alternating key presses and updates, and an ASCII debug view of the game state. That caught the bugs we could predict. The ones that cost us time only appeared when the two halves met: a prev_cell update in the wrong order that silently broke interpolation, a config.json path that resolved from the wrong folder and loaded old settings, and stray files shadowing real modules.
+
+A game has too many small interacting details for ad-hoc checks, so we needed real test infrastructure: a pytest suite that runs the engine without a window, headless pygame for loop and menu tests, and the suite running alongside our lint checks.
+
+<br>
 
 
 | Github projects backlog | Github projects sprint |
