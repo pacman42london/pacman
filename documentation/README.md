@@ -34,7 +34,50 @@ The aim of the project was to create a playable Pac-Man game in Python, with mod
 
 # Configuration
 
-Config format example here?
+The game is configured with a JSON file, `config.json`, at the root of the repository. Lines starting with `#` are treated as comments and removed before the file is parsed, so the config can be annotated.
+
+The file is read by `Parser` in `src/preprocessors/config_parser.py` and validated with three nested Pydantic models: `Config` holds the global settings and a list of `Level`, and each `Level` holds a list of four `Ghost`.
+
+**Structure**
+
+```
+{
+    "lives": 3,
+    "seed": 42,
+    "level_max_time": 120,
+    "levels": [
+        {
+            "level": 1,
+            "width": 14,
+            "height": 14,
+            "points_per_pacgum": 10,
+            "points_per_super_pacgum": 50,
+            "ghosts": [
+                {"points_per_ghost": 200, "respawn_time": 6.0, "move_interval": 0.75},
+                {"points_per_ghost": 200, "respawn_time": 6.0, "move_interval": 0.75},
+                {"points_per_ghost": 200, "respawn_time": 6.0, "move_interval": 0.75},
+                {"points_per_ghost": 200, "respawn_time": 6.0, "move_interval": 0.75}
+            ]
+        }
+    ]
+}
+```
+
+The `config.json` we ship has 10 levels, all 14x14. The difficulty comes from the ghosts: `move_interval` drops from 0.75 to 0.3 seconds per cell and `respawn_time` from 6.0 to 1.5 seconds between level 1 and level 10.
+
+**Faulty config handling**
+
+A bad config never stops the game. Every problem is printed to the terminal and replaced with a safe value:
+
+- **File missing or not valid JSON:** the whole built-in config is used: one 16x16 level, 10 points per pacgum, 50 per super-pacgum, four ghosts (150 points, 5.0 s respawn, 0.75 s move interval), 3 lives, seed 42 and 120 seconds per level.
+- **Invalid or missing global key:** only that key falls back to its default, and the message names the key and the value it got.
+- **Invalid or missing level key:** only that key falls back to its default. The rest of the level is kept.
+- **Invalid ghost:** ghosts are validated one by one, so one bad ghost is replaced by a default ghost (150 points, 5.0 s respawn, 0.75 s move interval) without touching the other three. If the list does not have exactly four ghosts, four default ghosts are used.
+- **Unknown keys** are ignored.
+- **Level number not in the file:** the last level in the list is used.
+
+The config models are frozen, so nothing can change the settings once the file is loaded.
+
 
 # High Scores
 
