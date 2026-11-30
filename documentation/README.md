@@ -69,6 +69,72 @@ The MazeAdapter class created for this project checks the output of maze adapter
 
 # Implementation
 
+The game is written in Python 3.12 with pygame for the window, drawing and keyboard, and Pydantic for validating the config and high scores files. Dependencies are managed with uv.
+
+**State machines**
+
+The program is driven by three enums. `ProgramState` decides which screen is running (title screen, main menu, settings, game, high scores). `GameState` covers one playthrough (playing, cheat mode, paused, legend, pause menu, level complete, game over). `HiscoresState` covers name entry, the leaderboard and the confirm screen. Each controller runs its own loop and returns the next `ProgramState`, so `ProgramController` only has to dispatch.
+
+**Game data**
+
+All game data lives in plain dataclasses in `game_utils.py`, and the engine is a set of functions that modify them. `World` is one level in progress: the grid, the player, the ghosts, the remaining pacgums and the timer. `Session` is the whole playthrough: the current `World`, plus score, lives and state, which carry over between levels. `Grid` wraps the adapted maze and answers the only question movement needs: can a character leave this cell in this direction?
+
+**Building a level**
+
+`build_world` generates the maze, then places everything from the layout itself:
+
+- The player spawns on the open cell closest to the centre.
+- The four ghosts start in the corners, and each corner also holds a super-pacgum. If a corner is closed off, the nearest open cell is used.
+- Every other open cell gets a pacgum.
+- Cells that are walled on all four sides (the "42" pattern from the generator) are skipped and drawn as solid blocks.
+
+**Time and movement**
+
+Characters move one cell at a time, but on their own clocks. The game loop runs at 60 FPS, measures `dt` once per frame and passes it to `update(session, dt)`. Each character has a `move_interval` (seconds per cell) and an accumulator: `dt` is added to it every frame, and each time it passes the interval the character steps one cell. This gives every ghost its own speed from the config, while the player is fixed at 0.25 seconds per cell. `dt` is capped at 0.1 seconds so a stalled frame cannot make anyone jump several cells.
+
+The engine only knows whole cells. The renderer makes movement smooth by drawing each character between its previous cell and its current one, using how far the accumulator is through the interval.
+
+**Input**
+
+A key press sets the player's wanted direction, which is applied on the next step if there is no wall in the way. Held keys are also read every frame, so holding a direction keeps Pac-Man moving, and if two directions are held at once the last wanted direction wins. Space pauses, H opens the legend, Esc opens the pause menu and Tab switches the countdown animation on or off.
+
+**Ghost behaviour**
+
+Each ghost has a personality that picks a target cell, based on the original game:
+
+| Ghost | Target |
+| :--- | :--- |
+| Blinky | Pac-Man's cell |
+| Pinky | 4 cells in front of Pac-Man |
+| Inky | Halfway between Blinky and the cell 2 in front of Pac-Man |
+| Clyde | Pac-Man when further than 8 cells away, otherwise his own corner |
+
+On every step a ghost looks at the directions it can move in, drops the one that would reverse it (unless it is in a dead end), and takes the one that ends closest to its target in a straight line. There is no pathfinding, which keeps the ghosts cheap to run and beatable.
+
+Eating a super-pacgum makes every ghost edible for 5 seconds. They slow down, reverse on their first step, and after that refuse any move that takes them along a straight line towards Pac-Man. They flash during the last 3 seconds. An eaten ghost goes back to its corner, waits for its `respawn_time` and fades back in.
+
+**Collisions and scoring**
+
+Collisions are checked after every player step and every ghost step. A ghost touches Pac-Man if they share a cell, or if they swapped cells during the last step, which catches the case where they pass through each other. Touching an edible ghost scores its points. Touching any other ghost costs a life and sends everyone back to their starting cells.
+
+Points are collected per level and added to the total when the level is completed, the timer runs out or the last life is lost. A level is complete when no pacgum or super-pacgum is left.
+
+**Cheat mode**
+
+Cheat mode is started from the Settings menu. Ghosts cannot hurt the player, the player can walk through walls, and N skips the current level. Scores from cheat mode are not saved to the high scores.
+
+**Rendering**
+
+Everything is drawn with pygame shapes (rectangles, circles and polygons) and one bundled font, so there are no image assets. Sizes are calculated from the maze dimensions when a level starts, so any maze size fits the 1280x720 window. Ghost sprites are drawn once per level onto their own surfaces and then blitted every frame. Colours, fonts and sizes sit in one frozen `DisplayOptions` dataclass, and the three themes (dark, light and greyscale) are three instances of it.
+
+**Menus**
+
+The main, settings, theme and pause menus all use one generic `MenuLoop`. It is given a dictionary that maps each menu option to the value to return, so a new menu is a new enum and a new dictionary.
+
+**Code quality**
+
+flake8 and mypy run on every commit through pre-commit, and on every pull request through GitHub Actions. The `testing/` directory has pytest tests for the config parser, the high scores and the game engine, which run without opening a window.
+
 # General Software Architecture
 
 A modular approach was taken to the program architecture. We had a main pacman.py script that creates a ProgramController instance and then runs ProgramController loop, which is responsible for running the entire game at a high level. Beneath this, there are then sub parts, generally structured in an MVC (Model View Controller) layout, with additional utils. The three main MVC sub modules are the game, the menus and the high scores. In each, the model is the engine, which is responsible for providing methods for changing states, the view is the renderer, responsible for displaying each screen, and the controller runs the sub module (calling the engine and renderer) and returns a ProgramState for the ProgramController to change to direct the program to another MVC if neeeded.
