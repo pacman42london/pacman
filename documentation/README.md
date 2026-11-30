@@ -36,6 +36,7 @@ Package discovery: https://setuptools.pypa.io/en/latest/userguide/package_discov
 mypy configuration: https://mypy.readthedocs.io/en/stable/config_file.html
 Pygame documentation: https://www.pygame.org/docs/ref/pygame.html
 Ghost behaviour and game mechanics: https://pacman.fandom.com/wiki
+Pyinstaller documentation: https://pyinstaller.org/en/stable/operating-mode.html
 
 # Configuration
 

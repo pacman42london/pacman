@@ -16,6 +16,7 @@ class ProgramController:
     Directs the program to different controllers depending on ProgramState.
 
     Attributes:
+        config_file: Configuration file for the game levels.
         screen: The main Pygame surface used to display the program.
         display_options: Configuration options for the display.
         clock: The Pygame clock to keep track of game ticks.
@@ -30,12 +31,12 @@ class ProgramController:
         t_options: Theme menu options.
     """
 
-    def __init__(self) -> None:
+    def __init__(self, config_file: str) -> None:
         """
         Initialise ProgramController instance.
 
         Args:
-            None
+            config_file: complete path of the config file to be used.
 
         Returns:
             None
@@ -43,6 +44,7 @@ class ProgramController:
 
         self.display_options = DARK_THEME
         pygame.init()
+        self.config_file = config_file
         self.screen = pygame.display.set_mode(
             (self.display_options.screen_width,
              self.display_options.screen_height))
@@ -99,7 +101,7 @@ class ProgramController:
                                            self.display_options)
             elif (state == ProgramState.GAME
                   or state == ProgramState.CHEAT_MODE):
-                self.gc = GameController("config.json",
+                self.gc = GameController(self.config_file,
                                          self.screen,
                                          self.display_options,
                                          state)

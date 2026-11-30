@@ -1,5 +1,6 @@
 import json
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from shared_utils import save_path
 
 
 class HiscoreEntry(BaseModel):
@@ -35,7 +36,7 @@ class HiscoresParser:
 
         hiscores: list[dict[str, str | int]] = []
         try:
-            with open(hiscores_file, "r") as f:
+            with open(save_path(hiscores_file), "r") as f:
                 lines = f.read().split("\n")
             no_comm = "\n".join(
                     line for line in lines

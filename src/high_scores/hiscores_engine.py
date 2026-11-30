@@ -3,6 +3,7 @@ import pygame
 import json
 from preprocessors import HiscoresParser
 from math import ceil
+from shared_utils import save_path
 
 
 class HiscoresEngine:
@@ -73,7 +74,7 @@ class HiscoresEngine:
             "name": name,
             "score": score})
 
-        with open(self.hiscores_file, "w") as f:
+        with open(save_path(self.hiscores_file), "w") as f:
             json.dump(self.hiscores, f, indent=4)
 
     def sort_scores(self) -> None:
