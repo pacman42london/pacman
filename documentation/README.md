@@ -83,10 +83,9 @@ This is a diagram we used when planning the software architecture:
 
 # Project Management
 
-## Stages
-
-### Planning
-
+<details>
+<summary id="planning"><h2 style="display: inline-block">  Planning</h2></summary>
+<br>
 
 Early on, we decided to approach this project with an Agile philosophy, so we broke the development cycle into five stages: planning, Sprint 1, Sprint 2, Sprint 3 and a final review.
 
@@ -116,8 +115,16 @@ During planning we designed the data structures needed for both sides of the dev
 | :---: |
 | <a href="resources/escalidraw_project_structure.png"><img alt="Escalidraw Project Structure" src="resources/escalidraw_project_structure.png" height="350"/></a> |
 
-### Sprint 1 - MVP
 <br>
+
+******************
+
+</details>
+
+
+<br>
+<details>
+<summary id="sprint_1"><h2 style="display: inline-block">     Sprint 1 - MVP</h2></summary>
 
 
 **Overview:** a simple, walkable game.
@@ -144,8 +151,18 @@ Rather than patch it, we each built a restructuring proposal on a separate branc
 | <a href="resources/Backlog_view_w1.png"><img alt="Github projects backlog view" src="resources/Backlog_view_w1.png" width="350"/></a> | <a href="resources/Sprint_view_w1.png"><img alt="Github projects sprint view" src="resources/Sprint_view_w1.png" width="350"/></a> |
 
 
-### Sprint 2 - architecture and game flow
 <br>
+
+******************
+
+</details>
+
+
+<br>
+<details>
+<summary id="sprint_2"><h2 style="display: inline-block">  Sprint 2 - architecture and game flow</h2></summary>
+<br>
+
 
 **Overview:** early in this sprint we decided the architecture should be
 inspired by MVC (Model–View–Controller).
@@ -173,8 +190,19 @@ We fixed it by giving the game a single source of time. The game loop owns one p
 | :---: | :---: |
 | <a href="resources/backlog_view_w2.png"><img alt="Github projects backlog view" src="resources/backlog_view_w2.png" width="350"/></a> | <a href="resources/Sprint_view_w2.png"><img alt="Github projects sprint view" src="resources/Sprint_view_w2.png" width="350"/></a> |
 
-### Sprint 3 - features and polish
 <br>
+
+******************
+
+</details>
+
+
+<br>
+<details>
+<summary id="sprint_3"><h2 style="display: inline-block">Sprint 3 - features and polish</h2></summary>
+<br>
+
+
 
 **Overview:** with the core game complete, this sprint shifted from building to refining. We extended the gameplay with bonus features, the focused on making the codebase reliable and easy to maintain.
 
@@ -205,3 +233,10 @@ A game has too many small interacting details for ad-hoc checks, so we needed re
 | Github Contribution Graph |
 | :---: |
 | <a href="resources/contribution_graph.png"><img alt="Final Contribution Graph" src="resources/contribution_graph.png" width="350"/></a> |
+
+
+<br>
+
+******************
+
+</details>
