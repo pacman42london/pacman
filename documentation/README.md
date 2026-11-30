@@ -26,7 +26,7 @@ The aim of the project was to create a playable Pac-Man game in Python, with mod
 - A persistent high scores system.
 - A GUI with main menu, game view, game-over handling and high scores.
 - A cheat mode.
-- Deployment to a Itch.io.
+- Deployment to Itch.io.
 
 
 # Instructions
