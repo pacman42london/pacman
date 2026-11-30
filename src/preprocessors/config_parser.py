@@ -111,10 +111,23 @@ class Config(StrictModel):
         - seed: Seed for random generation.
         - level_max_time: Time limit of a level, in seconds.
     """
-    levels: list[Level]
+    levels: list[Level] = Field(default_factory=lambda: Config.default_level(), min_length=1)
     lives: int = Field(default=3, gt=0)
     seed: int = Field(default=42)
     level_max_time: int = Field(default=120, gt=0)
+
+    @staticmethod
+    def default_level() -> Level:
+        """Build the ghost used in place of an invalid one."""
+        return [Level(level=1,
+                     width=16,
+                     height=16,
+                     points_per_pacgum=1,
+                     points_per_super_pacgum=5,
+                     ghosts=[Ghost(points_per_ghost=150,
+                                  respawn_time=5.0,
+                                  move_interval=0.75)
+                             for _ in range(4)])]
 
     @field_validator("*", mode='wrap')
     def default_if_invalid(cls,
