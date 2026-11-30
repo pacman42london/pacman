@@ -13,13 +13,15 @@ CONF_4_PATH = "testing/preprocessors/invalid_configs/test_config_4.json"
 CONF_5_PATH = "testing/preprocessors/invalid_configs/test_config_5.json"
 CONF_6_PATH = "testing/preprocessors/invalid_configs/test_config_6.json"
 CONF_7_PATH = "testing/preprocessors/invalid_configs/test_config_7.json"
+CONF_8_PATH = "testing/preprocessors/invalid_configs/test_config_8.json"
 
 ALL_INVALID_CONFS = [CONF_1_PATH, CONF_2_PATH, CONF_3_PATH, CONF_4_PATH,
-                     CONF_5_PATH, CONF_6_PATH, CONF_7_PATH]
-INVALID_IDS = ["empty_ghosts_list", "empty_levels_list", "empty_config",
-               "no_levels_key", "ghost_misses_field", "ghost_invalid_field", "config_with_#"]
-#@pytest.fixture(scope="module")
-#def config():
+                     CONF_5_PATH, CONF_6_PATH, CONF_7_PATH, CONF_8_PATH]
+INVALID_IDS = ["empty_ghosts_list", "empty_levels_list", "empty_json",
+               "no_levels_key", "ghost_misses_field", "ghost_invalid_field",
+               "config_with_#", "empty_file"]
+# @pytest.fixture(scope="module")
+# def config():
 #    return Parser().parse_config(CONF_1_PATH)
 
 
@@ -28,8 +30,14 @@ INVALID_IDS = ["empty_ghosts_list", "empty_levels_list", "empty_config",
 def config_path(request):
     return request.param
 
+
+def test_evaluate_configs(config_path):
+    config = Parser().parse_config(config_path)
+    assert config
+
+
 def test_show_config(config_path):
     config = Parser().parse_config(config_path)
-    print("\n\n", config_path)
+    # print("\n\n", config_path)
     print("\n", config)
-    #print("\n", config.model_dump_json(indent=2))
+    # print("\n", config.model_dump_json(indent=2))
