@@ -185,7 +185,7 @@ A modular approach was taken to the program architecture. We had a main pacman.p
 [More about MVC](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller)
 
 This is a diagram we used when planning the software architecture:
-![MVC structure of the project](resources/MVC.png)
+![MVC structure of the project](documentation/MVC.png)
 
 # Project Management
 
@@ -215,11 +215,11 @@ During planning we designed the data structures needed for both sides of the dev
 
 | Model View Controller |
 | :---: |
-| <a href="resources/MVC.png"><img alt="Model View Controller" src="resources/MVC.png" width="350"/></a> |
+| <a href="documentation/MVC.png"><img alt="Model View Controller" src="documentation/MVC.png" width="350"/></a> |
 
 | Escalidraw Project Structure |
 | :---: |
-| <a href="resources/escalidraw_project_structure.png"><img alt="Escalidraw Project Structure" src="resources/escalidraw_project_structure.png" height="350"/></a> |
+| <a href="documentation/escalidraw_project_structure.png"><img alt="Escalidraw Project Structure" src="documentation/escalidraw_project_structure.png" height="350"/></a> |
 
 <br>
 
@@ -254,7 +254,7 @@ Rather than patch it, we each built a restructuring proposal on a separate branc
 
 | Github projects backlog | Github projects sprint |
 | :---: | :---: |
-| <a href="resources/Backlog_view_w1.png"><img alt="Github projects backlog view" src="resources/Backlog_view_w1.png" width="350"/></a> | <a href="resources/Sprint_view_w1.png"><img alt="Github projects sprint view" src="resources/Sprint_view_w1.png" width="350"/></a> |
+| <a href="documentation/Backlog_view_w1.png"><img alt="Github projects backlog view" src="documentation/Backlog_view_w1.png" width="350"/></a> | <a href="documentation/Sprint_view_w1.png"><img alt="Github projects sprint view" src="documentation/Sprint_view_w1.png" width="350"/></a> |
 
 
 <br>
@@ -294,7 +294,7 @@ We fixed it by giving the game a single source of time. The game loop owns one p
 
 | Github projects backlog | Github projects sprint |
 | :---: | :---: |
-| <a href="resources/backlog_view_w2.png"><img alt="Github projects backlog view" src="resources/backlog_view_w2.png" width="350"/></a> | <a href="resources/Sprint_view_w2.png"><img alt="Github projects sprint view" src="resources/Sprint_view_w2.png" width="350"/></a> |
+| <a href="documentation/backlog_view_w2.png"><img alt="Github projects backlog view" src="documentation/backlog_view_w2.png" width="350"/></a> | <a href="documentation/Sprint_view_w2.png"><img alt="Github projects sprint view" src="documentation/Sprint_view_w2.png" width="350"/></a> |
 
 <br>
 
@@ -333,12 +333,12 @@ A game has too many small interacting details for ad-hoc checks, so we needed re
 
 | Github projects backlog | Github projects sprint |
 | :---: | :---: |
-| <a href="resources/Backlog_view_w3.png"><img alt="Github projects backlog view" src="resources/Backlog_view_w3.png" width="350"/></a> | <a href="resources/sprint_view_w3.png"><img alt="Github projects sprint view" src="resources/sprint_view_w3.png" width="350"/></a> |
+| <a href="documentation/Backlog_view_w3.png"><img alt="Github projects backlog view" src="documentation/Backlog_view_w3.png" width="350"/></a> | <a href="documentation/sprint_view_w3.png"><img alt="Github projects sprint view" src="documentation/sprint_view_w3.png" width="350"/></a> |
 
 
 | Github Contribution Graph |
 | :---: |
-| <a href="resources/contribution_graph.png"><img alt="Final Contribution Graph" src="resources/contribution_graph.png" width="350"/></a> |
+| <a href="documentation/contribution_graph.png"><img alt="Final Contribution Graph" src="documentation/contribution_graph.png" width="350"/></a> |
 
 
 <br>
