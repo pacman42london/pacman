@@ -1,0 +1,22 @@
+[
+    {
+        "name": "zero",
+        "score": 0
+    },
+    {
+        "name": "equal",
+        "score": 500
+    },
+    {
+        "name": "same",
+        "score": 500
+    },
+    {
+        "name": "max",
+        "score": 999999999
+    },
+    {
+        "name": "tiny",
+        "score": 1
+    }
+]
