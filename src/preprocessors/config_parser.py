@@ -38,7 +38,9 @@ class Level(StrictModel):
                 Ghost(points_per_ghost=150,
                       respawn_time=5.0,
                       move_interval=0.75)
-                for _ in range(4)])
+                for _ in range(4)],
+            min_length=4,
+            max_length=4)
 
     @staticmethod
     def default_ghost() -> Ghost:

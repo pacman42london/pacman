@@ -27,7 +27,12 @@ INVALID_IDS = ["empty_ghosts_list", "empty_levels_list", "empty_json",
 
 
 @pytest.fixture
-def config():
+def config_1():
+    return Parser().parse_config(CONF_1_PATH)
+
+
+@pytest.fixture
+def config_2():
     return Parser().parse_config(CONF_2_PATH)
 
 
@@ -42,14 +47,16 @@ def test_evaluate_configs(config_path):
     assert config
 
 
-def test_evaluate_empty_levels(config):
-    assert len(config.levels) > 0
+def test_evaluate_empty_levels(config_1):
+    assert len(config_1.levels[0].ghosts) == 4
+
+
+def test_evaluate_empty_ghosts(config_2):
+    assert len(config_2.levels) > 0
 
 
 """
 def test_show_config(config_path):
     config = Parser().parse_config(config_path)
-    # print("\n\n", config_path)
     print("\n", config)
-    # print("\n", config.model_dump_json(indent=2))
 """
