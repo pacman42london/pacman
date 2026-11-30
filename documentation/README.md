@@ -86,8 +86,27 @@ This is a diagram we used when planning the software architecture:
 ## Stages
 
 ### Planning
+
+
+Early on, we decided to approach this project with an Agile philosophy, so we broke the development cycle into five stages: planning, Sprint 1, Sprint 2, Sprint 3 and a final review.
+
+
+**Tools**
+
+- **GitHub Projects** - timeline with deadlines, and the issues needed for each stage, each with an assignee.
+- **GitHub Actions** - runs mypy and linting on every pull request, so the `main` branch stays clean.
+- **GitHub Flow** - `main` is kept clean, and each task lives in its own branch, which ensured frequent code reviews.
+- **Escalidraw** - flow visualisation.
+
+
+**Roles**
+
+The roles were split into frontend (Jack) and backend (Ola). However, since Agile promotes a culture of responsiveness, each of us also worked on parts that were not directly assigned to us but needed attention at the time.
+
+During planning we designed the data structures needed for both sides of the development, and agreed that Sprint 1 should end with an MVP (minimum viable product).
+
+
 <br>
-Description goes here...
 
 | Model View Controller |
 | :---: |
