@@ -1,0 +1,6 @@
+{
+    "levels": "abc",
+    "lives": 3,
+    "seed": 42,
+    "level_max_time": 42
+}
