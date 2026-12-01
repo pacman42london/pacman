@@ -29,8 +29,8 @@ class Level(StrictModel):
     ghost, with a message printe for every fix.
     """
     level: int = Field(default=1, gt=0)
-    width: int = Field(default=16, gt=5)
-    height: int = Field(default=16, gt=5)
+    width: int = Field(default=16, gt=5, lt=50)
+    height: int = Field(default=16, gt=5, lt=50)
     points_per_pacgum: int = Field(default=1, gt=0)
     points_per_super_pacgum: int = Field(default=5, gt=0)
     ghosts: list[Ghost] = Field(
@@ -116,9 +116,9 @@ class Config(StrictModel):
     levels: list[Level] = Field(
             default_factory=lambda: Config.default_level(),
             min_length=1)
-    lives: int = Field(default=3, gt=0)
+    lives: int = Field(default=3, gt=0, lt=10)
     seed: int = Field(default=42)
-    level_max_time: int = Field(default=120, gt=0)
+    level_max_time: int = Field(default=120, gt=0, lt=3600)
 
     @staticmethod
     def default_level() -> list[Level]:
