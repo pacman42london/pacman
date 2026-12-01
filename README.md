@@ -47,9 +47,9 @@ This resolves and installs all necessary dependencies, including unzipping and i
 
 Other make rules include `install`, `debug`, `lint`, `lint-strict`.
 
-## Startup Screen and Main Menu
+## Start-up Screen and Main Menu
 
-Upon game startup, a title screen appears with a prompt to press space to continue.
+Upon game start-up, a title screen appears with a prompt to press space to continue.
 
 After this, the player is taken to a main menu screen with play, settings, high scores and quit options. All menus in the game can be navigated using arrow keys and enter to select option.
 
