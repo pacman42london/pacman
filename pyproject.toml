@@ -32,7 +32,6 @@ dependencies = [
     "pydantic-core==2.50.4",
     "pyflakes==4.1.0",
     "pygame==2.6.1",
-    "pygame-ce==2.5.8",
     "pygments==2.21.0",
     "pytest==9.2.0",
     "pytest-mock==3.17.0",
