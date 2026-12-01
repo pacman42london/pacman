@@ -53,8 +53,6 @@ lint-strict: install
 	$(VENV_BIN)/mypy . --strict
 
 clean:
-	rm -rf $(STAMP)
-	rm -rf $(VENV_NAME)
 	rm -rf $(MAZE_WHEEL)
 	rm -rf 'src/preprocessors'/$(MAZE_DIR)
 	rm -rf __pycache__ */__pycache__ */*/__pycache__
@@ -62,6 +60,10 @@ clean:
 	rm -rf .pytest_cache */.pytest_cache */*/.pytest_cache
 	rm -rf build dist *.egg-info
 	rm -rf pacman.spec pacman-linux.tar.gz
+
+fclean: clean
+	rm -rf $(STAMP)
+	rm -rf $(VENV_NAME)
 
 package: $(STAMP)
 	uv run --with pyinstaller pyinstaller \
