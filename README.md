@@ -41,7 +41,7 @@ make run
 ```
 This resolves and installs all necessary dependencies, including unzipping and installing the mazegenerator package using uv and then runs the game inside a uv virtual environment. The *pyproject.toml* files provides the dependencies list. This command uses `uv run python config.json` by default, but another config file can be supplied according to the structure in the config section and changed in the Makefile as needed.
 
-`make clean` can be used to clean files used for install, including the virtual environment, so that a clean reinstall can be carried out.
+`make clean` can be used to clean files created during install and running. `make fclean` is the same plus the virtual environment, so that a clean reinstall can be carried out after.
 
 `make package` is suitable for use on a Linux OS creates a single executable file that is bundled with the provided `config.json`. It also creates a zipfile that can be uploaded to itch.io.
 
